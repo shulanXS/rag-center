@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "query_rewrite",
+  "title": "Query Rewrite 开关",
+  "target": "query_rewrite",
+  "changed_fields": [
+    "ablate.rewrite"
+  ],
+  "dataset": "eval/datasets/golden_basic_20.json",
+  "suite": "basic",
+  "primary_metric": "context_recall",
+  "concurrency": 4,
+  "warmup_cases": 0,
+  "decision": {
+    "min_primary_improvement": 0.03,
+    "quality_guardrails": {
+      "context_precision": {
+        "min_delta": -0.02
+      }
+    },
+    "cost_limits": {
+      "max_p95_increase_ratio": 0.4,
+      "max_model_calls_increase": 1.0
+    },
+    "max_failed_cases": 0
+  },
+  "baseline": {
+    "label": "quality 档，关闭改写",
+    "index_version": "v2",
+    "tier": "quality",
+    "ablate": {
+      "rewrite": false,
+      "evidence": false
+    },
+    "return_k": 10
+  },
+  "candidate": {
+    "label": "quality 档，开启改写",
+    "index_version": "v2",
+    "tier": "quality",
+    "ablate": {
+      "evidence": false
+    },
+    "return_k": 10
+  }
+}

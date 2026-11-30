@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+postgres_data/
+logs/
+data/uploads/
+eval/reports/
+eval/results/
+eval/datasets/imported_from_feedback.json
+
+# 本地工具与个人笔记，不入库
+.claude/
+zzz/

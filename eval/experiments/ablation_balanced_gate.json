@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "ablation_balanced_gate",
+  "title": "balanced 档：门 vs 固定 hybrid（消融基线）",
+  "target": "gate_effect",
+  "changed_fields": [
+    "ablate.rewrite",
+    "ablate.rerank"
+  ],
+  "dataset": "eval/datasets/golden_basic_20.json",
+  "suite": "basic",
+  "primary_metric": "context_precision",
+  "baseline": {
+    "label": "balanced（关闭改写门与精排门）",
+    "index_version": "v2",
+    "tier": "balanced",
+    "ablate": {
+      "rewrite": false,
+      "rerank": false
+    },
+    "return_k": 10
+  },
+  "candidate": {
+    "label": "balanced（门开启）",
+    "index_version": "v2",
+    "tier": "balanced",
+    "return_k": 10
+  }
+}

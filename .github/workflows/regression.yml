@@ -1,0 +1,41 @@
+name: Retrieval and harness regression
+on: [pull_request, push]
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: integration
+          POSTGRES_DB: rag_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 3s --health-retries 12
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:integration@localhost:5432/rag_test
+      ELASTICSEARCH_URL: http://127.0.0.1:18769
+      REQUIRE_INTEGRATION_DB: "1"
+      LANGFUSE_ENABLED: "false"
+      RAGAS_DO_NOT_TRACK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra dev --extra parsers
+      - name: Enable pgvector in the disposable test database
+        run: PGPASSWORD=integration psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d rag_test -c 'CREATE EXTENSION IF NOT EXISTS vector'
+      - name: Prepare the search index used by the projection integration test
+        run: |
+          docker compose -f ops/policy/compose.yml up -d --wait --wait-timeout 150 elastic
+          uv run --no-sync python -c 'import asyncio; from app.providers.keyword_search.elasticsearch import ElasticsearchKeywordSearchProvider; asyncio.run(ElasticsearchKeywordSearchProvider().ensure_index())'
+      - run: uv run --no-sync python -m pytest -q
+      - run: uv run --no-sync python scripts/run_eval.py validate-experiment --experiment eval/experiments/ablation_balanced_gate.json

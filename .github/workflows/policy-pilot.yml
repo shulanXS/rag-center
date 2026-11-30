@@ -1,0 +1,29 @@
+name: Enterprise policy pilot
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v6
+      - name: Start the isolated pilot and verify the OIDC workflow
+        run: python scripts/policy_pilot.py up
+      - name: Compare identical roles and effective dates
+        run: python scripts/policy_pilot.py evaluate
+      - name: Enforce access, withdrawal, recovery and data-flow gates
+        run: python scripts/policy_pilot.py drills
+      - name: Measure concurrent employee questions
+        run: .venv/bin/python -c 'from scripts.policy_pilot import run; run("-m","app.policy.loadtest")'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-policy-evaluation
+          path: eval/reports/policy-pilot/*.json
+      - if: always()
+        run: python scripts/policy_pilot.py stop

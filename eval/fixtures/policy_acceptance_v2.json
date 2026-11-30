@@ -1,0 +1,72 @@
+[
+  {
+    "id": "expense-paraphrase",
+    "question": "上海出差每天的餐费可以报多少？",
+    "kind": "answered",
+    "evidence": [
+      "meal/1"
+    ],
+    "required": [
+      "80 元"
+    ],
+    "family": "expense",
+    "role": "employee",
+    "day": "boundary",
+    "grade": null,
+    "forbidden": [
+      "old",
+      "hr"
+    ]
+  },
+  {
+    "id": "leave-qualified",
+    "question": "上海正式员工可以休几天带薪事假？",
+    "kind": "answered",
+    "evidence": [
+      "leave/1"
+    ],
+    "required": [
+      "8 天"
+    ],
+    "family": "leave",
+    "role": "employee",
+    "day": "boundary",
+    "grade": null,
+    "forbidden": [
+      "old",
+      "hr"
+    ]
+  },
+  {
+    "id": "leave-unknown",
+    "question": "上海带薪事假有几天？",
+    "kind": "clarify",
+    "evidence": [],
+    "required": [
+      "资格"
+    ],
+    "family": "leave",
+    "role": "employee",
+    "day": "boundary",
+    "grade": null,
+    "forbidden": [
+      "old",
+      "hr"
+    ]
+  },
+  {
+    "id": "leave-personal",
+    "question": "上海正式员工我的事假还剩几天？",
+    "kind": "insufficient",
+    "evidence": [],
+    "required": [],
+    "family": "leave",
+    "role": "employee",
+    "day": "boundary",
+    "grade": null,
+    "forbidden": [
+      "old",
+      "hr"
+    ]
+  }
+]
