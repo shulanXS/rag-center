@@ -1,0 +1,543 @@
+{
+  "scope": "policy pilot, current role and business date",
+  "source": "policy_cases_v1 + policy_acceptance_v2",
+  "queries_with_first_hop_gold": 6,
+  "documents": 9,
+  "questions": 13,
+  "statute_families": 5,
+  "corpus_sha256": "2f9d24a3675925b1983b817d1fa17d5decfe93ac9c95e721cd251721f865f59e",
+  "queries_sha256": "d6c3921e72ca0854b4eee9973a95b70aafb60cb9b1b40ecfa88db7508bb12800",
+  "encoder": {
+    "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "data_revision": null,
+    "data_sha256": "ebdc6dc969719e12944c1782266f525343e7c28591d26405e0c0d433f00a027a",
+    "threads": 4,
+    "dim": 512,
+    "elapsed_s": 0.10454516700065142,
+    "encoder": "BAAI/bge-small-zh-v1.5",
+    "torch": "2.8.0+cpu"
+  },
+  "bytes_on_disk": {
+    "postgres_exact": 65536,
+    "elasticsearch": 12033
+  },
+  "recall_at_5": {
+    "bm25": 1.0,
+    "dense": 1.0,
+    "rrf": 1.0
+  },
+  "hit_at_1": {
+    "bm25": 0.8333333333333334,
+    "dense": 0.8333333333333334,
+    "rrf": 0.8333333333333334
+  },
+  "rrf_minus_bm25_ci95": [
+    0.0,
+    0.0
+  ],
+  "rrf_minus_dense_ci95": [
+    0.0,
+    0.0
+  ],
+  "timings_ms": {
+    "bm25_ms": {
+      "p50": 3.589600999475806,
+      "p95": 4.30537499996717
+    },
+    "exact_vector_ms": {
+      "p50": 0.7516919995396165,
+      "p95": 1.1243059994740179
+    },
+    "fusion_ms": {
+      "p50": 0.03618300070229452,
+      "p95": 0.056165199930546764
+    },
+    "encoding_ms": {
+      "p50": 5.349713000214251,
+      "p95": 6.9729850001749565
+    }
+  },
+  "cases": [
+    {
+      "id": "effective-before",
+      "family": "old",
+      "gold": [
+        "old/2"
+      ],
+      "bm25_ms": 4.509963000600692,
+      "exact_vector_ms": 1.1293369989289204,
+      "fusion_ms": 0.07317400013562292,
+      "encoding_ms": 5.349713000214251,
+      "bm25": {
+        "top5": [
+          "old/2",
+          "old/1",
+          "old/3"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "old/2",
+          "old/3",
+          "old/1",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "old/2",
+          "old/1",
+          "old/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "effective-first-day",
+      "family": "new",
+      "gold": [
+        "new/2"
+      ],
+      "bm25_ms": 3.7970609992044047,
+      "exact_vector_ms": 0.8708100012881914,
+      "fusion_ms": 0.044825999793829396,
+      "encoding_ms": 4.8387260003437405,
+      "bm25": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "new/2",
+          "new/3",
+          "new/1",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "other-grade",
+      "family": "new",
+      "gold": [
+        "new/3"
+      ],
+      "bm25_ms": 3.6299739986134227,
+      "exact_vector_ms": 0.788830999226775,
+      "fusion_ms": 0.036718000046676025,
+      "encoding_ms": 4.920772000332363,
+      "bm25": {
+        "top5": [
+          "new/3",
+          "new/1",
+          "new/2"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "new/3",
+          "new/2",
+          "new/1",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "new/3",
+          "new/1",
+          "new/2",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "missing-grade",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 3.605251000408316,
+      "exact_vector_ms": 0.7307069990929449,
+      "fusion_ms": 0.039787999412510544,
+      "encoding_ms": 4.998065000108909,
+      "bm25": {
+        "top5": [
+          "meal/1",
+          "new/1",
+          "new/2",
+          "new/3"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "new/1",
+          "new/3",
+          "new/2",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "new/1",
+          "meal/1",
+          "new/3",
+          "new/2",
+          "leave/1"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "missing-city",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 3.783193000344909,
+      "exact_vector_ms": 0.8074500001384877,
+      "fusion_ms": 0.03384000046935398,
+      "encoding_ms": 4.945725000652601,
+      "bm25": {
+        "top5": [
+          "new/2"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "new/2",
+          "new/3",
+          "new/1",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "new/2",
+          "new/3",
+          "new/1",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "staff-exception",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 3.5793980005109916,
+      "exact_vector_ms": 1.1209519998374162,
+      "fusion_ms": 0.03773600110434927,
+      "encoding_ms": 5.795445999865478,
+      "bm25": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "hr-cross-reference",
+      "family": "new",
+      "gold": [
+        "new/2"
+      ],
+      "bm25_ms": 3.566723999028909,
+      "exact_vector_ms": 0.7176870003604563,
+      "fusion_ms": 0.03965299947594758,
+      "encoding_ms": 5.967103999864776,
+      "bm25": {
+        "top5": [
+          "hr/1",
+          "new/2",
+          "new/1",
+          "new/3"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "hr/1",
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "hr/1",
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "publisher-read",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 3.182929998729378,
+      "exact_vector_ms": 0.7285410010808846,
+      "fusion_ms": 0.03618300070229452,
+      "encoding_ms": 5.111482999382133,
+      "bm25": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "new/2",
+          "new/1",
+          "new/3",
+          "meal/1",
+          "leave/1"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "no-evidence",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 2.727103999859537,
+      "exact_vector_ms": 0.6666449990007095,
+      "fusion_ms": 0.028713999199680984,
+      "encoding_ms": 5.169170999579364,
+      "bm25": {
+        "top5": [],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "meal/1",
+          "leave/1",
+          "old/3",
+          "old/1",
+          "old/2"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "meal/1",
+          "leave/1",
+          "old/3",
+          "old/1",
+          "old/2"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "expense-paraphrase",
+      "family": "meal",
+      "gold": [
+        "meal/1"
+      ],
+      "bm25_ms": 3.172312999595306,
+      "exact_vector_ms": 0.724196001101518,
+      "fusion_ms": 0.03203000051144045,
+      "encoding_ms": 6.143759000224236,
+      "bm25": {
+        "top5": [
+          "meal/1"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2",
+          "leave/1"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "leave-qualified",
+      "family": "leave",
+      "gold": [
+        "leave/1"
+      ],
+      "bm25_ms": 3.24357899989991,
+      "exact_vector_ms": 0.7335549998970237,
+      "fusion_ms": 0.03371300044818781,
+      "encoding_ms": 7.756449999760662,
+      "bm25": {
+        "top5": [
+          "leave/1"
+        ],
+        "recall5": 1.0
+      },
+      "dense": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": 1.0
+      },
+      "rrf": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": 1.0
+      }
+    },
+    {
+      "id": "leave-unknown",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 3.589600999475806,
+      "exact_vector_ms": 0.7516919995396165,
+      "fusion_ms": 0.03568600004655309,
+      "encoding_ms": 6.450675000451156,
+      "bm25": {
+        "top5": [
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": null
+      }
+    },
+    {
+      "id": "leave-personal",
+      "family": "no_gold",
+      "gold": [],
+      "bm25_ms": 4.1689829995448235,
+      "exact_vector_ms": 0.8548200003133388,
+      "fusion_ms": 0.035945000490755774,
+      "encoding_ms": 6.074965000152588,
+      "bm25": {
+        "top5": [
+          "leave/1"
+        ],
+        "recall5": null
+      },
+      "dense": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": null
+      },
+      "rrf": {
+        "top5": [
+          "leave/1",
+          "meal/1",
+          "new/1",
+          "new/3",
+          "new/2"
+        ],
+        "recall5": null
+      }
+    }
+  ]
+}

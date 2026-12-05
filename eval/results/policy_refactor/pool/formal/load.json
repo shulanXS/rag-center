@@ -1,0 +1,316 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpus": 6,
+  "workers": 1,
+  "poll_ms": 500,
+  "identities": 64,
+  "seconds": 300,
+  "repeats": 3,
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+  "runs": [
+    {
+      "run_id": "bench-4393e10a95434cdbb1b44ab1697c18fe",
+      "mode": "periodic",
+      "rate": 10,
+      "repeat": 1,
+      "seconds": 300,
+      "wall_seconds_including_drain": 301.5491665710015,
+      "planned": 3000,
+      "actual_posts": 3000,
+      "dropped_iterations": 0,
+      "accepted": 3000,
+      "http_202": 3000,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3000,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.948626401836309,
+      "submit_ms": {
+        "p(95)": 12,
+        "max": 63,
+        "count": 3000,
+        "med": 9
+      },
+      "queue_ms": {
+        "p50": 1539.484,
+        "p95": 1974.097
+      },
+      "server_ms": {
+        "p50": 1589.085,
+        "p95": 2022.784
+      },
+      "observed_ms": {
+        "count": 3000,
+        "med": 2031,
+        "p(95)": 2193,
+        "max": 2701
+      },
+      "peak_sampled": {
+        "pending": 21,
+        "running": 1,
+        "db_sessions": 12,
+        "policy_api_sessions": 9,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 7.316822999999999
+    },
+    {
+      "run_id": "bench-7ccb16cd3a2540799c80fdbb374d8a5f",
+      "mode": "fast",
+      "rate": 10,
+      "repeat": 1,
+      "seconds": 300,
+      "wall_seconds_including_drain": 300.62772813800075,
+      "planned": 3000,
+      "actual_posts": 3001,
+      "dropped_iterations": 0,
+      "accepted": 3001,
+      "http_202": 3001,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3001,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.982445792965628,
+      "submit_ms": {
+        "p(95)": 14,
+        "max": 162,
+        "count": 3001,
+        "med": 10
+      },
+      "queue_ms": {
+        "p50": 10.308,
+        "p95": 14.308
+      },
+      "server_ms": {
+        "p50": 59.705,
+        "p95": 82.378
+      },
+      "observed_ms": {
+        "count": 3001,
+        "med": 518,
+        "p(95)": 526,
+        "max": 1085
+      },
+      "peak_sampled": {
+        "pending": 5,
+        "running": 1,
+        "db_sessions": 13,
+        "policy_api_sessions": 10,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 6.054199
+    },
+    {
+      "run_id": "bench-d4dd02d8c1dc49d391ff434ad3bd6a88",
+      "mode": "fast",
+      "rate": 10,
+      "repeat": 2,
+      "seconds": 300,
+      "wall_seconds_including_drain": 300.6311531800002,
+      "planned": 3000,
+      "actual_posts": 3001,
+      "dropped_iterations": 0,
+      "accepted": 3001,
+      "http_202": 3001,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3001,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.982332064578744,
+      "submit_ms": {
+        "max": 39,
+        "count": 3001,
+        "med": 10,
+        "p(95)": 13
+      },
+      "queue_ms": {
+        "p50": 9.881,
+        "p95": 12.59
+      },
+      "server_ms": {
+        "p50": 56.021,
+        "p95": 65.225
+      },
+      "observed_ms": {
+        "p(95)": 522,
+        "max": 706,
+        "count": 3001,
+        "med": 518
+      },
+      "peak_sampled": {
+        "pending": 1,
+        "running": 1,
+        "db_sessions": 13,
+        "policy_api_sessions": 10,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 5.060439000000001
+    },
+    {
+      "run_id": "bench-9bc34308f7b246eda839715653d7e44a",
+      "mode": "periodic",
+      "rate": 10,
+      "repeat": 2,
+      "seconds": 300,
+      "wall_seconds_including_drain": 302.6636410430001,
+      "planned": 3000,
+      "actual_posts": 3001,
+      "dropped_iterations": 0,
+      "accepted": 3001,
+      "http_202": 3001,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3001,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.915297356690562,
+      "submit_ms": {
+        "med": 9,
+        "p(95)": 12,
+        "max": 817,
+        "count": 3001
+      },
+      "queue_ms": {
+        "p50": 1589.924,
+        "p95": 2084.039
+      },
+      "server_ms": {
+        "p50": 1636.291,
+        "p95": 2129.926
+      },
+      "observed_ms": {
+        "med": 2032,
+        "p(95)": 2541,
+        "max": 2951,
+        "count": 3001
+      },
+      "peak_sampled": {
+        "pending": 25,
+        "running": 1,
+        "db_sessions": 18,
+        "policy_api_sessions": 15,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 7.162532999999999
+    },
+    {
+      "run_id": "bench-6cc8ad77adfb45eea9a8456a2129a776",
+      "mode": "periodic",
+      "rate": 10,
+      "repeat": 3,
+      "seconds": 300,
+      "wall_seconds_including_drain": 301.6476229969994,
+      "planned": 3000,
+      "actual_posts": 3001,
+      "dropped_iterations": 0,
+      "accepted": 3001,
+      "http_202": 3001,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3001,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.948694341376765,
+      "submit_ms": {
+        "med": 9,
+        "p(95)": 13,
+        "max": 212,
+        "count": 3001
+      },
+      "queue_ms": {
+        "p50": 1522.65,
+        "p95": 1946.279
+      },
+      "server_ms": {
+        "p50": 1568.034,
+        "p95": 1993.726
+      },
+      "observed_ms": {
+        "med": 2030,
+        "p(95)": 2202,
+        "max": 2859,
+        "count": 3001
+      },
+      "peak_sampled": {
+        "pending": 20,
+        "running": 1,
+        "db_sessions": 17,
+        "policy_api_sessions": 14,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 6.670524
+    },
+    {
+      "run_id": "bench-8ae616cde10e4e67a7fef7f1c1f12413",
+      "mode": "fast",
+      "rate": 10,
+      "repeat": 3,
+      "seconds": 300,
+      "wall_seconds_including_drain": 300.6281928060016,
+      "planned": 3000,
+      "actual_posts": 3001,
+      "dropped_iterations": 0,
+      "accepted": 3001,
+      "http_202": 3001,
+      "committed_minus_observed_202": 0,
+      "missed_depth_samples": 0,
+      "http_429": 0,
+      "client_errors": 0,
+      "completed": 3001,
+      "failed": 0,
+      "unfinished": 0,
+      "extra_attempts": 0,
+      "completed_per_s_including_drain": 9.982430363530726,
+      "submit_ms": {
+        "med": 10,
+        "p(95)": 13,
+        "max": 190,
+        "count": 3001
+      },
+      "queue_ms": {
+        "p50": 9.877,
+        "p95": 12.715
+      },
+      "server_ms": {
+        "p50": 55.037,
+        "p95": 62.074
+      },
+      "observed_ms": {
+        "count": 3001,
+        "med": 518,
+        "p(95)": 522,
+        "max": 709
+      },
+      "peak_sampled": {
+        "pending": 1,
+        "running": 1,
+        "db_sessions": 17,
+        "policy_api_sessions": 14,
+        "policy_worker_sessions": 1
+      },
+      "k6_cpu_s": 4.879756000000002
+    }
+  ],
+  "rates": [
+    10
+  ],
+  "client_timer": "wall"
+}

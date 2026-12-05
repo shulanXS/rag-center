@@ -1,26 +1,70 @@
 """Authoritative employee, library and revision lookups for the single-enterprise pilot."""
 
+import asyncio
 import os
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import UTC, date, datetime
 from hashlib import sha256
 
 import psycopg
 from fastapi import HTTPException
 from psycopg.rows import dict_row
+from psycopg_pool import AsyncConnectionPool
 
 from app.core.config import settings
+
+from . import runtime
 
 TENANT = os.getenv(
     "POLICY_TENANT", "policy-pilot" if os.getenv("POLICY_PROFILE") == "demo" else "enterprise"
 )
 
 
+# API lifespan and each Celery child own the pool used on their event loop.
+_pools: dict[asyncio.AbstractEventLoop, AsyncConnectionPool] = {}
+
+
+def _dsn():
+    return settings.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
+
+
+async def open_service_pool(application_name):
+    loop = asyncio.get_running_loop()
+    if loop in _pools:
+        return
+    pool = AsyncConnectionPool(
+        _dsn(),
+        kwargs={"row_factory": dict_row, "application_name": application_name},
+        open=False,
+        min_size=1,
+        max_size=settings.db_pool_size,
+        timeout=settings.db_pool_timeout_seconds,
+        check=AsyncConnectionPool.check_connection,
+    )
+    try:
+        await pool.open(wait=True, timeout=settings.db_pool_timeout_seconds)
+    except BaseException:
+        await pool.close()
+        raise
+    _pools[loop] = pool
+
+
+async def close_service_pool():
+    pool = _pools.pop(asyncio.get_running_loop(), None)
+    if pool is not None:
+        await pool.close()
+
+
 @asynccontextmanager
 async def transaction():
-    dsn = settings.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
-    async with await psycopg.AsyncConnection.connect(dsn, row_factory=dict_row) as conn:
-        yield conn
+    pool = _pools.get(asyncio.get_running_loop())
+    if pool is not None:
+        async with pool.connection() as conn:
+            yield conn
+    else:
+        # One-shot administrative commands have no service lifespan.
+        async with await psycopg.AsyncConnection.connect(_dsn(), row_factory=dict_row) as conn:
+            yield conn
 
 
 def digest(value: str) -> str:
@@ -49,14 +93,26 @@ async def libraries(db, subject):
     )
 
 
-async def sections(db, subject, day: date, *, chunk_ids=None, revision_ids=None, apply_scope=True):
+def effective_bounds(day: date):
+    """The handbook requires visibility on the business date and when access is requested."""
+    if runtime.handbook_demo():
+        today = datetime.now(UTC).date()
+        return min(day, today), max(day, today)
+    return day, day
+
+
+async def sections(db, subject, day: date, *, chunk_ids=None, revision_ids=None, policy_code=None):
     """Return canonical PG text only, with every join constrained to its owning library."""
-    filters = []
-    if apply_scope:
-        filters.append(
-            "(r.audience='全员' OR (r.audience='HR' AND EXISTS (SELECT 1 FROM policy.membership a WHERE a.subject=e.subject AND a.group_name='hr')))"
+    filters = [
+        (
+            "(r.audience='全员' OR (r.audience='HR' AND EXISTS "
+            "(SELECT 1 FROM policy.membership a WHERE a.subject=e.subject AND a.group_name='hr')))"
         )
-    args = [subject, TENANT, day, day]
+    ]
+    args = [subject, TENANT, *effective_bounds(day)]
+    if policy_code is not None:
+        filters.append("r.policy_code=%s AND s.rule->>'topic'='exception'")
+        args.append(policy_code)
     chunk_join = ""
     chunk_id = "NULL::text"
     if chunk_ids is not None:

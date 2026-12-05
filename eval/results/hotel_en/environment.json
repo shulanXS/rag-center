@@ -1,0 +1,73 @@
+{
+  "host": {
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "wsl_vcpus": 6,
+    "docker_memory_bytes": 18860445696,
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "gpu_for_onyx_model": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB"
+  },
+  "python": "3.11.16",
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+  "k6_sha256": "e24c0e749aa5f72ef9bcbf59d137188bb30e0ccd15d7aa4aeac35bda17ce603e",
+  "compose": "5.6.1",
+  "docker_engine": "29.9.2",
+  "images": {
+    "pgvector/pgvector:pg16": [
+      "pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a"
+    ],
+    "quay.io/keycloak/keycloak:26.4.7": [
+      "quay.io/keycloak/keycloak@sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007"
+    ],
+    "docker.elastic.co/elasticsearch/elasticsearch:8.17.10": [
+      "docker.elastic.co/elasticsearch/elasticsearch@sha256:cff047b5ac7bc2c8a470b49c5733e64c1689024455e85630288ef5d9a810f6ca"
+    ],
+    "onyxdotapp/onyx-backend:v5.2.2": [
+      "onyxdotapp/onyx-backend@sha256:2caeefdd5a8da746f09e38608336bd7771129b3ab933395cb1cc0394e004be75"
+    ],
+    "onyxdotapp/onyx-model-server:v5.2.2": [
+      "onyxdotapp/onyx-model-server@sha256:d2f97aef5e7f28224f529a3a0eac5e6e7fb45a74516c7104934519517290c0d9"
+    ],
+    "opensearchproject/opensearch:3.10.1": [
+      "opensearchproject/opensearch@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464"
+    ]
+  },
+  "case_sha256": "e40df2fd68dedd71114b6240e90479d3dd1c74bd6b78bad41c4cca1bf39dd286",
+  "source_sha256": "18d286e8b3dac8faa741b72d4a3fb0c48e7dd41412e380bd3bf31ff1361f9b4c",
+  "candidate_files_sha256": {
+    "app/policy/hotel.py": "2e5af8b81ec61d288e8089c4d4476e1f8049349dff4f1258e715985a1b66268a",
+    "app/policy/hotel_api.py": "76af25baf79da7638ed04ca4d69b3bf5e51c69f25fea882922f8b100939d60f3",
+    "app/policy/hotel_seed.py": "426773e23d46448af51ac5f75956edec532e3e74ebe776e8b07a481bda28420c",
+    "app/policy/hotel_portal.html": "4bf3cba8b1c9b01599327247ef2363bfdc05f7db97a15f6d2c8e842328399fb1",
+    "ops/policy/hotel.compose.yml": "fc27cd9c94e09bd16fc663aa9e8f971638d62abba5670c48411fea9476d91d26",
+    "scripts/hotel_pilot.py": "ae5102dd2bff041c41bd5c108bac623b2e15b0eee67ce65527cc95f228a2ddfd",
+    "scripts/hotel_evaluation.py": "b4cc9dfae8fc6132287a75193e004df2e499e6d92f6bc8b091e8fe7e29aaef79",
+    "scripts/bench/hotel_arrivals.js": "acc4f69d9b7a62c3080d2b88af7a837a93fdedab1236148848a7a8864ca9df5f",
+    "scripts/hotel_load.py": "d76b16789a0e3ed0dd9b45a96baeb8d3f2d6d35bf37c185005d91fb13114814d"
+  },
+  "onyx": {
+    "upstream_commit": "3a2b1db886d9608149a478d0667b0f0ffcb4c683",
+    "edition": "CE Standard v5.2.2, default Assistant, internal search allowed and preferred, no web search, non-streaming",
+    "embedding": "ibm-granite/granite-embedding-97m-multilingual-r2",
+    "chat_model": {
+      "name": "qwen2.5:latest",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      }
+    },
+    "configuration": "One public document, five pinned source sections. PostgreSQL file store. OpenSearch 1 GiB heap. Ollama OpenAI-compatible localhost endpoint. Provider model limit 8192; Ollama reported a loaded context of 4096 tokens. No external inference calls. Default inference settings, no fixed sampling seed."
+  },
+  "verification": {
+    "pytest_full": "407 passed with a disposable pgvector database and the legacy suite's CI Elasticsearch index",
+    "pytest_hotel": 14,
+    "browser": "148.0.7778.96",
+    "fresh_project": "rag-hotel-english"
+  }
+}

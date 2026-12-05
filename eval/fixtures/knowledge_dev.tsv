@@ -1,0 +1,33 @@
+kind	facts	question
+term	issues:12	Who prioritizes product issues and what guides the prioritization?
+term	community:44	Which Community Forum role is responsible for early detection of regressions?
+term	communication:39	What does the ack emoji indicate in Support Slack?
+term	retro:23	What label requests a customer emergency retrospective?
+term	calls:116	How many minutes is a Discovery call expected to take?
+term	conventions:5	Which commit convention triggers semantic versioning in the runbooks project?
+term	contribute:295	Which template is specified for reporting a bug to the issue tracker?
+term	outage:7	What does ops mean in the GitLab.com outage guide?
+paraphrase	issues:47	I know which product group owns a feature. How can I narrow my issue search?
+paraphrase	community:57|community:45	Who makes answers previously given to paying customers discoverable to free users?
+paraphrase	communication:37+communication:38	I signaled that I was looking into a request but cannot handle it. How do I free it up for a teammate?
+paraphrase	retro:29	After participating in a customer emergency, do I have to prepare fresh material for its review?
+paraphrase	calls:132	What type of conversation lets the customer revisit progress on a long-running case?
+paraphrase	contribute:285+contribute:286	How can I check whether a new idea would be welcome before spending time building it?
+paraphrase	conventions:28	Where do the runbook project's Ruby integration tests live and how are they named?
+paraphrase	outage:8	What do reliability engineers call the primary site they normally push changes to?
+cross	retro:40,communication:54+communication:55	Who owns the review of a multi-region support emergency, and where should a related Slack discussion be linked for the ticket record?
+cross	calls:209+calls:210,communication:39	What should a pre-call email set expectations about, and which Slack reaction just confirms understanding?
+cross	community:9,issues:26	Where can community users ask for technical support, and what should Support do before opening a product issue?
+cross	retro:23,issues:93	How can someone request a support emergency review and separately get a PM update about a customer's product issue?
+cross	contribute:295,conventions:10	Which bug template does the contribution guide request, and which formatter does runbook CI use for shell code?
+cross	calls:126,community:44	How long is a troubleshooting call, and which forum role detects early customer-facing regressions?
+cross	outage:7,conventions:15	Where are projects mirrored during a GitLab.com outage, and how are shared dashboard files named?
+cross	retro:56,contribute:292+contribute:293	Must every retro suggestion become work, and how can contributors show support for an existing feature proposal?
+partial	calls:116	What duration is planned for discovery calls, and how long did our last discovery call actually take?
+partial	retro:40	What is the default owner rule for a multi-region emergency retro, and who was named in yesterday's review?
+partial	community:44	What does a forum First Responder look for, and how many regressions did that role identify last Friday?
+partial	conventions:5	What commit convention triggers image builds, and which image tag did my last commit publish?
+none	-	What was the customer satisfaction score for the call I finished this morning?
+none	-	Which support engineer added the retro label to emergency ticket 445709?
+none	-	How much of next quarter's budget was approved for the community forum?
+none	-	What date did my team submit its last individual contributor agreement?

@@ -1,0 +1,23 @@
+{
+  "completed_tasks": {
+    "count": 76,
+    "rate": 0.25299763440191814
+  },
+  "failed_tasks": null,
+  "dropped_iterations": null,
+  "iterations": {
+    "count": 76,
+    "rate": 0.25299763440191814
+  },
+  "final_response_ms": {
+    "avg": 1167.7105263157894,
+    "med": 1121.5,
+    "p(95)": 1644.25,
+    "max": 1951
+  },
+  "http_req_failed": {
+    "fails": 152,
+    "rate": 0,
+    "passes": 0
+  }
+}

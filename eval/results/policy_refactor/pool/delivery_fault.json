@@ -1,0 +1,30 @@
+{
+  "project": "rag-bench-g6crc3",
+  "job": "0fa697b7-bed2-423a-9bbf-c1528aeb1214",
+  "accepted_with_broker_offline": 202,
+  "first_ack_discarded_at_client": true,
+  "replay_same_id": true,
+  "offline": {
+    "state": "pending",
+    "attempts": 0,
+    "finished": false,
+    "delivery": true,
+    "active_lease": null
+  },
+  "before_process_loss": {
+    "state": "running",
+    "attempts": 1,
+    "finished": false,
+    "delivery": true,
+    "active_lease": true
+  },
+  "terminal": {
+    "state": "completed",
+    "attempts": 2,
+    "finished": true,
+    "delivery": false,
+    "active_lease": null
+  },
+  "recovery_seconds_after_process_loss": 100.1032759539994,
+  "result_kind": "answered"
+}

@@ -1,0 +1,476 @@
+{
+  "groups_passed": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "queries": [
+    {
+      "job": "fed38b53-e6ba-4282-bdd0-babe5f43946c",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": null,
+      "kind": "clarify",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 0
+    },
+    {
+      "job": "67575546-00e6-42bb-ae18-aca2bd327475",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 1,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 0
+    },
+    {
+      "job": "96dfd85b-e3a1-484a-a1b1-b58d209675d6",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f",
+      "role": "employee",
+      "business_date": "2026-12-31",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 1,
+      "verified_spans": [
+        {
+          "revision": "21daf4c6-9a45-4ccd-b389-82616a7e95ea",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "21daf4c6-9a45-4ccd-b389-82616a7e95ea",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac"
+      ],
+      "reference_lookups": 0
+    },
+    {
+      "job": "feb71e26-86eb-4e8c-b2c8-4c3d2e20cf33",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "f049ed38-799b-42c2-bcdf-47fb95f037f9",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+          "section": "1",
+          "start": 0,
+          "end": 46
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "fe35ae9b-59c8-47c9-af5e-8592097f3623",
+      "question": "\u4e0a\u6d77\u4f4f\u5bbf\u8d85\u8fc7\u6807\u51c6\u8fd8\u80fd\u62a5\u9500\u5417\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "5272b147-9fda-4dad-8210-3bed8f07547d",
+      "question": "\u4e0a\u6d77\u4f4f\u5bbf\u8d85\u8fc7\u6807\u51c6\u8fd8\u80fd\u62a5\u9500\u5417\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+          "section": "1",
+          "start": 0,
+          "end": 46
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "f6fd199b-bfbb-43a8-8c1b-c757e55b7fe9",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "8649c442-2f5e-4e98-8813-a37252415682",
+          "section": "1",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "8649c442-2f5e-4e98-8813-a37252415682",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "26f268be-24d9-4aee-a456-4a50fa68c1f8",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "8649c442-2f5e-4e98-8813-a37252415682",
+          "section": "1",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "8649c442-2f5e-4e98-8813-a37252415682",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "31b0ebae-4c4f-4626-91ed-056f43cd63cb",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "8649c442-2f5e-4e98-8813-a37252415682",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "48d573ed-81ae-4bf1-8877-0bd92c72afe0",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+          "section": "1",
+          "start": 0,
+          "end": 46
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "4cf7b104-832a-4960-9436-5e7cd8c14021",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+          "section": "1",
+          "start": 0,
+          "end": 46
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "d15246fe-851a-489a-bee8-d04a5ebb1c62",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 2,
+      "verified_spans": [
+        {
+          "revision": "e4054eea-b150-4852-bb11-f690f1e55245",
+          "section": "2",
+          "start": 0,
+          "end": 45
+        },
+        {
+          "revision": "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+          "section": "1",
+          "start": 0,
+          "end": 46
+        }
+      ],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "68e6183c-1aec-4dbd-8a56-6c2111ac9bfa",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "973b4657-0e97-4150-bfe7-4effeb9a64c3",
+      "question": "\u6211\u53bb\u4e0a\u6d77\u51fa\u5dee\uff0c\u9152\u5e97\u6bcf\u665a\u80fd\u62a5\u591a\u5c11\uff1f\u8d85\u51fa\u6807\u51c6\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "32a550fd-f42e-4b7e-a90a-c29247c5d23a",
+      "question": "\u4e0a\u6d77\u77ed\u79df\u8865\u8d34\u662f\u591a\u5c11\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "answered",
+      "citations": 1,
+      "verified_spans": [
+        {
+          "revision": "8c4dd92b-b489-46dc-b186-a425e6164993",
+          "section": "1",
+          "start": 0,
+          "end": 21
+        }
+      ],
+      "evidence_inputs": [
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "8c4dd92b-b489-46dc-b186-a425e6164993",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 0
+    },
+    {
+      "job": "095b5726-65b9-4e6b-b014-37b6f08b9197",
+      "question": "\u4e0a\u6d77\u77ed\u79df\u8865\u8d34\u80fd\u5426\u7279\u6279\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "8c4dd92b-b489-46dc-b186-a425e6164993",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 1
+    },
+    {
+      "job": "8be48bf2-a3e4-4f49-91b7-64f880478bde",
+      "question": "\u4e0a\u6d77\u7684\u80a1\u7968\u4ec0\u4e48\u65f6\u5019\u4e0a\u6da8\uff1f",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "grade": "P2",
+      "kind": "insufficient",
+      "citations": 0,
+      "verified_spans": [],
+      "evidence_inputs": [
+        "09982520-60e3-4312-9736-b1361f93bdd3",
+        "89a7c37c-de26-455d-8f07-4262d70d0eac",
+        "e4054eea-b150-4852-bb11-f690f1e55245"
+      ],
+      "reference_lookups": 0
+    }
+  ],
+  "drill_evidence": {
+    "09": "completed_uncited_input_revoked",
+    "10": "revoked_after_generation_before_publish",
+    "11": "withdrawal_with_projection_paused",
+    "12": "local_render_zero_external_requests"
+  },
+  "idempotent_concurrent_requests": 4,
+  "provider": "local:fixture",
+  "query_outcomes": {
+    "clarify": 1,
+    "answered": 10,
+    "insufficient": 6
+  },
+  "audience_read_paths": {
+    "allow": 6,
+    "deny": 3
+  },
+  "source_checks": [
+    {
+      "role": "employee",
+      "path": "/api/revisions/8649c442-2f5e-4e98-8813-a37252415682/1",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "employee",
+      "path": "/policies/8649c442-2f5e-4e98-8813-a37252415682/sections/1",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "employee",
+      "path": "/api/originals/8649c442-2f5e-4e98-8813-a37252415682",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "hr",
+      "path": "/api/revisions/da0cedf3-3bc0-4567-bbce-5cf47285358f/1",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "hr",
+      "path": "/policies/da0cedf3-3bc0-4567-bbce-5cf47285358f/sections/1",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "hr",
+      "path": "/api/originals/da0cedf3-3bc0-4567-bbce-5cf47285358f",
+      "expected_and_observed": 200
+    },
+    {
+      "role": "employee",
+      "path": "/api/revisions/da0cedf3-3bc0-4567-bbce-5cf47285358f/1",
+      "expected_and_observed": 404
+    },
+    {
+      "role": "employee",
+      "path": "/policies/da0cedf3-3bc0-4567-bbce-5cf47285358f/sections/1",
+      "expected_and_observed": 404
+    },
+    {
+      "role": "employee",
+      "path": "/api/originals/da0cedf3-3bc0-4567-bbce-5cf47285358f",
+      "expected_and_observed": 404
+    }
+  ],
+  "legacy_result_read": true,
+  "receipt_ownership": {
+    "missing_header": 422,
+    "foreign_only": 404,
+    "withdrawn_evidence": 403,
+    "independent_same_key": true
+  }
+}

@@ -1,0 +1,49 @@
+kind	facts	question
+term	escalation:29	Who is the Escalation DRI for an account with a CSM?
+term	response:50,response:51,response:52	What three elements make up the sandwich method for ticket replies?
+term	ooo:51	Which Zendesk macro applies to solved tickets before PTO?
+term	pair:35,pair:36	How long do Crush sessions last and how many support engineers typically attend?
+term	feedback:18	Which Zendesk tag marks a customer complaint for review?
+term	docs:53	Which specialist should review a Support documentation merge request?
+term	incident:9	What is the primary automation tool for the engineering incident process?
+term	architecture:34	Which technology is used to author Grafana dashboards in the runbooks repository?
+term	oncall:16+oncall:17	How long are on-call rotations and how is each day divided?
+term	escalation:47	Whose agreement is required before closing the Account Escalation?
+term	docs:40,docs:41	Which two documentation linters does Support recommend configuring?
+term	incident:21,incident:22	Which Slack command declares an incident and which integrations must be available?
+paraphrase	ooo:27,ooo:28,ooo:29	I'm leaving with a high-priority ticket. Where do I look for the next owner and what if no one is available?
+paraphrase	escalation:39	An account emergency remains open at the end of my shift. Who needs the handoff?
+paraphrase	feedback:24	After we've filed a bug for a customer, where should they follow progress and contribute?
+paraphrase	pair:42,pair:45	Which support meeting helps an engineer identify experts and decide what to do next?
+paraphrase	incident:3+incident:4+incident:5	Our alert concerns one particular service. Where do the specific response instructions live?
+paraphrase	oncall:21+oncall:22+oncall:23	I'm new to reliability and ready to observe someone on duty. How do I sign up?
+paraphrase	escalation:41	We've been on the same emergency call for more than three hours. How should we regroup?
+paraphrase	ooo:46	Why prepare tickets I have already marked solved before going away?
+paraphrase	docs:47	What trace back to the original customer problem belongs in a documentation change description?
+paraphrase	architecture:42,architecture:43	Where are monitoring alert rules written, and what is produced when they are generated?
+paraphrase	incident:30,incident:35	What should I look at to tell the incident channel whether users are still seeing errors?
+paraphrase	frt:9,frt:10	The old first-response service-level page is nearly empty. Where does it point readers now?
+cross	escalation:38,incident:10	I own the customer's emergency ticket during a platform incident. Where should I link the discussion on the ticket, and where does engineering exchange incident information?
+cross	ooo:30+ooo:31,pair:28	We're using a pairing session for a warm high-priority ticket handover before PTO. What ways of conducting that handover are suggested, and how long is a normal pairing session?
+cross	feedback:22,docs:47	A bug complaint exposed a documentation gap. What should the customer receive about the bug, and what reference belongs in the documentation MR description?
+cross	incident:30,architecture:34	We want to revise the runbook dashboard after an incident. Which panel represents user-visible errors and how are dashboard definitions authored?
+cross	oncall:21+oncall:22+oncall:23,incident:21	As a new reliability engineer, how do I join a shadow rotation and what Slack command should I learn to declare an incident?
+cross	ooo:32,response:51	I'm handing a high-severity ticket to a colleague who must ask the customer for more information. What context should I walk them through, and what rationale should the reply include?
+cross	escalation:42,response:52	During an account escalation I'm sending a customer update and request. What should I promise about the next contact, and how does the ticket reply guideline say to close?
+cross	feedback:43+feedback:44+feedback:45+feedback:46,docs:53	A CSM forwarded negative feedback that led to a documentation correction. Which template captures the indirect feedback and who reviews the docs change?
+cross	pair:37,oncall:16+oncall:17	We're arranging group ticket work around engineering on-call. How often do regional Crush sessions meet, and how is the reliability on-call day divided?
+cross	incident:36,architecture:42	After tracing service-level errors we need to adjust monitoring rules. Which triage panel distinguishes affected services and where are the rules authored?
+cross	feedback:18,ooo:46	A complaint ticket was marked solved before I leave. How should I classify the complaint and why does the OOO workflow still apply?
+cross	escalation:39,oncall:13+oncall:14	We are crossing shifts during a customer escalation involving production. Who on the support side receives the handoff and where is the reliability on-call schedule managed?
+partial	oncall:13+oncall:14	Where is the reliability on-call schedule kept, and who is the specific engineer on call right now?
+partial	pair:35	How long should a Crush session last, and who will attend my team's session tomorrow?
+partial	feedback:10+feedback:11	When is the satisfaction survey automatically sent, and what score did customer 247 give last week?
+partial	escalation:29	Who normally owns an account escalation, and what is the name of the CSM assigned to account 4812?
+partial	architecture:34	How should we author a new dashboard and which teammate approved our most recent dashboard change?
+partial	ooo:51	Which macro handles solved tickets before time off, and how many solved tickets are in my queue right now?
+none	-	What is the current balance of the reliability team's training budget?
+none	-	Did the customer for ticket 4418 complete their satisfaction survey yesterday?
+none	-	Which employee is covering my personal support shifts next Wednesday?
+none	-	What was the measured GitLab.com user error percentage at 09:12 UTC this morning?
+none	-	Which reviewer has already approved documentation change 67308?
+none	-	How many escalated customers renewed contracts last month?

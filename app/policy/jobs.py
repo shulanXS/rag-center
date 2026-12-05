@@ -3,6 +3,26 @@
 import asyncio
 import logging
 import os
+from uuid import uuid4
+
+from celery import Celery
+from celery.signals import (
+    worker_init,
+    worker_process_init,
+    worker_process_shutdown,
+    worker_shutdown,
+)
+from fastapi import HTTPException
+from kombu.exceptions import OperationalError as BrokerError
+from psycopg import OperationalError as DatabaseError
+from psycopg.types.json import Jsonb
+
+from app.core.config import settings
+
+from .answer import run_answer
+from .catalog import project_one
+from .privacy import activate
+from .storage import close_service_pool, one, open_service_pool, rows, transaction, validate_inputs
 
 _process_loop = None
 
@@ -11,22 +31,22 @@ def perform(coro):
     global _process_loop
     if _process_loop is None:
         _process_loop = asyncio.new_event_loop()
+    try:
+        _process_loop.run_until_complete(open_service_pool("policy-worker"))
+    except BaseException:
+        coro.close()
+        raise
     return _process_loop.run_until_complete(coro)
 
 
-from uuid import uuid4
-
-from celery import Celery
-from celery.signals import worker_init, worker_process_init
-from fastapi import HTTPException
-from psycopg.types.json import Jsonb
-
-from app.core.config import settings
-
-from .answer import run_answer
-from .catalog import project_one
-from .privacy import activate
-from .storage import one, rows, transaction, validate_inputs
+@worker_process_shutdown.connect
+@worker_shutdown.connect
+def close_worker_connections(**kwargs):
+    global _process_loop
+    if _process_loop is not None:
+        _process_loop.run_until_complete(close_service_pool())
+        _process_loop.close()
+        _process_loop = None
 
 
 @worker_init.connect
@@ -56,11 +76,11 @@ worker.conf.update(
 )
 
 
-async def submit(db, actor, question, day, grade, immediate=None):
+async def submit(db, actor, question, day, grade, immediate=None, *, key=None, fingerprint=None):
     jid = uuid4()
     await db.execute(
-        """INSERT INTO policy.job(id,owner_id,question,travel_date,grade,state,result)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
+        """INSERT INTO policy.job(id,owner_id,question,travel_date,grade,state,result,request_key,request_digest,finished_at)
+        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,CASE WHEN %s THEN clock_timestamp() END)""",
         (
             jid,
             actor,
@@ -69,6 +89,9 @@ async def submit(db, actor, question, day, grade, immediate=None):
             grade,
             "completed" if immediate else "pending",
             Jsonb(immediate) if immediate else None,
+            key,
+            fingerprint,
+            bool(immediate),
         ),
     )
     if not immediate:
@@ -86,13 +109,26 @@ async def dispatch(job_id=None):
             (job_id, job_id),
         )
         for event in due:
-            worker.send_task(
-                "policy.execute", args=[str(event["job_id"])], queue="policy", retry=False
+            await asyncio.to_thread(
+                worker.send_task,
+                "policy.execute",
+                args=[str(event["job_id"])],
+                queue="policy",
+                retry=False,
             )
             await db.execute(
                 "UPDATE policy.delivery SET due_at=now()+interval '10 seconds' WHERE job_id=%s",
                 (event["job_id"],),
             )
+
+
+async def dispatch_after_commit(job_id):
+    try:
+        await dispatch(job_id)
+    except (BrokerError, DatabaseError, OSError) as exc:
+        logging.getLogger("policy.audit").warning(
+            "dispatch deferred job=%s error_class=%s", job_id, type(exc).__name__
+        )
 
 
 async def execute(job_id, *, max_rounds=2):
@@ -123,7 +159,7 @@ async def execute(job_id, *, max_rounds=2):
                 return
             await validate_inputs(db, job["owner_id"], job["travel_date"], current["inputs"])
             await db.execute(
-                "UPDATE policy.job SET state='completed',result=%s,lease_until=NULL WHERE id=%s",
+                "UPDATE policy.job SET state='completed',result=%s,lease_until=NULL,finished_at=clock_timestamp() WHERE id=%s",
                 (Jsonb(result), job_id),
             )
             await db.execute("DELETE FROM policy.delivery WHERE job_id=%s", (job_id,))
@@ -137,8 +173,8 @@ async def execute(job_id, *, max_rounds=2):
         async with transaction() as db:
             current = await one(
                 db,
-                "UPDATE policy.job SET state=%s,lease=NULL,lease_until=NULL WHERE id=%s AND lease=%s RETURNING id",
-                ("failed" if terminal else "pending", job_id, lease),
+                "UPDATE policy.job SET state=%s,lease=NULL,lease_until=NULL,finished_at=CASE WHEN %s THEN clock_timestamp() END WHERE id=%s AND lease=%s RETURNING id",
+                ("failed" if terminal else "pending", terminal, job_id, lease),
             )
             if current and terminal:
                 await db.execute("DELETE FROM policy.delivery WHERE job_id=%s", (job_id,))

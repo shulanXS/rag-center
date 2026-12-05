@@ -12,9 +12,16 @@ postgres_data/
 logs/
 data/uploads/
 eval/reports/
-eval/results/
+eval/results/*
+!eval/results/policy_refactor/
+!eval/results/hotel_en/
+!eval/results/handbook_en/
 eval/datasets/imported_from_feedback.json
 
 # 本地工具与个人笔记，不入库
 .claude/
 zzz/
+
+!eval/results/knowledge/
+eval/results/knowledge/*
+!eval/results/knowledge/release/

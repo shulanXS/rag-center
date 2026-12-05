@@ -1,0 +1,32 @@
+{
+  "actual": {
+    "tasks": 36,
+    "claims": 49,
+    "supported_claims": 35,
+    "answerable": 31,
+    "complete_supported": 19,
+    "false_abstain": 5,
+    "unanswerable": 5,
+    "correct_abstain": 0
+  },
+  "gold": {
+    "tasks": 36,
+    "claims": 35,
+    "supported_claims": 35,
+    "answerable": 31,
+    "complete_supported": 22,
+    "false_abstain": 4,
+    "unanswerable": 5,
+    "correct_abstain": 5
+  },
+  "empty": {
+    "tasks": 36,
+    "claims": 0,
+    "supported_claims": 0,
+    "answerable": 31,
+    "complete_supported": 0,
+    "false_abstain": 31,
+    "unanswerable": 5,
+    "correct_abstain": 5
+  }
+}

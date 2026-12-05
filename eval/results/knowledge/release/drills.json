@@ -1,0 +1,156 @@
+{
+  "generation": "6cb5c5d0f3235e4bb97db4305ab245bf0ff9399de961eaeebf5303b5ad7deb75",
+  "index": {
+    "identical_import_bm25_scores_stable": true,
+    "identical_import_new_vectors": 0,
+    "new_generation_preserves_previous_bm25_scores": true,
+    "previous_visible_during_outage": true,
+    "recovered_from_outbox": true,
+    "delivery_ms": 278.3,
+    "modified_chunk_new_vectors": 1,
+    "delete_publish_ms": 125.5,
+    "old_revision_and_deleted_source_hidden": true
+  },
+  "access": {
+    "bm25": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "dense": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "rrf": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "same_question": {
+      "supplement": true,
+      "question": "Which Slack command declares an engineering incident and how should Support hand over an ongoing account escalation?",
+      "employee": {
+        "status": "partial",
+        "lines": [
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            17
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            32
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            36
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            39
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            40
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            41
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            43
+          ]
+        ]
+      },
+      "reviewer": {
+        "status": "answer",
+        "lines": [
+          [
+            "gitlab-com/runbooks/docs/incidents/README.md",
+            21
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            807
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            808
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            100
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            102
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            103
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            104
+          ],
+          [
+            "gitlab-com/runbooks/README.md",
+            105
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            17
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            32
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            36
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            39
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            40
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            41
+          ],
+          [
+            "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+            43
+          ]
+        ]
+      }
+    },
+    "owner_only": true,
+    "reopen_after_revoke": 409,
+    "source_after_revoke": 404,
+    "revoke_before_input_model_calls": 0,
+    "revoke_after_accept_publish": 409,
+    "uncited_input_withdrawal_blocks_history": true
+  },
+  "one_connection_followup": {
+    "pool_max_size": 1,
+    "reader": "deterministic fixture to request a second retrieval",
+    "reader_calls": 2
+  }
+}

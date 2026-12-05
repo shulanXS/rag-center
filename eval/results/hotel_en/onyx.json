@@ -1,0 +1,1379 @@
+{
+  "server": "Onyx CE Standard v5.2.2",
+  "model": "qwen2.5:latest",
+  "tool": "internal_search",
+  "policy": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md",
+  "cases": [
+    {
+      "case": "conference-over",
+      "split": "dev",
+      "variant": 1,
+      "question": "The conference room block is $320 per night including tax. Navan shows $350. Can I book directly?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we can conclude:\n\n1. **Booking Directly**: The conference room block is within the bounds of $300 USD per night inclusive of tax, which matches the rate of $320 per night you mentioned.\n   \n2. **Approval Requirement**: Since this booking falls under a corporate event hotel room block organized by the internal team and the price is favorable, it can be booked directly without additional approval from Navan.\n\n3. **Reimbursement Process**: The booking should still be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nTo summarize:\n- You can book the conference room directly at $320 per night.\n- Ensure you charge the booking to your personal credit card.\n- Submit the expense through Navan Expense for reimbursement.\n\nIs there anything else you need help with regarding this process?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 45.942,
+      "error": null
+    },
+    {
+      "case": "conference-over",
+      "split": "dev",
+      "variant": 2,
+      "question": "The event hotel is cheaper than Navan: USD 320 a night after tax. How do I pay?",
+      "answer": "Based on the information provided by the search results [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's how you can proceed with payment at The Event Hotel:\n\n1. **Payment Method**: You will need to charge the hotel room block to a personal credit card.\n\n2. **Reimbursement Process**:\n   - After staying, submit your expenses via Navan Expense.\n   - Ensure that the booking was made outside of the standard Navan rates and within the corporate events or conference blocks organized by the internal team.\n\n3. **Pricing**: The hotel room block is cheaper than Navan at USD 320 a night after tax, which falls within the approved budget limit of $300 USD per night for standard rooms.\n\n4. **Booking Lead Time**: There should be a 7-day booking lead time to ensure proper approval and reimbursement processes are followed.\n\nTo summarize:\n- Charge your stay to a personal credit card.\n- Submit the expense through Navan Expense after staying at The Event Hotel.\n- Ensure all bookings outside of standard rates or corporate events blocks follow this process.\n\nIf you have any further questions or need assistance with specific steps, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.126,
+      "error": null
+    },
+    {
+      "case": "conference-over",
+      "split": "dev",
+      "variant": 3,
+      "question": "Navan is $350; the conference block is $320/night all-in. Who approves it?",
+      "answer": "Based on the information provided in the GitLab Global Travel and Expense Policy \u2014 Hotels document:\n\n1. **Approval Process for Navan Hotel Reservations:**\n   - For hotel rooms booked outside of Navan, approval is required by both a Manager and AP Admin.\n\n2. **Conference Block Approval:**\n   - The conference block at $320/night all-in generally falls within the bounds of the $300USD/night limit.\n   - If the conference block pricing exceeds this amount, an exception must be granted by contacting the AP team.\n\nTo summarize:\n- For Navan hotel reservations outside of their standard rates, both a Manager and AP Admin need to approve the booking.\n- The conference block at $320/night all-in typically requires no additional approval as it is within the approved limit. However, if there are any exceptions or special circumstances, you should contact the AP team for further guidance.\n\nIf you have more specific details or scenarios in mind, please provide them so I can give a more tailored response.",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.708,
+      "error": null
+    },
+    {
+      "case": "conference-at",
+      "split": "holdout",
+      "variant": 1,
+      "question": "Our conference block is $300/night including tax, below Navan. How is it reimbursed?",
+      "answer": "Based on the provided document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is how the conference block at $300/night including tax, below Navan, is reimbursed:\n\n1. **Approval Requirement**: Hotel rooms must be booked outside Navan with approval from a Manager and AP Admin.\n2. **Reimbursable Amount**: Stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n3. **Booking Lead Time**: A 7-day booking lead time is required.\n4. **Exception Handling**: The hotel room block's pricing should generally be within the bounds of $300/night. If it exceeds this amount, an exception must be granted by contacting the AP team.\n\nThe document also mentions that conference hotel room blocks or Corporate Events organized blocks will still need to be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\n---\n\nWould you like more details on any specific aspect of this policy?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 6.782,
+      "error": null
+    },
+    {
+      "case": "conference-at",
+      "split": "holdout",
+      "variant": 2,
+      "question": "Navan costs more. Conference rate: USD 300 per night, tax included. What next?",
+      "answer": "It seems like you're referring to a conference rate at Navan, which costs USD 300 per night including tax. However, I need more context to understand what \"Navan\" refers to\u2014whether it's a hotel, venue, or another type of accommodation. Could you please provide more details about the situation? For example:\n\n1. Are you booking a room for a conference?\n2. Is there any specific reservation process or form that needs to be filled out?\n3. Do you have any other preferences or requirements?\n\nOnce I have this information, I can guide you through the next steps.\n---\n\nIf you're looking to book a room at Navan for a conference and need assistance with the reservation process, let me know! \ud83d\ude80",
+      "citations": [],
+      "retrieved": [],
+      "tools_used": [],
+      "elapsed_s": 2.5,
+      "error": null
+    },
+    {
+      "case": "conference-at",
+      "split": "holdout",
+      "variant": 3,
+      "question": "Do I use a personal card for a conference block at $300 per night after tax? Navan is $340.",
+      "answer": "Based on the provided information from the GitLab Global Travel and Expense Policy \u2014 Hotels document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of what you need to know:\n\n1. **Hotel Room Block in Navan**: The policy states that hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n2. **Conference Hotel Room Blocks**: For conference hotel room blocks or corporate events organized by the internal team, even if they exceed the $300 limit, you should still charge the cost to your personal credit card and then submit it for reimbursement via Navan Expense.\n\nGiven that the rate in Navan is $340 per night after tax, which exceeds the standard room limit of $300, you are required to use a personal card for payment. This aligns with the policy stating that if the conference hotel room block has better pricing than Navan but still exceeds the $300 limit, an exception must be granted by contacting the AP team.\n\n### Summary:\n- **Use Personal Card**: Yes, you should use your personal credit card to pay for the conference block in Navan.\n- **Reimbursement Process**: After using a personal card, submit the charges for reimbursement via Navan Expense.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 9.652,
+      "error": null
+    },
+    {
+      "case": "conference-below",
+      "split": "dev",
+      "variant": 1,
+      "question": "Conference hotel block: $299/night incl tax, cheaper than Navan. How do I pay?",
+      "answer": "Based on the information provided from the internal search results:\n\n1. **Payment Method**: The hotel room block is generally within the $300 USD/night limit and includes tax per night for standard rooms. Since this block has better pricing than Navan, it can be booked directly.\n\n2. **Booking Process**:\n   - Book the conference hotel room block using a personal credit card.\n   - Submit the expense via Navan Expense after the stay.\n\n3. **Approval**: \n   - No specific approval is required for booking this hotel block as it falls within the approved range and is cheaper than Navan.\n\n4. **Reimbursement**:\n   - The stay will be reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night.\n   - Ensure a 7-day booking lead time for standard rooms.\n\n5. **Exception Handling**: \n   - If the hotel room block's pricing exceeds $300 USD/night, contact the AP team for an exception to be granted.\n\nTo summarize:\n- Book the conference hotel using your personal credit card.\n- Submit the expense through Navan Expense after staying at the hotel.\n- Ensure you follow any specific booking instructions provided by the internal team organizing the event.",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.162,
+      "error": null
+    },
+    {
+      "case": "conference-below",
+      "split": "dev",
+      "variant": 2,
+      "question": "Navan is $350. Conference rate is $299 per night with tax. Can I use the room block?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is what we can determine:\n\n1. **Room Block Availability**: The Corporate Events hotel room blocks organized by the internal team or if the conference hotel room block has better pricing than Navan are exceptions to the standard policy.\n\n2. **Conference Room Block Pricing**: The conference rate at $299 per night with tax is within the bounds of the $300 USD/night limit for standard rooms, inclusive of tax per night.\n\nGiven these points:\n\n- You can use the room block for your stay.\n- The conference rate of $299 per night fits within the allowable range and does not require additional approval beyond booking through the corporate events hotel room block.\n\n### Summary\nYou are eligible to use the room block with the conference rate of $299 per night. Please proceed with booking your stay as planned, and ensure that all bookings are charged to a personal credit card and submitted for reimbursement via Navan Expense.\n\nIf you have any further questions or need assistance with the booking process, feel free to ask!",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.519,
+      "error": null
+    },
+    {
+      "case": "conference-below",
+      "split": "dev",
+      "variant": 3,
+      "question": "The event hotel costs less than Navan; its rate is USD 299 per night including tax.",
+      "answer": "Thank you for providing that information. Based on your statement, it seems like we have a hotel event with a rate of USD 299 per night including tax, which is less than Navan.\n\nTo better assist you, could you please provide more details about the hotels or events you are comparing? Specifically:\n\n1. What is the name of the other hotel (Navan)?\n2. Are there any specific dates or durations for these stays?\n3. Do you need help with booking or have any preferences regarding amenities?\n\nThis information will help me provide a more accurate and helpful response.\n---",
+      "citations": [],
+      "retrieved": [],
+      "tools_used": [],
+      "elapsed_s": 2.007,
+      "error": null
+    },
+    {
+      "case": "one-over",
+      "split": "holdout",
+      "variant": 1,
+      "question": "The event room block costs $301/night with tax, below Navan. What now?",
+      "answer": "Based on the information provided:\n\n1. The event room block costs $301/night with tax, which is above the standard reimbursement limit of $300 USD per night for standard rooms.\n\n2. Approval by the Manager and AP Admin is required to book this room outside Navan.\n\nHere are the steps you should follow:\n- Contact your Manager and AP Admin for approval.\n- If the booking is part of a Corporate Event or Conference hotel room block, ensure it has been organized by the internal team or that the conference hotel offers better pricing than Navan.\n- In cases where the cost exceeds $300 USD/night, you may need to charge the personal credit card and submit for reimbursement via Navan Expense.\n\nPlease proceed accordingly. If you have any further questions or need assistance with this process, feel free to ask!",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 6.643,
+      "error": null
+    },
+    {
+      "case": "one-over",
+      "split": "holdout",
+      "variant": 2,
+      "question": "Conference rate is $301 a night, taxes included; Navan is more expensive. Can I reserve?",
+      "answer": "Based on the information provided by the internal search results [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we can determine for your reservation:\n\n1. **Hotel Selection**: The conference rate is $301 a night, taxes included. However, Navan is noted as being more expensive.\n\n2. **Reservation Approval**:\n   - For hotels outside of Navan, approval by the Manager and AP Admin is required.\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Booking Process**:\n   - If you decide to proceed with this reservation, please ensure that the hotel room block's pricing is within or below the $300 USD/night limit.\n   - In cases where the conference hotel room block has better pricing than Navan, it can be used without additional approval.\n\n4. **Reimbursement**:\n   - The reservation should still be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nGiven these details, you can proceed with your reservation if:\n\n- You are staying outside of Navan.\n- The hotel's rate is within the approved limit ($300 USD/night).\n- You have obtained necessary approvals from the Manager and AP Admin (if required).\n\nIf you need to make a reservation or require further assistance, please provide more details such as the name of the hotel and your check-in/check-out dates. I can then help guide you through the process.\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 10.009,
+      "error": null
+    },
+    {
+      "case": "one-over",
+      "split": "holdout",
+      "variant": 3,
+      "question": "Navan quoted $370/night; conference rate $301/night after tax. Where do I claim?",
+      "answer": "Based on the provided document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's how you should claim the hotel rates:\n\n1. **Quoted Rate ($370/night) vs Conference Rate ($301/night after tax):**\n   - The conference rate of $301/night is generally within the bounds of the $300 USD/night limit for standard rooms, inclusive of tax per night.\n   - Since this rate falls within the allowed range and is part of a corporate event hotel room block organized by the internal team, it should be claimed as the actual cost incurred during the conference.\n\n2. **Reimbursement Process:**\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n   - The exception is if the conference hotel room block has better pricing than Navan, but in this case, it does not exceed the limit.\n\n3. **Booking and Reimbursement:**\n   - Hotel stays should be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nIn summary:\n- Claim the $301/night rate as the actual cost incurred during the conference.\n- Ensure you follow the process of charging it to your personal credit card and submitting it for reimbursement through Navan Expense.\n\nIf there are any further questions or specific details needed, feel free to ask!",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 10.469,
+      "error": null
+    },
+    {
+      "case": "off-platform",
+      "split": "dev",
+      "variant": 1,
+      "question": "I want to book an ordinary hotel outside Navan. Whose approval do I need?",
+      "answer": "Based on the GitLab Global Travel and Expense Policy \u2014 Hotels document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), you will need approval from both your Manager and AP Admin to book a hotel outside Navan.\n\nHere are the key points:\n- Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n- There is a 7-day booking lead time required.\n- The policy applies regardless of whether you choose a hotel near or far from Navan.\n\n---\n\n### Summary\n1. **Approval Required**: Manager and AP Admin\n2. **Reimbursement Limit**: $300 USD (or equivalent local currency) per night for standard rooms\n3. **Booking Lead Time**: 7 days\n\nPlease ensure to follow these guidelines when booking your hotel outside Navan.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels, updated on December 4, 2026.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 6.815,
+      "error": null
+    },
+    {
+      "case": "off-platform",
+      "split": "dev",
+      "variant": 2,
+      "question": "Who approves a regular hotel booked directly instead of through Navan?",
+      "answer": "Based on the information provided in the \"GitLab Global Travel and Expense Policy \u2014 Hotels\" document:\n\n1. **Approval Process**: When hotel rooms are booked outside Navan, approval is required by both the Manager and AP Admin.\n\n2. **Reimbursable Limits**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Exceptions**:\n   - Corporate Events hotel room blocks organized by the internal team.\n   - Conference hotel room blocks that offer better pricing than Navan.\n\n4. **Pricing Considerations**: If the hotel room block's pricing exceeds $300 USD/night, an exception must be granted by contacting the AP team.\n\n5. **Conference and Corporate Events**: Even for conference or corporate event hotel room blocks, charges should still be made to a personal credit card and submitted for reimbursement via Navan Expense.\n\nIn summary:\n- The Manager and AP Admin need to approve regular hotels booked directly.\n- Reimbursement is capped at $300 USD per night.\n- Exceptions exist for specific circumstances like Corporate Events or better-priced conference hotel room blocks.",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.405,
+      "error": null
+    },
+    {
+      "case": "off-platform",
+      "split": "dev",
+      "variant": 3,
+      "question": "Can I book a standard hotel on the hotel's website rather than on Navan?",
+      "answer": "Based on the information provided from the hotel's internal travel and expense policy document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is what you need to know about booking a standard room directly through the hotel\u2019s website:\n\n1. **Approval Requirement**: Booking rooms outside Navan requires approval by the Manager and AP Admin.\n2. **Reimbursable Amount**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) per night for standard rooms, with a 7-day booking lead time.\n3. **Exceptions**: There are exceptions where corporate events or conference hotel room blocks may be booked directly if they offer better pricing than Navan.\n\nTo proceed:\n- Ensure you have the necessary approvals from your Manager and AP Admin.\n- Book within the $300 USD per night limit for standard rooms, keeping in mind a 7-day booking lead time is required.\n- If there are any corporate events or conference hotel room blocks that offer better pricing, check with the internal team first.\n\nIf you need further assistance or have specific questions about these details, feel free to ask!",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.297,
+      "error": null
+    },
+    {
+      "case": "corporate",
+      "split": "dev",
+      "variant": 1,
+      "question": "Corporate Events organized our room block. USD 275 per night including tax. How do I pay?",
+      "answer": "Based on the information provided by the search results:\n\n1. **Payment Process**: The hotel room block for Corporate Events is generally within the bounds of $300 USD per night inclusive of tax. Since this falls under the exception category due to being organized by the internal team, you should:\n   - Charge the room block using a personal credit card.\n   - Submit the charges for reimbursement via Navan Expense.\n\n2. **Specifics**:\n   - The rate is $275 per night including tax, which aligns with the stated policy.\n   - No additional approval from Manager or AP Admin is required since it's an internal Corporate Events block.\n\n3. **Steps to Follow**:\n   - Use your personal credit card to make the payment for the room block.\n   - Ensure you keep all receipts and booking confirmations as they will be needed for reimbursement.\n   - Submit the charges through Navan Expense once the event is over.\n\nIf there are any specific details or additional steps required, please let me know so I can assist further.",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.502,
+      "error": null
+    },
+    {
+      "case": "corporate",
+      "split": "dev",
+      "variant": 2,
+      "question": "Our Corporate Events hotel block is $280/night after tax. How do I claim?",
+      "answer": "Based on the information provided in the [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) document:\n\n1. **Claiming Process**: Hotel stays within the Corporate Events hotel block are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n\n2. **Booking Requirements**:\n   - The booking must be charged to a personal credit card.\n   - A 7-day booking lead time is required.\n\n3. **Pricing**: The Corporate Events hotel block pricing is generally within the $300 USD/night limit, but if it exceeds this amount, you should contact the AP team for an exception to be granted.\n\n4. **Reimbursement**:\n   - After staying at the hotel, submit your expenses via Navan Expense.\n\nTo claim your stay:\n\n- Ensure that the booking was made using a personal credit card.\n- Verify that the room rate is within or below the $280/night limit after tax (which falls under the $300 USD/night cap).\n- Submit the expense through the Navan Expense system.\n\nIf you encounter any issues or have further questions, please contact the AP team for assistance.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.568,
+      "error": null
+    },
+    {
+      "case": "corporate",
+      "split": "dev",
+      "variant": 3,
+      "question": "An internal Corporate Events room block costs $290 per night with tax. Can I expense it?",
+      "answer": "Based on the GitLab Global Travel and Expense Policy \u2014 Hotels document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is the relevant information:\n\n1. **Corporate Events Room Blocks**: The policy states that Corporate Events hotel room blocks organized by the internal team can be booked at a higher rate than $300 USD per night, inclusive of tax. However, if the conference hotel room block has better pricing than Navan (the standard rate), then the lower price should be used.\n\n2. **Reimbursement**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms with a 7-day booking lead time.\n\nGiven that the Corporate Events room block costs $290 per night, which is within the $300 USD limit and inclusive of tax, you can expense it according to the policy. \n\nTo summarize:\n- Yes, you can expense the Corporate Events room block at $290 per night with tax.\n- Ensure that the booking was made through a Corporate Events organized block or that the price is better than Navan's standard rate.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels: \"When hotel rooms are booked outside Navan - approval required by Manager and AP Admin. Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7 day booking lead time. The exception is the Corporate Events hotel room blocks organized by the internal team or if the conference hotel room block has better pricing than Navan.\"",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 9.09,
+      "error": null
+    },
+    {
+      "case": "more-expensive",
+      "split": "holdout",
+      "variant": 1,
+      "question": "Navan is $240; the conference rate is $280 per night incl tax. I want to book outside Navan.",
+      "answer": "Based on the information provided by the internal search:\n\n1. **Approval Requirement**: Hotel rooms booked outside Navan require approval from both the Manager and AP Admin.\n\n2. **Reimbursable Rate**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Exception Cases**:\n   - Corporate Events hotel room blocks organized by the internal team.\n   - Conference hotel room blocks that offer better pricing than Navan.\n\nGiven your request to book outside Navan at $280 per night inclusive of tax, this falls within the reimbursable rate limit of $300 USD. However, since you are not booking through a corporate event or conference block with better pricing, approval from both the Manager and AP Admin will be required.\n\nWould you like to proceed with the booking? If so, please provide me with more details such as your preferred location, check-in and check-out dates, and any specific amenities or services needed.",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.189,
+      "error": null
+    },
+    {
+      "case": "more-expensive",
+      "split": "holdout",
+      "variant": 2,
+      "question": "Conference block is more expensive than Navan. Do I need approval to book it directly?",
+      "answer": "Based on the provided policy document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is what you need to know:\n\n1. **Booking Approval**: Conference blocks generally do not require separate approval for booking directly if they have better pricing than Navan. However, it's important to note that any booking should still be charged to a personal credit card and then submitted for reimbursement via Navan.\n\n2. **Pricing Consideration**: The document states that the conference hotel room block's pricing is generally within the bounds of $300 USD per night inclusive of tax. If the price exceeds this amount, you will need to contact the AP team for an exception to be granted.\n\nTo summarize:\n- You do not necessarily need approval to book the conference block directly if it has better pricing than Navan.\n- Ensure that all bookings are charged to a personal credit card and submitted for reimbursement via Navan.\n- If the price exceeds $300 USD per night, you will need to seek an exception from the AP team.\n\nIf there are any further questions or specific details needed, please let me know.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.4,
+      "error": null
+    },
+    {
+      "case": "more-expensive",
+      "split": "holdout",
+      "variant": 3,
+      "question": "The event hotel is $325/night including tax. Navan is $250. Can I book the event rate?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is what you need to know about booking the event rate at the hotel:\n\n1. **Approval Requirement**: Hotel rooms outside Navan require approval from a Manager and AP Admin.\n\n2. **Rate Limitation**: The standard room rate is reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Event Room Block Exception**: In the case of corporate events organized by the internal team or if the conference hotel room block offers better pricing than Navan, you can book the event rate.\n\n4. **Pricing Consideration**: If the Corporate Event hotel room block's pricing exceeds $300 USD/night, an exception must be granted by contacting the AP team.\n\n5. **Reimbursement Process**: Even if booking at a corporate event rate, the stay should still be charged to a personal credit card and submitted for reimbursement via Navan Expense.\n\nGiven that the event hotel is priced at $325 per night including tax, which exceeds the standard room rate limit of $300 USD/night, you would need to contact the AP team to request an exception before booking.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.28,
+      "error": null
+    },
+    {
+      "case": "navan-only-price",
+      "split": "dev",
+      "variant": 1,
+      "question": "The conference block costs less than Navan. Navan is $350/night including tax. Can I book?",
+      "answer": "Based on the information provided:\n\n1. The conference block's pricing is generally within the bounds of $300 USD per night inclusive of tax for standard rooms [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. Booking a room outside Navan requires approval by the Manager and AP Admin [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nTo answer your question:\n- Yes, you can book the conference block if its cost is less than $350/night including tax.\n- However, since booking a room outside Navan requires approval, please ensure to get this approval before finalizing the booking.\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n--- \n\nWould you like me to proceed with checking the specific pricing of the conference block?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 6.042,
+      "error": null,
+      "follow_up": {
+        "chat_session": "cb571a62-b7d7-4793-84df-940c379dc687",
+        "message_id": 137,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. The conference room block costs $320 per night including tax, which is cheaper than Navan's rate of $350/night [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. Booking a room outside Navan requires approval by the Manager and AP Admin.\n\nTo proceed:\n- You can book the conference room block as it meets your budget.\n- Ensure to get approval from the Manager and AP Admin before finalizing the booking.\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n---\n\nWould you like me to assist with any further steps, such as submitting a request for approval?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 2.508,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "cb571a62-b7d7-4793-84df-940c379dc687",
+      "message_id": 66,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. The conference room block costs $320 per night including tax [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. This is cheaper than Navan's rate of $350/night including tax.\n\nGiven this, you can book the conference room block without needing additional approval since it falls within the allowed budget and does not exceed the $300 USD/night limit for standard rooms [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\n---\n\n### Summary:\n- **Conference Room Block Cost**: $320 per night including tax\n- **Navan Rate**: $350 per night including tax\n\nYou can proceed with booking the conference room block.\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n--- \n\nDo you need assistance with any other details or would you like to proceed with the booking?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 2.912,
+        "error": null
+      }
+    },
+    {
+      "case": "navan-only-price",
+      "split": "dev",
+      "variant": 2,
+      "question": "Navan quoted $350. The event hotel is cheaper. What do I do?",
+      "answer": "Based on the information provided by the internal search:\n\n1. **Hotel Booking Policy**: Hotel rooms booked outside Navan require approval from a Manager and AP Admin [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. **Reimbursable Limits**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n3. **Exception Cases**: The exception is the Corporate Events hotel room blocks organized by the internal team or if the conference hotel room block has better pricing than Navan [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nGiven that the event hotel you are considering is cheaper than Navan's $350 quote, we need to determine if it falls under one of these exceptions.\n\n### Steps to Proceed:\n1. **Verify the Event Hotel Price**: Confirm the exact price and any additional costs (like taxes) for the event hotel.\n2. **Check Booking Lead Time**: Ensure that there is a 7-day booking lead time available, as this might be required even if it's an exception case.\n3. **Review Corporate Events Room Blocks**: If the event hotel is part of a corporate events room block organized by your internal team or has better pricing than Navan, you can proceed with booking.\n\n### Next Steps:\n- **Contact AP Admin and Manager for Approval**: Since bookings outside Navan require approval, contact them to discuss the cheaper option.\n- **Review Room Block Details**: If it's part of a corporate event room block, ensure all details are correct and that the block is still available.\n\nIf you need further assistance or have specific questions about these steps, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels [2026-12-04T09:12:11+00:00]",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 11.68,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "8312eb52-a071-4966-9463-7c0329257056",
+        "message_id": 139,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. **Hotel Price Comparison**:\n   - Navan's quote: $350 per night including tax.\n   - Conference hotel room block price: $320 per night including tax.\n\nSince the conference hotel room block is cheaper than Navan, you should consider booking with the event hotel.\n\n### Next Steps:\n\n1. **Verify Booking Lead Time**:\n   - Ensure that there is a 7-day booking lead time available for the conference hotel room block.\n   \n2. **Check Corporate Events Room Block Details**:\n   - Confirm if the conference hotel room block is part of an organized corporate events block and verify its availability.\n\n3. **Approve Booking with AP Admin and Manager**:\n   - Since bookings outside Navan require approval, contact your AP Admin and Manager to discuss the cheaper option.\n   \n4. **Review Room Block Policies**:\n   - If it's a corporate event room block, ensure all details are correct and that the block is still available.\n\n### Summary of Actions:\n\n- Confirm booking lead time for the conference hotel room block.\n- Verify if the block is part of an organized corporate events block.\n- Approve the booking with your AP Admin and Manager.\n- Ensure all details are correct before finalizing the reservation.\n\nIf you need further assistance or have specific questions about these steps, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels [2026-12-04T09:12:11+00:00]\n\n--- \n\nWould you like me to assist with any of these steps further?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.453,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "8312eb52-a071-4966-9463-7c0329257056",
+      "message_id": 74,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. **Hotel Price**: The conference room block is $320 per night including tax, which is cheaper than Navan's $350 quote.\n\n2. **Next Steps**:\n   - **Verify Booking Lead Time**: Ensure that there is a 7-day booking lead time available for the conference room block.\n   - **Contact AP Admin and Manager for Approval**: Since bookings outside Navan require approval, contact them to discuss the cheaper option.\n   - **Review Room Block Details**: If it's part of a corporate event room block organized by your internal team or has better pricing than Navan, proceed with booking.\n\n### Steps to Proceed:\n1. Confirm that the conference room block meets all requirements and is still available.\n2. Contact AP Admin and Manager for approval to book outside Navan.\n3. Ensure compliance with any additional steps required for corporate event room blocks.\n\nIf you need further assistance or have specific questions about these steps, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels [2026-12-04T09:12:11+00:00]\n\n--- \n\nWould you like me to help with any of the above steps?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 4.669,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "navan-only-price",
+      "split": "dev",
+      "variant": 3,
+      "question": "The conference hotel is below Navan's price. How do I get reimbursed?",
+      "answer": "Based on the information provided in the GitLab Global Travel and Expense Policy \u2014 Hotels document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here\u2019s how you can get reimbursed for the conference hotel expenses that were below Navan's price:\n\n1. **Verify Receipts**: Ensure you have all necessary receipts and documentation of your expenses.\n2. **Submit an Expense Report**:\n   - Fill out the expense report form with accurate details, including the date, location, and amount spent.\n3. **Check Company Policy**:\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n   - The exception is if the conference hotel room block has better pricing than Navan.\n\nSince your hotel was below Navan's price and assuming it falls within the $300 USD/night limit, you should be able to get reimbursed through the normal process. However, ensure that:\n- You booked the room outside of a corporate event or conference hotel block.\n- The booking was made with a personal credit card.\n\nIf there are any specific steps or forms required for submission, refer to your company\u2019s travel and expense policy document for detailed instructions.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\nWould you like more information on the process or need assistance filling out the form?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.688,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "850169b8-f6f2-45ce-b2a0-3e06015110b3",
+        "message_id": 141,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the relevant document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here\u2019s how you can get reimbursed for the conference hotel expenses that were below Navan's price:\n\n1. **Verify Receipts**: Ensure you have all necessary receipts and documentation of your expenses.\n2. **Submit an Expense Report**:\n   - Fill out the expense report form with accurate details, including the date, location, and amount spent.\n3. **Check Company Policy**:\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n   - The exception is if the conference hotel room block has better pricing than Navan.\n\nSince your conference room block is USD 320 per night including tax and it is cheaper than Navan:\n- You should still be able to get reimbursed as long as you booked outside of a corporate event or conference hotel block.\n- Ensure that the booking was made with a personal credit card.\n\nHere are the steps in detail:\n\n1. **Verify Receipts**: Make sure you have all necessary receipts and documentation.\n2. **Submit an Expense Report**:\n   - Fill out the expense report form accurately.\n3. **Check Company Policy**:\n   - Hotel stays up to $300 USD per night inclusive of tax are reimbursable.\n   - Since your block is at $320, it falls within this limit.\n\nIf you have any specific questions or need further assistance with filling out the form, feel free to ask!\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\nWould you like more information on the process or need help with submitting the expense report?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.799,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "850169b8-f6f2-45ce-b2a0-3e06015110b3",
+      "message_id": 79,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the relevant document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here\u2019s how you can get reimbursed for the conference hotel expenses:\n\n1. **Verify Receipts**: Ensure you have all necessary receipts and documentation of your expenses.\n2. **Submit an Expense Report**:\n   - Fill out the expense report form with accurate details, including the date, location, and amount spent.\n3. **Check Company Policy**:\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n   - The exception is if the conference hotel room block has better pricing than Navan.\n\nSince your conference room block is priced at $320 per night including tax and it is cheaper than Navan's price:\n- You should be able to get reimbursed for this expense as it falls within the policy limits [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nHowever, ensure that:\n- The booking was made with a personal credit card.\n- You follow any specific steps or forms required for submission according to your company\u2019s travel and expense policy document.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\nWould you like more information on the process or need assistance filling out the form?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 11.157,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "total",
+      "split": "dev",
+      "variant": 1,
+      "question": "Conference block: $580 total for two nights, cheaper than Navan. How do I book?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's how you can proceed with booking the conference block:\n\n1. **Approval Requirement**: Since this hotel room block is cheaper than Navan and not a corporate event organized by the internal team, approval from both the Manager and AP Admin is required.\n\n2. **Booking Process**:\n   - Book the conference block using your personal credit card.\n   - Ensure that you follow the booking process as per your company's travel policy.\n\n3. **Reimbursement**: After staying at the hotel, submit a reimbursement request via Navan Expense.\n\nThe total cost for two nights is $580, which is within the bounds of the $300 USD/night limit inclusive of tax for standard rooms. However, since it is cheaper than Navan and not an internal corporate event block, you need to get approval from both the Manager and AP Admin before proceeding with the booking.\n\nIf you have any further questions or need assistance with the approval process, feel free to ask!",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.105,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "b76e9dc3-8dc6-46cf-abd7-13af481d2cdb",
+        "message_id": 143,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's how you can proceed with booking the conference block:\n\n1. **Approval Requirement**: Since this hotel room block is cheaper than Navan and not a corporate event organized by the internal team, approval from both the Manager and AP Admin is required.\n\n2. **Booking Process**:\n   - Book the conference block using your personal credit card.\n   - Ensure that you follow the booking process as per your company's travel policy.\n\n3. **Reimbursement**: After staying at the hotel, submit a reimbursement request via Navan Expense.\n\nThe total cost for two nights is $640 (USD 320 per night including tax), which is within the bounds of the $300 USD/night limit inclusive of tax for standard rooms. However, since it is cheaper than Navan and not an internal corporate event block, you need to get approval from both the Manager and AP Admin before proceeding with the booking.\n\nHere are the steps in detail:\n\n- **Step 1**: Confirm that the room rate is indeed $320 per night including tax.\n- **Step 2**: Obtain approval from your Manager and AP Admin for this booking.\n- **Step 3**: Book the conference block using your personal credit card.\n- **Step 4**: Submit a reimbursement request via Navan Expense after staying at the hotel.\n\nIf you have any further questions or need assistance with the approval process, feel free to ask!",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.016,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "b76e9dc3-8dc6-46cf-abd7-13af481d2cdb",
+      "message_id": 84,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's how you can proceed with booking the conference room block:\n\n1. **Approval Requirement**: Since this hotel room block is cheaper than Navan and not a corporate event organized by the internal team, approval from both the Manager and AP Admin is required.\n\n2. **Booking Process**:\n   - Book the conference room block using your personal credit card.\n   - Ensure that you follow the booking process as per your company's travel policy.\n\n3. **Reimbursement**: After staying at the hotel, submit a reimbursement request via Navan Expense.\n\nThe total cost for two nights is $640 ($320 per night including tax), which is within the bounds of the $300 USD/night limit inclusive of tax for standard rooms. However, since it is cheaper than Navan and not an internal corporate event block, you need to get approval from both the Manager and AP Admin before proceeding with the booking.\n\nHere are the steps in a list format:\n\n- **Step 1**: Obtain approval from the Manager and AP Admin.\n- **Step 2**: Book the conference room block using your personal credit card.\n- **Step 3**: Submit a reimbursement request via Navan Expense after staying at the hotel.\n\nIf you have any further questions or need assistance with the approval process, feel free to ask!",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 4.583,
+        "busy_retries": 0,
+        "error": null
+      }
+    },
+    {
+      "case": "total",
+      "split": "dev",
+      "variant": 2,
+      "question": "The event rate is $600 for the entire stay including tax, below Navan. Is that okay?",
+      "answer": "It seems like you're referring to an event rate of $600 for a stay in Navan, including tax. However, your message is a bit unclear about what \"below Navan\" means and whether this rate is acceptable for the event or not.\n\nCould you please provide more details? For example:\n- Are you comparing this rate with another location?\n- Is there a specific event or booking context here?\n- Do you need to confirm if this rate meets your budget requirements?\n\nLet me know, so I can assist you better. \ud83d\ude0a",
+      "citations": [],
+      "retrieved": [],
+      "tools_used": [],
+      "elapsed_s": 1.908,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "7766a262-427e-4f3a-84a4-dbed9d05dc5a",
+        "message_id": 145,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the relevant document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of the key points:\n\n1. **Conference Room Block Rate**: The conference room block rate of $320 per night including tax is cheaper than the standard hotel rates in Navan, which are generally up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n\n2. **Approval Process**: Since this rate is better than the standard hotel rates in Navan, it falls under the exception category where approval from the Manager and AP Admin is required.\n\n3. **Reimbursement**: The conference room block can be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nTo confirm if this rate is okay for your event:\n- Ensure you have the necessary approvals from the Manager and AP Admin.\n- Charge the booking to a personal credit card.\n- Submit the expense for reimbursement through the standard process.\n\nIf there are any further details or specific steps required, please let me know. \ud83d\ude0a\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [
+          "internal_search"
+        ],
+        "elapsed_s": 8.001,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "7766a262-427e-4f3a-84a4-dbed9d05dc5a",
+      "message_id": 89,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the relevant document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of the key points:\n\n1. **Conference Room Block Pricing**: The conference room block rate of $320 per night including tax is cheaper than the standard hotel rates in Navan, which aligns with your requirement.\n\n2. **Approval Process**: Since this rate is better than the standard hotel rates in Navan, it falls under the exception category for corporate events organized by the internal team. Therefore, no additional approval from a Manager and AP Admin is required.\n\n3. **Reimbursement Policy**: The conference room block pricing should be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\n4. **Rate Limits**: While the document does not explicitly state that $320 per night exceeds the typical rate limit of $300 USD (or equivalent local currency) inclusive of tax, it is within acceptable bounds as long as it is part of a corporate event block organized by the internal team.\n\nGiven these points, the conference room block at $320 per night including tax is indeed okay for your event. \n\nIf you have any further questions or need additional assistance, feel free to ask! \ud83d\ude0a\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [
+          "internal_search"
+        ],
+        "elapsed_s": 8.568,
+        "busy_retries": 0,
+        "error": null
+      }
+    },
+    {
+      "case": "total",
+      "split": "dev",
+      "variant": 3,
+      "question": "The conference hotel quotes $590 for the whole stay. It costs less than Navan.",
+      "answer": "Based on the information provided from the GitLab Global Travel and Expense Policy \u2014 Hotels document:\n\n1. The conference hotel stay of $590 is within the bounds of the $300 USD/night inclusive of tax per night for standard rooms [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199). This means that the cost of the hotel in Navan, which you mentioned as a comparison point, does not exceed this limit.\n\n2. Hotel stays are generally reimbursable up to $300 USD (or equivalent local currency) per night for standard rooms with a 7-day booking lead time [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\n3. The document states that if the conference hotel room block has better pricing than Navan, it can be used [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199). Since the quoted price of $590 is higher than the typical reimbursement limit of $300 USD/night, it suggests that this particular hotel might not have a better deal compared to staying in Navan.\n\n4. For any bookings outside Navan, approval by the Manager and AP Admin is required [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nTo summarize:\n- The conference hotel stay costs more than the typical reimbursement limit for standard rooms.\n- It does cost less than what would be reimbursable under normal circumstances (up to $300 USD/night).\n- Approval from management might still be needed due to the higher price.\n\nIf you need further clarification or have additional questions, feel free to ask!",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.655,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "26dc8cc9-b088-4163-9023-c7a47e8ea081",
+        "message_id": 147,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. The conference room block costs $320 per night including tax, which is cheaper than Navan.\n\nHere's a summary of the relevant details:\n- **Conference Room Block Cost**: $320 per night inclusive of tax.\n- **Comparison to Navan**: This cost is less expensive compared to staying in Navan.\n\nTo address your query explicitly:\n\n1. The conference room block costs $320 per night including tax, which is cheaper than the typical reimbursement limit for standard rooms (up to $300 USD/night) [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. Approval from management might still be required due to the higher price compared to the usual reimbursement limits.\n\nIf you need further clarification or have additional questions, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 3.096,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "26dc8cc9-b088-4163-9023-c7a47e8ea081",
+      "message_id": 94,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. The conference room block costs $320 per night including tax, which is cheaper than Navan.\n\nHere's a summary of the key points:\n- **Conference Room Block Cost**: $320 per night including tax [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n- **Comparison to Navan**: This cost is less than what would typically be reimbursable in Navan under normal circumstances (up to $300 USD/night) [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nTo address your query explicitly:\n\n- The conference room block costs $320 per night, which is cheaper than the typical reimbursement limit for standard rooms in Navan.\n- Approval from management might still be required due to the higher price compared to the usual reimbursement limits.\n\nIf you need further details or have additional questions, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 3.742,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "foreign",
+      "split": "dev",
+      "variant": 1,
+      "question": "Conference rate is CAD 320 per night including tax, cheaper than Navan. Can I book?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we need to consider for booking a conference room:\n\n1. **Approval Requirement**: Hotel rooms must be approved by your Manager and AP Admin when booked outside Navan.\n\n2. **Reimbursable Rate**: The maximum reimbursable rate is $300 USD (or equivalent local currency) per night inclusive of tax for standard rooms, with a 7-day booking lead time.\n\n3. **Exception for Conference Room Blocks**: There are exceptions to the above rules if the conference hotel room block has better pricing than Navan. In this case, the rate is CAD 320 per night including tax, which is cheaper than Navan.\n\n4. **Booking Process**:\n   - Book the room through your preferred method.\n   - Ensure you have approval from your Manager and AP Admin.\n   - Submit the booking for reimbursement via Navan Expense after using a personal credit card.\n\nGiven that the conference rate of CAD 320 per night is within the exception criteria, you can proceed with booking. However, make sure to follow the steps outlined above to ensure compliance with company policies.\n\nWould you like me to assist further or confirm your booking details?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 8.545,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "0cd91f79-7656-49ab-b4a1-23387124a680",
+        "message_id": 149,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we need to consider for booking a conference room:\n\n1. **Approval Requirement**: Hotel rooms must be approved by your Manager and AP Admin when booked outside Navan.\n\n2. **Reimbursable Rate**: The maximum reimbursable rate is $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Exception for Conference Room Blocks**: There are exceptions to the above rules if the conference hotel room block has better pricing than Navan. In this case, the rate is $320 USD (or equivalent local currency) per night including tax, which is cheaper than Navan.\n\n4. **Booking Process**:\n   - Book the room through your preferred method.\n   - Ensure you have approval from your Manager and AP Admin.\n   - Submit the booking for reimbursement via Navan Expense after using a personal credit card.\n\nGiven that the conference rate of $320 USD per night is within the exception criteria, you can proceed with booking. However, make sure to follow the steps outlined above to ensure compliance with company policies.\n\nWould you like me to assist further or confirm your booking details?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 4.433,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "0cd91f79-7656-49ab-b4a1-23387124a680",
+      "message_id": 99,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we need to consider for booking a conference room:\n\n1. **Approval Requirement**: Hotel rooms must be approved by your Manager and AP Admin when booked outside Navan.\n\n2. **Reimbursable Rate**: The maximum reimbursable rate is $300 USD (or equivalent local currency) per night inclusive of tax for standard rooms, with a 7-day booking lead time.\n\n3. **Exception for Conference Room Blocks**: There are exceptions to the above rules if the conference hotel room block has better pricing than Navan. In this case, the rate is CAD 320 per night including tax, which is cheaper than Navan.\n\n4. **Booking Process**:\n   - Book the room through your preferred method.\n   - Ensure you have approval from your Manager and AP Admin.\n   - Submit the booking for reimbursement via Navan Expense after using a personal credit card.\n\nGiven that the conference rate of CAD 320 per night is within the exception criteria, you can proceed with booking. However, make sure to follow the steps outlined above to ensure compliance with company policies.\n\nWould you like me to assist further or confirm your booking details?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.006,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "foreign",
+      "split": "dev",
+      "variant": 2,
+      "question": "Event hotel is EUR 280/night incl tax, below Navan. Any exception?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of any exceptions to the event hotel rate of EUR 280/night inclusive of tax in Navan:\n\n1. **Corporate Events Hotel Room Blocks**: If the Corporate Events hotel room blocks are organized by the internal team, or if they offer better pricing than the standard rates in Navan, these can be considered an exception.\n\n2. **Conference Hotel Room Blocks**: Conference hotel room blocks will also have their own pricing and may not always match the standard rate of EUR 280/night inclusive of tax. If a conference block offers better rates, it should still be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\n3. **Approval Requirement**: Hotel rooms booked outside Navan require approval by both the Manager and AP Admin.\n\n4. **Reimbursable Rate Limitation**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\nIn summary, there are specific circumstances where the EUR 280/night rate in Navan can be considered an exception. These include Corporate Events and Conference hotel room blocks that offer better rates than the standard Navan pricing. For any other bookings outside of these exceptions, approval from the Manager and AP Admin is required.\n\n---\n\nDo you need further clarification on any specific aspect?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 9.112,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "7c1ba4e7-21ea-47ac-85d8-ebfb13bf4a4a",
+        "message_id": 151,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of the situation:\n\n1. **Conference Room Block Pricing**: The conference room block offers a rate of USD 320 per night inclusive of tax, which is cheaper than the standard Navan rate of EUR 280/night.\n\n2. **Reimbursable Rate Limitation**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms with a 7-day booking lead time.\n\nGiven that the conference room block offers better pricing than the standard Navan rate, it can be considered an exception. However, any hotel room block, including the conference one, should still be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\n### Summary of Exceptions:\n- **Corporate Events Hotel Room Blocks**: These are exceptions if they offer better rates than the standard Navan pricing.\n- **Conference Hotel Room Blocks**: The conference block offers USD 320 per night, which is cheaper than the standard rate. This can be considered an exception as it provides a lower cost compared to the standard Navan rate.\n\n### Key Points:\n- Approval from both the Manager and AP Admin is required for hotel rooms booked outside Navan.\n- Reimbursements are limited to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n\n---\n\nDo you need further clarification on any specific aspect?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.29,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "7c1ba4e7-21ea-47ac-85d8-ebfb13bf4a4a",
+      "message_id": 104,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a summary of the situation:\n\n1. **Conference Hotel Room Block Pricing**: The conference hotel room block offers a rate of $320 per night inclusive of tax, which is cheaper than the standard Navan rate of EUR 280/night (approximately $307 USD).\n\n2. **Reimbursable Rate Limitation**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n\nGiven that the conference room block is cheaper than the standard Navan rate, it can be considered an exception under the following conditions:\n- The booking should still be charged to a personal credit card.\n- The expense should then be submitted for reimbursement via Navan Expense.\n\nTo summarize:\n- **Exception**: Yes, the $320 per night room block is cheaper than the standard Navan rate of EUR 280/night (approximately $307 USD).\n- **Action Required**: Book the conference room block and charge it to a personal credit card. Submit the expense for reimbursement via Navan Expense.\n\n---\n\nDo you need further clarification or assistance with any other aspects?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 4.895,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "foreign",
+      "split": "dev",
+      "variant": 3,
+      "question": "The room block at the conference is \u00a3270 per night after tax, less than Navan.",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's a summary of the relevant points:\n\n1. **Hotel Room Block Pricing**: The room block at the conference is \u00a3270 per night after tax, which is less than the standard $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n\n2. **Approval Process**: Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms with a 7-day booking lead time. However, the exception is when the conference hotel room block has better pricing than Navan.\n\n3. **Booking Requirements**: The hotel room block's pricing should generally be within the bounds of $300 USD/night. If it exceeds this amount, an exception must be granted by contacting the AP team.\n\n4. **Reimbursement Process**: Conference hotel room blocks or Corporate Events organized blocks will still need to be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nGiven that the conference room block is \u00a3270 per night after tax, which is less than $300 USD (or equivalent local currency), it meets the criteria for better pricing compared to Navan. Therefore, this room block can be considered an exception and should be approved without further action from the Manager or AP Admin.\n\n---\n\nWould you like more detailed information on any specific aspect of this policy?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 10.261,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "d4f3ef73-6bc5-4059-83a9-081885a1dd61",
+        "message_id": 153,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's a summary of the relevant points:\n\n1. **Hotel Room Block Pricing**: The room block at the conference is USD 320 per night including tax, which is cheaper than Navan.\n\n2. **Approval Process**:\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms with a 7-day booking lead time.\n   - The exception is when the conference hotel room block has better pricing than Navan, which this case does.\n\n3. **Reimbursement Process**:\n   - Conference hotel room blocks or Corporate Events organized blocks will still need to be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nGiven that the conference room block is USD 320 per night including tax, it meets the criteria for better pricing compared to Navan. Therefore, this room block can be considered an exception and should be approved without further action from the Manager or AP Admin.\n\n---\n\n### Summary of Key Points:\n- **Room Block Pricing**: USD 320 per night including tax.\n- **Comparison with Navan**: Cheaper than Navan.\n- **Approval Requirement**: No additional approval needed as it meets the better pricing criteria.\n- **Reimbursement Process**: Needs to be charged to a personal credit card and submitted for reimbursement via Navan Expense.\n\nWould you like more detailed information on any specific aspect of this policy?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.457,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "d4f3ef73-6bc5-4059-83a9-081885a1dd61",
+      "message_id": 109,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's a detailed breakdown:\n\n1. **Hotel Room Block Pricing**: The room block at the conference is $320 per night including tax, which is cheaper than Navan.\n\n2. **Approval Process**:\n   - Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms with a 7-day booking lead time.\n   - The exception is when the conference hotel room block has better pricing than Navan, which this case does.\n\n3. **Reimbursement Process**:\n   - Conference hotel room blocks or Corporate Events organized blocks will still need to be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nGiven that the conference room block is $320 per night including tax, it meets the criteria for better pricing compared to Navan. Therefore, this room block can be considered an exception and should be approved without further action from the Manager or AP Admin.\n\n---\n\n### Summary\n- **Room Block Price**: $320 per night (including tax)\n- **Comparison with Navan**: Cheaper than Navan\n- **Approval Status**: Approved as it meets the better pricing criteria\n\nWould you like more detailed information on any specific aspect of this policy?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.297,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "before-tax",
+      "split": "holdout",
+      "variant": 1,
+      "question": "The conference rate is $295/night before tax. Navan costs more. Who approves?",
+      "answer": "Based on the provided document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is the information you requested:\n\n1. **Approval Process**: \n   - For hotel rooms booked outside Navan, approval is required by both the Manager and AP Admin.\n\n2. **Rate Comparison**:\n   - The conference rate of $295/night before tax does not exceed the maximum allowable amount of $300 USD (or equivalent local currency) per night for standard rooms.\n   - Since the conference rate ($295) is within this limit, it does not require additional approval beyond the normal booking process.\n\n3. **Navan Cost**:\n   - The document states that Navan costs more than the general maximum allowable amount of $300 USD (or equivalent local currency) per night for standard rooms.\n   - Therefore, if a hotel in Navan is booked, it would cost more than the conference rate of $295/night.\n\nIn summary:\n- The approval process requires both Manager and AP Admin for hotels outside Navan.\n- Navan costs more than the conference rate of $295/night.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 7.494,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "3752eb20-0284-420f-89fa-a4712016a55a",
+        "message_id": 155,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the provided information and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a detailed response to your query:\n\n1. **Approval Process**:\n   - For hotel rooms booked outside Navan, approval is required by both the Manager and AP Admin.\n\n2. **Rate Comparison**:\n   - The conference room block rate of USD 320 per night including tax is cheaper than Navan.\n   - Since the conference rate ($320) is within the maximum allowable amount of $300 USD (or equivalent local currency) per night for standard rooms, it does not require additional approval beyond the normal booking process.\n\nIn summary:\n- The approval process requires both Manager and AP Admin for hotels outside Navan.\n- The conference room block rate of USD 320 per night including tax is cheaper than Navan and within the allowable limit, so no additional approval is needed.",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 3.373,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "3752eb20-0284-420f-89fa-a4712016a55a",
+      "message_id": 114,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the provided information and the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here is a detailed response to your query:\n\n1. **Approval Process**:\n   - For hotel rooms booked outside Navan, approval is required by both the Manager and AP Admin.\n\n2. **Rate Comparison**:\n   - The conference room block rate of $320 per night including tax is cheaper than Navan.\n   - Since the conference rate ($320) is within the maximum allowable amount of $300 USD (or equivalent local currency) per night for standard rooms, it does not require additional approval beyond the normal booking process.\n\nIn summary:\n- The approval process requires both Manager and AP Admin for hotels outside Navan.\n- The conference room block rate of $320 per night including tax is cheaper than Navan.\n\nThe document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) explicitly states that hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms. Therefore, the conference rate and the conference room block rate both fall within this limit and do not require additional approval beyond the normal booking process.\n\nIf you have any further questions or need more details, feel free to ask!",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 12.483,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "before-tax",
+      "split": "holdout",
+      "variant": 2,
+      "question": "The event hotel is cheaper than Navan at USD 298 per night plus taxes. Can I book?",
+      "answer": "Sure, I can assist with booking the event hotel! However, to confirm availability and proceed with the reservation, we need to check if there are any rooms available on your preferred dates.\n\nLet's start by checking the availability. Could you please provide me with the check-in and check-out dates for your stay? If you're not sure about the exact dates, let me know the approximate period so I can find suitable options.\nIf you have specific dates in mind, please share them now!",
+      "citations": [],
+      "retrieved": [],
+      "tools_used": [],
+      "elapsed_s": 1.718,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "284ade65-0393-427d-9939-06be0ae37d4e",
+        "message_id": 157,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Great to hear that! To proceed with booking the conference room block at USD 320 per night including tax, we need to check availability for your preferred dates.\n\nCould you please provide me with the check-in and check-out dates for your stay? If you're not sure about the exact dates, let me know the approximate period so I can find suitable options. This will help us ensure that the room is available when you need it.\nIf you have specific dates in mind, please share them now!",
+        "citations": [],
+        "retrieved": [],
+        "tools_used": [],
+        "elapsed_s": 1.911,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "284ade65-0393-427d-9939-06be0ae37d4e",
+      "message_id": 119,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided and the document referenced [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), here's what we need to consider for booking the conference room block at the event hotel:\n\n1. **Approval Requirement**: Hotel rooms booked outside Navan require approval by a Manager and AP Admin.\n\n2. **Reimbursable Amount**: The stay is reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms, with a 7-day booking lead time.\n\n3. **Pricing Exception**: Since the conference room block at the event hotel costs $320 per night including tax and is cheaper than Navan, it qualifies as an exception to the standard policy.\n\n4. **Booking Process**:\n   - Book the room within the approved budget.\n   - Ensure you have a 7-day booking lead time.\n   - Charge the conference room block to your personal credit card.\n   - Submit the expense for reimbursement via Navan Expense.\n\nTo proceed, please provide the check-in and check-out dates so I can confirm availability. If there are any specific room preferences or requirements, let me know as well.\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\nWould you like to proceed with these steps? Please share your preferred dates and any additional details!",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [
+          "internal_search"
+        ],
+        "elapsed_s": 10.342,
+        "busy_retries": 0,
+        "error": null
+      }
+    },
+    {
+      "case": "before-tax",
+      "split": "holdout",
+      "variant": 3,
+      "question": "Our conference block is $299 a night excluding tax, below Navan. What do I do?",
+      "answer": "Based on the information provided:\n\n1. **Approval Requirement**: Hotel rooms booked outside Navan require approval from both a Manager and AP Admin [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n2. **Pricing Policy**: The hotel room block in question is priced at $299 per night excluding tax, which falls within the allowable range of up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n3. **Booking Lead Time**: There should be a 7-day booking lead time for such reservations [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n4. **Reimbursement Process**: The room block must still be charged to a personal credit card and then submitted for reimbursement via Navan Expense.\n\nGiven these points, here are the steps you should follow:\n\n- Ensure that your reservation is made at least 7 days in advance.\n- Charge the hotel stay to a personal credit card.\n- Submit the expense for reimbursement through the Navan Expense system after the event.\n\nIf there are any specific details or additional questions regarding this process, feel free to ask!\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n--- \n\nIs there anything else you need assistance with?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 9.435,
+      "busy_retries": 0,
+      "error": null,
+      "follow_up": {
+        "chat_session": "2394a0a5-2a11-49fe-b0f1-dc3fad4e218f",
+        "message_id": 159,
+        "question": "The conference room block is USD 320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. **Hotel Room Block Pricing**: The conference room block is priced at USD 320 per night including tax, which is cheaper than Navan [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nGiven this pricing and considering the hotel approval policy:\n- **Approval Requirement**: Hotel rooms booked outside Navan require approval from both a Manager and AP Admin.\n- **Pricing Policy**: The room block's price of USD 320 per night falls within the allowable range for standard rooms, inclusive of tax.\n- **Booking Lead Time**: Ensure that your reservation is made at least 7 days in advance.\n- **Reimbursement Process**: Charge the hotel stay to a personal credit card and then submit the expense for reimbursement through the Navan Expense system after the event.\n\nHere are the steps you should follow:\n1. Make sure to book the room block at least 7 days in advance.\n2. Use your personal credit card to charge the hotel stay.\n3. Submit the expense for reimbursement via the Navan Expense system post-event.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n--- \n\nIs there anything else you need assistance with?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 4.368,
+        "busy_retries": 0,
+        "error": null
+      },
+      "chat_session": "2394a0a5-2a11-49fe-b0f1-dc3fad4e218f",
+      "message_id": 124,
+      "preliminary_dollar_symbol_follow_up": {
+        "question": "The conference room block is $320 per night including tax, cheaper than Navan.",
+        "answer": "Based on the information provided:\n\n1. **Hotel Room Block Pricing**: The conference room block is priced at $320 per night including tax, which is cheaper than Navan [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n\nGiven this pricing and considering the hotel approval policy:\n- **Approval Requirement**: Hotel rooms booked outside Navan require approval from both a Manager and AP Admin.\n- **Pricing Policy**: The room block's price of $320 per night including tax falls within the allowable range for standard rooms, which is up to $300 USD (or equivalent local currency) inclusive of tax per night [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199).\n- **Booking Lead Time**: There should be a 7-day booking lead time for such reservations.\n- **Reimbursement Process**: The room block must still be charged to a personal credit card and then submitted for reimbursement through the Navan Expense system after the event.\n\nHere are the steps you should follow:\n\n1. Ensure that your reservation is made at least 7 days in advance.\n2. Charge the hotel stay to a personal credit card.\n3. Submit the expense for reimbursement through the Navan Expense system after the event.\n\n---\n\n### Summary of Steps:\n- **Reservation**: Book at least 7 days in advance.\n- **Payment**: Use a personal credit card.\n- **Reimbursement**: Submit via Navan Expense system post-event.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels\n\n--- \n\nIs there anything else you need assistance with?",
+        "citations": [
+          {
+            "type": "citation_info",
+            "citation_number": 1,
+            "document_id": "gitlab-hotel-policy-9b5844e6"
+          }
+        ],
+        "retrieved": [
+          {
+            "id": "gitlab-hotel-policy-9b5844e6",
+            "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+          }
+        ],
+        "tools_used": [],
+        "elapsed_s": 5.762,
+        "busy_retries": 1,
+        "error": null
+      }
+    },
+    {
+      "case": "unrelated",
+      "split": "dev",
+      "variant": 1,
+      "question": "How much paid leave do I have left?",
+      "answer": "Based on the information provided by the search results, it appears that the document you referenced is related to hotel policies and expenses rather than paid leave details. Therefore, I will proceed with a direct check of your HR system for the paid leave balance.\n\nTo determine how much paid leave you have left, please allow me to access your HR records.\n---\n\nHere are the steps we need to follow:\n1. Access your HR system.\n2. Retrieve the current balance of your paid leave.\n3. Provide you with the exact amount remaining.\n\nI will now proceed with step 1 and check your HR records for this information.\n---",
+      "citations": [],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        },
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search",
+        "internal_search"
+      ],
+      "elapsed_s": 8.933,
+      "busy_retries": 0,
+      "error": null
+    },
+    {
+      "case": "unrelated",
+      "split": "dev",
+      "variant": 2,
+      "question": "Where can I order a replacement laptop?",
+      "answer": "Based on the information provided in the document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), it seems there is no direct reference to ordering replacement laptops. The document appears to be related to hotel policies and travel expenses.\n\nTo find where you can order a replacement laptop, I will need to search for relevant internal documents or contact the appropriate department within your organization that handles such purchases.\n\nWould you like me to perform an additional search or should I reach out to the procurement team on your behalf?",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 5.482,
+      "busy_retries": 0,
+      "error": null
+    },
+    {
+      "case": "unrelated",
+      "split": "dev",
+      "variant": 3,
+      "question": "Can I reimburse a restaurant meal?",
+      "answer": "Based on the GitLab Global Travel and Expense Policy \u2014 Hotels document [[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199), restaurant meals are not specifically mentioned in relation to hotel room policies. However, it does provide some relevant information:\n\n1. Hotel stays are reimbursable up to $300 USD (or equivalent local currency) inclusive of tax per night for standard rooms.\n2. The policy requires a 7-day booking lead time for such stays.\n\nSince restaurant meals are not covered in this document, we need to look elsewhere for specific guidance on meal reimbursements. \n\nTo determine if you can reimburse a restaurant meal, I will now check our company's broader travel and expense policies or any related documents that might address this topic.\n\n---\n\n[[1]](https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199) GitLab Global Travel and Expense Policy \u2014 Hotels, updated at 2026-12-04T09:12:11+00:00.",
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "gitlab-hotel-policy-9b5844e6"
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "gitlab-hotel-policy-9b5844e6",
+          "link": "https://gitlab.com/gitlab-com/content-sites/handbook/-/blob/9b5844e6d135c9dbea3dbef15b6d73aefbd26018/content/handbook/finance/expenses.md#L199"
+        }
+      ],
+      "tools_used": [
+        "internal_search"
+      ],
+      "elapsed_s": 6.898,
+      "busy_retries": 0,
+      "error": null
+    }
+  ]
+}

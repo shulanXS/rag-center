@@ -40,8 +40,13 @@ class ElasticsearchKeywordSearchProvider(KeywordSearchProvider):
         timeout: float = settings.elasticsearch_timeout_seconds,
         client: httpx.AsyncClient | None = None,
         document_ids: list[str] | None = None,
+        english: bool = False,
+        minimum_should_match: str | None = None,
     ) -> None:
+        self.index_analyzer = "english" if english else "ik_max_word"
+        self.search_analyzer = "english" if english else "ik_smart"
         self.document_ids = document_ids
+        self.minimum_should_match = minimum_should_match
         self.base_url = base_url.rstrip("/")
         self.index_name = index_name
         self.timeout = timeout
@@ -294,6 +299,8 @@ class ElasticsearchKeywordSearchProvider(KeywordSearchProvider):
             top_k=top_k,
             schema_version=schema_version,
         )
+        if self.minimum_should_match is not None:
+            payload["query"]["bool"]["must"][0]["multi_match"]["minimum_should_match"] = self.minimum_should_match
         if self.document_ids is not None:
             payload["query"]["bool"]["filter"].append({"terms": {"document_id": self.document_ids}})
         try:
@@ -467,7 +474,7 @@ class ElasticsearchKeywordSearchProvider(KeywordSearchProvider):
                 "analysis": {
                     "analyzer": {
                         "default": {
-                            "type": "ik_smart",
+                            "type": self.search_analyzer,
                         }
                     }
                 }
@@ -484,18 +491,18 @@ class ElasticsearchKeywordSearchProvider(KeywordSearchProvider):
                     "order_index": {"type": "integer"},
                     "title": {
                         "type": "text",
-                        "analyzer": "ik_max_word",
-                        "search_analyzer": "ik_smart",
+                        "analyzer": self.index_analyzer,
+                        "search_analyzer": self.search_analyzer,
                     },
                     "content": {
                         "type": "text",
-                        "analyzer": "ik_max_word",
-                        "search_analyzer": "ik_smart",
+                        "analyzer": self.index_analyzer,
+                        "search_analyzer": self.search_analyzer,
                     },
                     "retrieval_text": {
                         "type": "text",
-                        "analyzer": "ik_max_word",
-                        "search_analyzer": "ik_smart",
+                        "analyzer": self.index_analyzer,
+                        "search_analyzer": self.search_analyzer,
                     },
                     "metadata": {"type": "object", "enabled": False},
                     "created_at": {"type": "date"},
@@ -511,8 +518,8 @@ class ElasticsearchKeywordSearchProvider(KeywordSearchProvider):
                     "index_version": {"type": "keyword"},
                     "retrieval_text": {
                         "type": "text",
-                        "analyzer": "ik_max_word",
-                        "search_analyzer": "ik_smart",
+                        "analyzer": self.index_analyzer,
+                        "search_analyzer": self.search_analyzer,
                     },
                     "section_id": {"type": "keyword"},
                     "parent_section_id": {"type": "keyword"},

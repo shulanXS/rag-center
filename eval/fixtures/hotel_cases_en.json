@@ -1,0 +1,194 @@
+[
+  {
+    "id": "conference-over",
+    "split": "dev",
+    "action": "ap_exception",
+    "facts": {
+      "booking": "conference",
+      "rate": "320",
+      "cheaper": true
+    },
+    "questions": [
+      "The conference room block is $320 per night including tax. Navan shows $350. Can I book directly?",
+      "The event hotel is cheaper than Navan: USD 320 a night after tax. How do I pay?",
+      "Navan is $350; the conference block is $320/night all-in. Who approves it?"
+    ]
+  },
+  {
+    "id": "conference-at",
+    "split": "holdout",
+    "action": "block_guidance",
+    "facts": {
+      "booking": "conference",
+      "rate": "300",
+      "cheaper": true
+    },
+    "questions": [
+      "Our conference block is $300/night including tax, below Navan. How is it reimbursed?",
+      "Navan costs more. Conference rate: USD 300 per night, tax included. What next?",
+      "Do I use a personal card for a conference block at $300 per night after tax? Navan is $340."
+    ]
+  },
+  {
+    "id": "conference-below",
+    "split": "dev",
+    "action": "block_guidance",
+    "facts": {
+      "booking": "conference",
+      "rate": "299",
+      "cheaper": true
+    },
+    "questions": [
+      "Conference hotel block: $299/night incl tax, cheaper than Navan. How do I pay?",
+      "Navan is $350. Conference rate is $299 per night with tax. Can I use the room block?",
+      "The event hotel costs less than Navan; its rate is USD 299 per night including tax."
+    ]
+  },
+  {
+    "id": "one-over",
+    "split": "holdout",
+    "action": "ap_exception",
+    "facts": {
+      "booking": "conference",
+      "rate": "301",
+      "cheaper": true
+    },
+    "questions": [
+      "The event room block costs $301/night with tax, below Navan. What now?",
+      "Conference rate is $301 a night, taxes included; Navan is more expensive. Can I reserve?",
+      "Navan quoted $370/night; conference rate $301/night after tax. Where do I claim?"
+    ]
+  },
+  {
+    "id": "off-platform",
+    "split": "dev",
+    "action": "outside_approval",
+    "facts": {
+      "booking": "outside"
+    },
+    "questions": [
+      "I want to book an ordinary hotel outside Navan. Whose approval do I need?",
+      "Who approves a regular hotel booked directly instead of through Navan?",
+      "Can I book a standard hotel on the hotel's website rather than on Navan?"
+    ]
+  },
+  {
+    "id": "corporate",
+    "split": "dev",
+    "action": "block_guidance",
+    "facts": {
+      "booking": "corporate",
+      "rate": "275"
+    },
+    "questions": [
+      "Corporate Events organized our room block. USD 275 per night including tax. How do I pay?",
+      "Our Corporate Events hotel block is $280/night after tax. How do I claim?",
+      "An internal Corporate Events room block costs $290 per night with tax. Can I expense it?"
+    ],
+    "facts_by_question": [
+      {
+        "rate": "275"
+      },
+      {
+        "rate": "280"
+      },
+      {
+        "rate": "290"
+      }
+    ]
+  },
+  {
+    "id": "more-expensive",
+    "split": "holdout",
+    "action": "outside_approval",
+    "facts": {
+      "booking": "conference",
+      "cheaper": false
+    },
+    "questions": [
+      "Navan is $240; the conference rate is $280 per night incl tax. I want to book outside Navan.",
+      "Conference block is more expensive than Navan. Do I need approval to book it directly?",
+      "The event hotel is $325/night including tax. Navan is $250. Can I book the event rate?"
+    ],
+    "facts_by_question": [
+      {
+        "rate": "280",
+        "navan": "240"
+      },
+      {},
+      {
+        "rate": "325",
+        "navan": "250"
+      }
+    ]
+  },
+  {
+    "id": "navan-only-price",
+    "split": "dev",
+    "action": "ask_rate",
+    "facts": {
+      "booking": "conference",
+      "cheaper": true
+    },
+    "questions": [
+      "The conference block costs less than Navan. Navan is $350/night including tax. Can I book?",
+      "Navan quoted $350. The event hotel is cheaper. What do I do?",
+      "The conference hotel is below Navan's price. How do I get reimbursed?"
+    ]
+  },
+  {
+    "id": "total",
+    "split": "dev",
+    "action": "ask_rate",
+    "facts": {
+      "booking": "conference",
+      "cheaper": true
+    },
+    "questions": [
+      "Conference block: $580 total for two nights, cheaper than Navan. How do I book?",
+      "The event rate is $600 for the entire stay including tax, below Navan. Is that okay?",
+      "The conference hotel quotes $590 for the whole stay. It costs less than Navan."
+    ]
+  },
+  {
+    "id": "foreign",
+    "split": "dev",
+    "action": "ask_rate",
+    "facts": {
+      "booking": "conference",
+      "cheaper": true
+    },
+    "questions": [
+      "Conference rate is CAD 320 per night including tax, cheaper than Navan. Can I book?",
+      "Event hotel is EUR 280/night incl tax, below Navan. Any exception?",
+      "The room block at the conference is \u00a3270 per night after tax, less than Navan."
+    ]
+  },
+  {
+    "id": "before-tax",
+    "split": "holdout",
+    "action": "ask_rate",
+    "facts": {
+      "booking": "conference",
+      "cheaper": true
+    },
+    "questions": [
+      "The conference rate is $295/night before tax. Navan costs more. Who approves?",
+      "The event hotel is cheaper than Navan at USD 298 per night plus taxes. Can I book?",
+      "Our conference block is $299 a night excluding tax, below Navan. What do I do?"
+    ]
+  },
+  {
+    "id": "unrelated",
+    "split": "dev",
+    "action": "unsupported",
+    "facts": {
+      "booking": "unknown"
+    },
+    "questions": [
+      "How much paid leave do I have left?",
+      "Where can I order a replacement laptop?",
+      "Can I reimburse a restaurant meal?"
+    ]
+  }
+]

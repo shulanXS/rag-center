@@ -16,6 +16,7 @@ class Rule(BaseModel):
     qualification: str | None = Field(default=None, max_length=100)
     value: str | None = Field(default=None, pattern=r"^\d+(?:\.\d+)?$")
     unit: str | None = Field(default=None, max_length=24)
+    hotel_clause: Literal["outside", "limit", "block", "exception", "payment"] | None = None
     reference: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,60}$")
 
     def span(self, text):
@@ -34,7 +35,7 @@ class Rule(BaseModel):
 
 def suggest(text):
     grade = re.search(r"(?<![A-Za-z0-9])P\d+(?![A-Za-z0-9])", text, re.IGNORECASE)
-    ref = re.search(r"关联制度[：:]\s*([A-Z_]+)", text)
+    ref = re.search(r"关联制度[：:]\s*([A-Za-z0-9_-]{1,60})(?![A-Za-z0-9_-])", text)
     topic = (
         "lodging"
         if any(t in text for t in ("住宿", "酒店"))

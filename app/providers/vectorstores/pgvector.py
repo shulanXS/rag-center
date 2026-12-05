@@ -1,4 +1,4 @@
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.index_schema import CURRENT_INDEX_SCHEMA
@@ -28,8 +28,10 @@ class PgVectorStore(VectorStore):
         *,
         session_factory: SessionFactory | None = None,
         document_ids: list[str] | None = None,
+        exact: bool = False,
     ) -> None:
         self.document_ids = document_ids
+        self.exact = exact
         self.db = db
         self.session_factory = session_factory
         self.chunk_repository = ChunkRepository(db, session_factory=session_factory)
@@ -105,6 +107,8 @@ class PgVectorStore(VectorStore):
         )
         stmt = stmt.order_by(distance, Chunk.kb_id, Chunk.id).limit(top_k)
         async with resolve_session(self.db, self.session_factory) as db:
+            if self.exact:
+                await db.execute(text("SET LOCAL enable_indexscan=off"))
             rows = (await db.execute(stmt)).all()
 
         results: list[Candidate] = []

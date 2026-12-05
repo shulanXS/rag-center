@@ -23,6 +23,7 @@
 <label>职级 <input id="grade" maxlength="32" placeholder="例：P2"></label>
 <button>查询制度</button>
 </form>
+<button type="button" id="resume" hidden>继续上次查询</button>
 <output id="answer" aria-live="polite">
 </output>
 <div id="sources">
@@ -78,21 +79,31 @@
 <p id="status" role="status">
 </p><script>
 const $ = id => document.getElementById(id);
-let job,
-  sequence = 0;
-async function api(url, data) {
-  const r = await fetch(url, data === undefined ? {} : {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(data)
-  });
-  if (!r.ok) {
-    const e = await r.json();
-    throw Error(e.detail || r.status);
+let job, current;
+const receiptSlot = 'policy-question-receipt';
+function saveReceipt(key) {
+  try {
+    if (key) sessionStorage.setItem(receiptSlot, key);
+    else sessionStorage.removeItem(receiptSlot);
+  } catch {} // The active page still works when storage is disabled.
+}
+function savedReceipt() {
+  try { return sessionStorage.getItem(receiptSlot); } catch { return null; }
+}
+async function api(url, data, options = {}) {
+  const init = {...options};
+  if (data !== undefined) {
+    init.method = 'POST';
+    init.headers = {...init.headers, 'Content-Type': 'application/json'};
+    init.body = JSON.stringify(data);
   }
-  return r.json();
+  const response = await fetch(url, init);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    const message = typeof body.detail === 'string' ? body.detail : '请求失败（' + response.status + '）';
+    throw Object.assign(new Error(message), {status: response.status});
+  }
+  return response.json();
 }
 function action(fn) {
   return async e => {
@@ -166,44 +177,117 @@ $('draft').onsubmit = action(async () => {
   else await api('/admin/drafts',{...metadata,sections:[{heading:metadata.title,text:$('bodyText').value}]});
   await refresh();
 });
-$('ask').onsubmit = action(async () => {
-  const mine = ++sequence;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+function resetAnswer(message) {
   job = null;
   $('feedback').hidden = true;
   $('sources').replaceChildren();
-  $('answer').textContent = '正在查询…';
-  const task = await api('/api/questions', {
-    question: $('question').value,
-    grade: $('grade').value || null, region:$('region').value||null, qualification:$('qual').value||null,
-    travel_date: $('day').value || null
-  });
-  for (let i = 0; i < 150 && sequence === mine; i++) {
-    const r = await api('/api/questions/' + task.id);
-    if (mine !== sequence) return;
-    if (r.state === 'failed') throw Error('任务未完成，请重新查询。');
-    if (r.result) {
-      job = task.id;
-      $('answer').textContent = r.result.answer;
-      const conditions = r.result.conditions;
-      if (conditions) $('answer').textContent += '\n适用条件：' + Object.values(conditions).filter(Boolean).join(' · ');
-      $('feedbackRevision').replaceChildren(new Option('整份回答', ''));
-      for (const c of r.result.citations) {
-        const a = document.createElement('a');
-        a.textContent = c.title + ' · 第 ' + c.section + ' 节 · ' + c.effective_from;
-        a.href = c.page_url || c.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        const p = document.createElement('p');
-        p.append(a);
-        $('sources').append(p);
-        $('feedbackRevision').add(new Option(c.title, c.revision));
-      }
-      $('feedback').hidden = false;
-      return;
-    }
-    await new Promise(ok => setTimeout(ok, 1000));
+  $('answer').textContent = message;
+}
+function renderAnswer(id, result) {
+  job = id;
+  $('answer').textContent = result.answer;
+  const conditions = result.conditions;
+  if (conditions) $('answer').textContent += '\n适用条件：' + Object.values(conditions).filter(Boolean).join(' · ');
+  $('feedbackRevision').replaceChildren(new Option('整份回答', ''));
+  for (const c of result.citations) {
+    const a = document.createElement('a');
+    a.textContent = c.title + ' · 第 ' + c.section + ' 节 · ' + c.effective_from;
+    a.href = c.page_url || c.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const p = document.createElement('p');
+    p.append(a);
+    $('sources').append(p);
+    $('feedbackRevision').add(new Option(c.title, c.revision));
   }
-  if (sequence === mine) throw Error('任务仍在处理中。');
+  $('feedback').hidden = false;
+}
+
+async function questionRequest(op, url, data) {
+  for (let attempt = 0; ; attempt++) {
+    if (current !== op) throw new Error('查询已替换');
+    try {
+      return await api(url, data, {
+        signal: AbortSignal.timeout(15000),
+        headers: data || url === '/api/question-receipts' ? {'Idempotency-Key': op.key} : {},
+        cache: 'no-store'
+      });
+    } catch (error) {
+      const transient = error instanceof TypeError || error.name === 'TimeoutError' ||
+        [502, 503, 504].includes(error.status);
+      // An immediate reload can reach the receipt lookup before the submit transaction commits.
+      const receiptPending = !op.body && !op.id && error.status === 404;
+      if ((!transient && !receiptPending) || attempt >= 2) throw error;
+      await sleep(300 * 2 ** attempt);
+    }
+  }
+}
+
+async function follow(op) {
+  if (op.running) return;
+  op.running = true;
+  $('resume').hidden = true;
+  resetAnswer('正在查询…');
+  try {
+    if (!op.id) {
+      const receipt = op.body
+        ? await questionRequest(op, '/api/questions', op.body)
+        : await questionRequest(op, '/api/question-receipts');
+      op.id = receipt.id;
+    }
+    for (let i = 0; i < 150 && current === op; i++) {
+      const result = await questionRequest(op, '/api/questions/' + op.id);
+      if (current !== op) return;
+      if (result.state === 'failed') {
+        current = null;
+        saveReceipt(null);
+        resetAnswer('任务未完成，请重新提交。');
+        return;
+      }
+      if (result.result) {
+        renderAnswer(op.id, result.result);
+        return;
+      }
+      await sleep(1000);
+    }
+    if (current === op) throw new Error('任务仍在处理中');
+  } catch (error) {
+    if (current !== op) return;
+    if ([401, 403, 404, 409, 422].includes(error.status)) {
+      current = null;
+      saveReceipt(null);
+      resetAnswer([401, 403, 404].includes(error.status)
+        ? '当前账号没有可恢复的查询，请重新查询。' : error.message);
+    } else {
+      resetAnswer(error.status === 429 ? '请求过多，请稍后继续。' : '查询暂时中断，可继续上次查询。');
+      $('resume').hidden = false;
+    }
+  } finally {
+    op.running = false;
+  }
+}
+$('ask').onsubmit = action(async () => {
+  const body = {
+    question: $('question').value,
+    grade: $('grade').value || null, region: $('region').value || null,
+    qualification: $('qual').value || null, travel_date: $('day').value || null
+  };
+  if (job || !current || JSON.stringify(body) !== JSON.stringify(current.body)) {
+    current = {key: crypto.randomUUID(), body};
+    saveReceipt(current.key);
+  }
+  await follow(current);
+});
+$('resume').onclick = () => { if (current) follow(current); };
+$('logout').onsubmit = action(async () => {
+  current = null;
+  saveReceipt(null);
+  $('resume').hidden = true;
+  resetAnswer('');
+  const response = await fetch('/auth/logout', {method: 'POST', credentials: 'same-origin'});
+  if (!response.ok && response.status !== 401) throw new Error('退出失败，请重试。');
+  location.replace('/');
 });
 $('feedback').onsubmit = action(async () => {
   await api('/api/questions/' + job + '/feedback', {
@@ -219,10 +303,12 @@ async function recheck() {
     await api('/api/questions/' + displayed);
   } catch (e) {
     if (job !== displayed) return;
-    job = null;
-    $('answer').textContent = '请按当前权限重新查询。';
-    $('sources').replaceChildren();
-      $('feedback').hidden = true;
+    if ([401, 403, 404].includes(e.status)) {
+      current = null;
+      saveReceipt(null);
+    }
+    resetAnswer('请按当前权限重新查询。');
+    $('resume').hidden = !current;
   }
 }
 window.addEventListener('focus', recheck);
@@ -233,6 +319,8 @@ api('/api/me').then(m => {
   $('login').hidden = true;
   $('logout').hidden = false;
   $('main').hidden = false;
+  const key = savedReceipt();
+  if (key) { current = {key}; follow(current); }
   if (m.publisher) {
     $('manage').hidden = false;
     for (const kb of m.libraries) $('library').add(new Option(kb.name, kb.id));

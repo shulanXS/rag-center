@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(os.getenv("POLICY_STATE_DIR", Path.home() / ".local/state/rag-policy-pilot"))
 PY = ROOT / ".venv/bin/python"
 COMPOSE = ROOT / "ops/policy/compose.yml"
+WORKER_ARGS = ["-m", "celery", "-A", "app.policy.jobs:worker", "worker", "--pool=solo", "--loglevel=WARNING", "-Q", "policy"]
 
 
 def env(*, live=False):
@@ -115,7 +116,7 @@ def main():
     )
     action = parser.parse_args().action
     if action == "verify":
-        for module in ("demo", "evaluation", "drills", "loadtest"):
+        for module in ("demo", "evaluation", "drills", "contract_checks", "loadtest"):
             run("-m", "app.policy." + module)
         return
     if action == "backup":
@@ -151,20 +152,7 @@ def main():
         ready("http://127.0.0.1:18766/realms/policy-pilot/.well-known/openid-configuration")
         run("-m", "alembic", "upgrade", "head")
         run("-m", "app.policy.seed")
-        start(
-            "worker",
-            [
-                "-m",
-                "celery",
-                "-A",
-                "app.policy.jobs:worker",
-                "worker",
-                "--pool=solo",
-                "--loglevel=WARNING",
-                "-Q",
-                "policy",
-            ],
-        )
+        start("worker", WORKER_ARGS)
         start(
             "beat",
             [

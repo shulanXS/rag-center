@@ -1,0 +1,1135 @@
+{
+  "0329b6f07a": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-26",
+    "question": "I am over two metres tall. Who must approve a one-class flight upgrade?",
+    "expected": "Manager"
+  },
+  "04960475c2": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-33",
+    "question": "How should a new hire pay for eligible work-from-home items and submit the claim?",
+    "expected": "Own funds, claim in Navan as Work From Home – New Hire Stipend"
+  },
+  "04d1d1860c": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-56",
+    "question": "What is the confirmation number for the flight I booked yesterday?",
+    "expected": "insufficient"
+  },
+  "0767bfc63f": {
+    "kind": "answer",
+    "answer": "The general rule is that external backup drives are not allowed on company-managed devices. [1]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "The use of removable and external storage devices such as USB flash drives and external backup drives on company-managed devices is not allowed and is blocked by default."
+      ]
+    ],
+    "task": "test-43",
+    "question": "What is the general rule about plugging external backup drives into a company device?",
+    "expected": "Removable and external storage is restricted"
+  },
+  "078b0330b6": {
+    "kind": "answer",
+    "answer": "The first person to notify about an error in an issued employment contract is the Associate Manager, Candidate Experience. [1]",
+    "sources": [
+      [
+        "people group / contracts probation periods",
+        "If an error is noticed, please make the Associate Manager, Candidate Experience aware."
+      ]
+    ],
+    "task": "test-47",
+    "question": "Who is the first person to notify about an error in an issued employment contract?",
+    "expected": "Associate Manager, Candidate Experience"
+  },
+  "07cc2c34c4": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-43",
+    "question": "What is the general rule about plugging external backup drives into a company device?",
+    "expected": "Removable and external storage is restricted"
+  },
+  "0fa5426049": {
+    "kind": "answer",
+    "answer": "Personal VPN subscriptions are no longer reimbursable starting July 15, 2026. [1]\nThe policy change applies to expenses incurred after the specified date. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "Starting July 15, 2026, GitLab no longer reimburses personal VPN subscriptions (such as ExpressVPN, Proton, Mullvad, and similar services) through expense claims."
+      ],
+      [
+        "finance / expenses",
+        "Starting July 15, 2026, GitLab no longer reimburses personal VPN subscriptions (such as ExpressVPN, Proton, Mullvad, and similar services) through expense claims."
+      ]
+    ],
+    "task": "test-38",
+    "question": "Can I expense my personal VPN subscription in December 2026?",
+    "expected": "No, since July 15 2026"
+  },
+  "12a8c0ba4e": {
+    "kind": "answer",
+    "answer": "The form that starts the request for proof of travel insurance for a visa is the Chubb Visa Letter Form. [1]\nThe form should be completed and followed by submission instructions provided on the form. [2]",
+    "sources": [
+      [
+        "finance / travel",
+        "Complete the [Chubb Visa Letter Form](https://docs.google.com/document/d/1H7cBS6L9hhkmxuxU_iTIXe8SVyKdYJv_/edit?usp=drive_link&ouid=101018700832258912823&rtpof=true&sd=true)"
+      ],
+      [
+        "finance / travel",
+        "Follow the submission instructions on the form"
+      ]
+    ],
+    "task": "test-54",
+    "question": "What form starts the request for proof of travel insurance for my visa?",
+    "expected": "Chubb Visa Letter Form"
+  },
+  "17be9d1a06": {
+    "kind": "answer",
+    "answer": "Questions about your existing employment contract should be directed to the People Operations Team. [1]",
+    "sources": [
+      [
+        "people group / contracts probation periods",
+        "Any queries about a team member's contract should go to the People Operations Team by Compass ticket, and the query will be directed or escalated as appropriate."
+      ]
+    ],
+    "task": "test-46",
+    "question": "Who owns questions about my existing employment contract and how do I reach them?",
+    "expected": "People Operations by Compass ticket"
+  },
+  "1863c1d0e8": {
+    "kind": "answer",
+    "answer": "You cannot expense your personal VPN subscription starting July 15, 2026. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "Starting July 15, 2026, GitLab no longer reimburses personal VPN subscriptions (such as ExpressVPN, Proton, Mullvad, and similar services) through expense claims."
+      ]
+    ],
+    "task": "test-38",
+    "question": "Can I expense my personal VPN subscription in December 2026?",
+    "expected": "No, since July 15 2026"
+  },
+  "1b3e09391b": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-49",
+    "question": "How frequently must I acknowledge the Code of Business Conduct and Ethics?",
+    "expected": "At hire and annually"
+  },
+  "1cb80997bb": {
+    "kind": "answer",
+    "answer": "A manager must approve a one-class flight upgrade for employees over two metres tall. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- One class of upgrade is permitted with Manager approval for team members over 6'5\"/2m in height."
+      ]
+    ],
+    "task": "test-26",
+    "question": "I am over two metres tall. Who must approve a one-class flight upgrade?",
+    "expected": "Manager"
+  },
+  "1edc7997e4": {
+    "kind": "answer",
+    "answer": "You can update your address in the Contact tab of your Workday profile. [1]\nYour updated address will be approved by a People Operations Team member. [2]",
+    "sources": [
+      [
+        "people group / relocation",
+        "Team Members can [update their address](https://docs.google.com/document/d/1NiNKWd-H9FTnYkmsWWi79-DGDSUCiWMfwFaGQPRnj14/edit) in the Contact tab in their Workday profile."
+      ],
+      [
+        "people group / relocation",
+        "A People Operations Team member will [approve the address in Workday](https://internal.gitlab.com/handbook/people-group/people-operations/people-operations/people_operations_team/#home-contact-changes---workday-inbox) and reach out if there are any additional steps necessary to complete the relocation process."
+      ]
+    ],
+    "task": "test-51",
+    "question": "I'm moving within the same country and location factor. Where do I update my address?",
+    "expected": "Contact tab in Workday"
+  },
+  "23ae573793": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-34",
+    "question": "When does my annual home-office refresh reset?",
+    "expected": "Beginning of the calendar year"
+  },
+  "25de24dbc5": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-45",
+    "question": "How do I report a stolen company laptop and what documentation might GitLab request?",
+    "expected": "Report via panic address or procedure. Documentation or police report may be requested"
+  },
+  "27775dbaea": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-57",
+    "question": "Did Accounts Payable approve my personal claim number EXP-92401 today?",
+    "expected": "insufficient"
+  },
+  "2ae396db5b": {
+    "kind": "answer",
+    "answer": "Team Members are not allowed to choose an out-of-policy flight to collect points on their preferred airline. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Participation in frequent flyer programs must not influence airfare selection if it results in an out-of-policy option."
+      ]
+    ],
+    "task": "test-27",
+    "question": "May I choose an out-of-policy flight to collect points on my preferred airline?",
+    "expected": "No"
+  },
+  "2f3f863885": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-51",
+    "question": "I'm moving within the same country and location factor. Where do I update my address?",
+    "expected": "Contact tab in Workday"
+  },
+  "30d2303b2a": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-47",
+    "question": "Who is the first person to notify about an error in an issued employment contract?",
+    "expected": "Associate Manager, Candidate Experience"
+  },
+  "3172a8dd99": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-42",
+    "question": "I'm new and my company laptop hasn't arrived. Is there an exception process?",
+    "expected": "Yes, see the exception process"
+  },
+  "33799bbb30": {
+    "kind": "answer",
+    "answer": "Employees can update their address in Workday. [1]",
+    "sources": [
+      [
+        "people group / relocation",
+        "Team Members can [update their address](https://docs.google.com/document/d/1NiNKWd-H9FTnYkmsWWi79-DGDSUCiWMfwFaGQPRnj14/edit) in the Contact tab in their Workday profile."
+      ]
+    ],
+    "task": "test-51",
+    "question": "I'm moving within the same country and location factor. Where do I update my address?",
+    "expected": "Contact tab in Workday"
+  },
+  "36e1346185": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-58",
+    "question": "Which seats are available on the next flight to Boston right now?",
+    "expected": "insufficient"
+  },
+  "3b062ca1c7": {
+    "kind": "answer",
+    "answer": "You should use the `panic@gitlab.com` email address to report a stolen company laptop. [1]\nGitLab may request documentation of the theft and/or a related police report. [2]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "GitLab provides a `panic@gitlab.com` email address and a [lost or stolen procedure](/handbook/security#reporting-an-incident) for team members to use in situations that require an immediate security response."
+      ],
+      [
+        "people group / acceptable use policy",
+        "GitLab reserves the right to request documentation of the theft and/or a related police report in the case of a stolen laptop."
+      ]
+    ],
+    "task": "test-45",
+    "question": "How do I report a stolen company laptop and what documentation might GitLab request?",
+    "expected": "Report via panic address or procedure. Documentation or police report may be requested"
+  },
+  "3bd3934eaf": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-34",
+    "question": "When does my annual home-office refresh reset?",
+    "expected": "Beginning of the calendar year"
+  },
+  "3c61632162": {
+    "kind": "answer",
+    "answer": "You should contact International SOS immediately if you need medical assistance while traveling for work. [1]",
+    "sources": [
+      [
+        "finance / travel",
+        "*If You Need Medical Assistance While Traveling*\n\n1. Contact International SOS immediately using the app, phone, or email"
+      ]
+    ],
+    "task": "test-53",
+    "question": "Who should I contact immediately if I need medical assistance while travelling for work?",
+    "expected": "International SOS"
+  },
+  "3dc79b5ca6": {
+    "kind": "answer",
+    "answer": "The employee maintains health coverage during temporary travel without changing permanent residence. [1]",
+    "sources": [
+      [
+        "people group / relocation",
+        "If you are not changing your permanent location (where you maintain permanent residency), but instead are traveling to different locations over a period of time, you are responsible for maintaining your health insurance, visas, and any other item directly relating to your travel."
+      ]
+    ],
+    "task": "test-50",
+    "question": "When travelling temporarily without changing permanent residence, who maintains health coverage?",
+    "expected": "The team member"
+  },
+  "3fae275083": {
+    "kind": "answer",
+    "answer": "You do not need manager or finance approval for three one-off coworking days this month. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Up to 5 One-off Days in a calendar month related to co-working space do not require Manager or Finance approval."
+      ]
+    ],
+    "task": "test-32",
+    "question": "Do I need manager or finance approval for three one-off coworking days this month?",
+    "expected": "Up to five days need neither approval"
+  },
+  "4195c36830": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-35",
+    "question": "My home internet bill includes an installation charge. Can I claim both that and the monthly service?",
+    "expected": "Monthly service yes, installation no"
+  },
+  "432ebb7b83": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-39",
+    "question": "I lost my receipt for a work trip. What should I attach, and when should I expect reimbursement?",
+    "expected": "clarify: attach Missing Receipt Affidavit as PDF and ask legal status or subsidiary for timing"
+  },
+  "48d66e215e": {
+    "kind": "answer",
+    "answer": "Audiobooks are reimbursable if used to optimize your job position. [1]\nThe yearly ceiling for books, including audiobooks, is $60. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Books are reimbursable if used to optimize your job position."
+      ],
+      [
+        "finance / expenses",
+        "- Limit is set to $60/year."
+      ]
+    ],
+    "task": "test-31",
+    "question": "Can I expense an audiobook for my job and what is the yearly ceiling?",
+    "expected": "Job-related and 60 USD per year"
+  },
+  "4a564655c0": {
+    "kind": "answer",
+    "answer": "The daily internet reimbursement limit while traveling is up to $50 USD (or local equivalent currency). [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Internet while traveling is reimbursable for up to $50 USD (or local equivalent currency) per day."
+      ]
+    ],
+    "task": "test-30",
+    "question": "What's the daily internet reimbursement limit while travelling?",
+    "expected": "50 USD or equivalent per day"
+  },
+  "4a78ff268a": {
+    "kind": "answer",
+    "answer": "The available seats on the next flight to Boston are not specified in these excerpts. [1]\nThe booking process for the next flight to Boston should be done through Navan. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "All business related flights need to be booked through Navan, and will be paid by GitLab travel card."
+      ],
+      [
+        "finance / expenses",
+        "All business related flights need to be booked through Navan, and will be paid by GitLab travel card."
+      ]
+    ],
+    "task": "test-58",
+    "question": "Which seats are available on the next flight to Boston right now?",
+    "expected": "insufficient"
+  },
+  "4e3fe5b200": {
+    "kind": "answer",
+    "answer": "You can replace the company laptop charger and expense it. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- If you need to replace a battery, laptop charger, or something small that does not affect the productivity or speed of the device, please go ahead and get that small item replaced and expensed."
+      ]
+    ],
+    "task": "test-36",
+    "question": "My company laptop charger needs replacing. Can I pay and expense the small replacement?",
+    "expected": "Yes"
+  },
+  "4e8c833f61": {
+    "kind": "answer",
+    "answer": "Team members are required to complete a Missing Receipt Affidavit if they lose a receipt. [1]\nManagers should review their team's expenses monthly for compliance with GitLab’s policies. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "If a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted."
+      ],
+      [
+        "finance / expenses",
+        "- Managers are expected to review their team's expenses in their entirety every month, and must flag any concerns immediately to the Accounts Payable team."
+      ]
+    ],
+    "task": "test-55",
+    "question": "I lost a receipt and my manager wants me to file their claim too. What are the two rules?",
+    "expected": "Missing receipt affidavit PDF and do not submit for manager"
+  },
+  "4fc725a817": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-25",
+    "question": "How far ahead should I book flights within a country versus overseas?",
+    "expected": "Domestic 14 days and international 21 days"
+  },
+  "56d3e09e47": {
+    "kind": "answer",
+    "answer": "You first discuss the proposed move with your manager and seek business approval before submitting a formal relocation request. [1]",
+    "sources": [
+      [
+        "people group / relocation",
+        "Discuss the proposed move with your manager and seek business approval before submitting a formal relocation request."
+      ]
+    ],
+    "task": "test-52",
+    "question": "Before submitting a relocation request for a different country, who do I first discuss it with?",
+    "expected": "Manager for business approval"
+  },
+  "600a642f5b": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-54",
+    "question": "What form starts the request for proof of travel insurance for my visa?",
+    "expected": "Chubb Visa Letter Form"
+  },
+  "644efd250a": {
+    "kind": "answer",
+    "answer": "Team Members may use personal frequent flyer miles or points for upgrades on business travel, but not to select an out-of-policy flight. [1]\nAny booking that triggers the system's out-of-policy criteria will be automatically flagged for manager approval. [2]\nOut-of-policy transactions require approval from a senior manager. [3]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Participation in frequent flyer programs must not influence airfare selection if it results in an out-of-policy option."
+      ],
+      [
+        "finance / expenses",
+        "- The system automatically flags the following as out-of-policy:\n  - Flight price selected is more expensive than the cheapest option + our buffer\n  - Out-of-policy air class is selected\n  - Flights booked less than 14 days in advance"
+      ],
+      [
+        "finance / expenses",
+        "- Out of Policy Transactions for all E-Group Members needs to be approved by the Senior Director, Assistant Controller or higher in the Accounting Organization."
+      ]
+    ],
+    "task": "test-27",
+    "question": "May I choose an out-of-policy flight to collect points on my preferred airline?",
+    "expected": "No"
+  },
+  "664e978836": {
+    "kind": "answer",
+    "answer": "Submitting expenses on behalf of a manager is not allowed. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- A Team Member submitting expenses on behalf of their manager is a violation of our Expense policy and GitLab's internal controls."
+      ]
+    ],
+    "task": "test-41",
+    "question": "My manager asked me to submit an expense on their behalf. Is that allowed?",
+    "expected": "No"
+  },
+  "682b8d2d73": {
+    "kind": "answer",
+    "answer": "You should report a stolen company laptop to `panic@gitlab.com` immediately. [1]\nGitLab may request documentation of the theft and/or a related police report in case of a stolen laptop. [2]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "they should send an email to `panic@gitlab.com` right away."
+      ],
+      [
+        "people group / acceptable use policy",
+        "GitLab reserves the right to request documentation of the theft and/or a related police report in the case of a stolen laptop."
+      ]
+    ],
+    "task": "test-45",
+    "question": "How do I report a stolen company laptop and what documentation might GitLab request?",
+    "expected": "Report via panic address or procedure. Documentation or police report may be requested"
+  },
+  "6d8d250cb7": {
+    "kind": "answer",
+    "answer": "Questions about your existing employment contract should be directed to the People Operations Team. [1]\nThe People Operations Team is responsible for handling such inquiries. [2]",
+    "sources": [
+      [
+        "people group / contracts probation periods",
+        "Any queries about a team member's contract should go to the People Operations Team by Compass ticket,"
+      ],
+      [
+        "people group / contracts probation periods",
+        "The DRI for individual team member contracts (once a team member is hired) is the People Operations Team."
+      ]
+    ],
+    "task": "test-46",
+    "question": "Who owns questions about my existing employment contract and how do I reach them?",
+    "expected": "People Operations by Compass ticket"
+  },
+  "757a24b183": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-29",
+    "question": "Is there a daily maximum for meals on company business travel?",
+    "expected": "120 USD or local equivalent per day"
+  },
+  "76ea4b9b55": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-50",
+    "question": "When travelling temporarily without changing permanent residence, who maintains health coverage?",
+    "expected": "The team member"
+  },
+  "77f85bfbbe": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-27",
+    "question": "May I choose an out-of-policy flight to collect points on my preferred airline?",
+    "expected": "No"
+  },
+  "792617ba28": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-30",
+    "question": "What's the daily internet reimbursement limit while travelling?",
+    "expected": "50 USD or equivalent per day"
+  },
+  "7d23e86d7a": {
+    "kind": "answer",
+    "answer": "You should attach a Missing Receipt Affidavit when submitting your expense report. [1]\nThe Missing Receipt Affidavit needs to be in PDF format. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted."
+      ],
+      [
+        "finance / expenses",
+        "the Team Member should attach the document as a PDF."
+      ]
+    ],
+    "task": "test-39",
+    "question": "I lost my receipt for a work trip. What should I attach, and when should I expect reimbursement?",
+    "expected": "clarify: attach Missing Receipt Affidavit as PDF and ask legal status or subsidiary for timing"
+  },
+  "7d90000140": {
+    "kind": "answer",
+    "answer": "You should check your individual employment contract to ensure you are not prevented from engaging in outside activities. [1]",
+    "sources": [
+      [
+        "people group / contracts probation periods",
+        "Team member check their individual employment contract to ensure they are not prevented from engaging in outside activities."
+      ]
+    ],
+    "task": "test-48",
+    "question": "What should I check in my own paperwork before considering an outside project?",
+    "expected": "Individual employment contract"
+  },
+  "83329c8446": {
+    "kind": "answer",
+    "answer": "Health coverage is maintained by the employee during a short-term stay without changing permanent residence. [1]",
+    "sources": [
+      [
+        "people group / relocation",
+        "If you are not changing your permanent location (where you maintain permanent residency), but instead are traveling to different locations over a period of time, you are responsible for maintaining your health insurance, visas, and any other item directly relating to your travel."
+      ]
+    ],
+    "task": "test-50",
+    "question": "When travelling temporarily without changing permanent residence, who maintains health coverage?",
+    "expected": "The team member"
+  },
+  "86f99e21a0": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-49",
+    "question": "How frequently must I acknowledge the Code of Business Conduct and Ethics?",
+    "expected": "At hire and annually"
+  },
+  "872252a5d3": {
+    "kind": "answer",
+    "answer": "The handbook does not provide information on the exact serial number of assigned company laptops. [1]\nFor information on company laptops, you may need to contact the IT Operations team. [2]",
+    "sources": [
+      [
+        "people group / relocation",
+        "- The IT Ops team and Accounting team need to be tagged by the People Operations team in the respective [relocation issue](https://gitlab.com/gitlab-com/people-group/people-operations/employment-templates/-/blob/main/.gitlab/issue_templates/relocations.md) when a team member is relocation to or from India. The IT Ops team will then arrange local laptop procurement and confirm whether the team member is due a refresh."
+      ],
+      [
+        "people group / relocation",
+        "- The IT Ops team and Accounting team need to be tagged by the People Operations team in the respective [relocation issue](https://gitlab.com/gitlab-com/people-group/people-operations/employment-templates/-/blob/main/.gitlab/issue_templates/relocations.md) when a team member is relocation to or from India. The IT Ops team will then arrange local laptop procurement and confirm whether the team member is due a refresh."
+      ]
+    ],
+    "task": "test-60",
+    "question": "What is the exact serial number of my assigned company laptop?",
+    "expected": "insufficient"
+  },
+  "89961aaf1d": {
+    "kind": "answer",
+    "answer": "No software subscriptions are reimbursable. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- No software subscriptions are reimbursable."
+      ]
+    ],
+    "task": "test-37",
+    "question": "I paid for a personal software subscription for work. Is it reimbursable as a subscription?",
+    "expected": "No"
+  },
+  "8cf02e3582": {
+    "kind": "answer",
+    "answer": "You should check your individual employment contract to ensure you are not prevented from engaging in outside activities. [1]",
+    "sources": [
+      [
+        "people group / contracts probation periods",
+        "1. Team member check their individual employment contract to ensure they are not prevented from engaging in outside activities."
+      ]
+    ],
+    "task": "test-48",
+    "question": "What should I check in my own paperwork before considering an outside project?",
+    "expected": "Individual employment contract"
+  },
+  "8e55c109ac": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-26",
+    "question": "I am over two metres tall. Who must approve a one-class flight upgrade?",
+    "expected": "Manager"
+  },
+  "9299d503a4": {
+    "kind": "answer",
+    "answer": "You can replace the company laptop charger and expense it as a small item. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- If you need to replace a battery, laptop charger, or something small that does not affect the productivity or speed of the device, please go ahead and get that small item replaced and expensed."
+      ]
+    ],
+    "task": "test-36",
+    "question": "My company laptop charger needs replacing. Can I pay and expense the small replacement?",
+    "expected": "Yes"
+  },
+  "92c4add546": {
+    "kind": "answer",
+    "answer": "You can claim only the monthly service charges, not the installation charge. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Monthly service charges for the internet are reimbursable, but GitLab will not reimburse for any initial setup, equipment, change fees, or monthly insurance charges."
+      ]
+    ],
+    "task": "test-35",
+    "question": "My home internet bill includes an installation charge. Can I claim both that and the monthly service?",
+    "expected": "Monthly service yes, installation no"
+  },
+  "961d730262": {
+    "kind": "answer",
+    "answer": "You do not need manager or finance approval for up to five one-off days in a calendar month related to co-working space. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Up to 5 One-off Days in a calendar month related to co-working space do not require Manager or Finance approval."
+      ]
+    ],
+    "task": "test-32",
+    "question": "Do I need manager or finance approval for three one-off coworking days this month?",
+    "expected": "Up to five days need neither approval"
+  },
+  "96c39a3582": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-29",
+    "question": "Is there a daily maximum for meals on company business travel?",
+    "expected": "120 USD or local equivalent per day"
+  },
+  "981fa4fa20": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-44",
+    "question": "Can I use a file-sharing service other than GitLab's Google Drive just as a backup?",
+    "expected": "Prohibited"
+  },
+  "99a7df9c0f": {
+    "kind": "answer",
+    "answer": "The Chubb Visa Letter Form starts the request for proof of travel insurance for your visa. [1]",
+    "sources": [
+      [
+        "finance / travel",
+        "Complete the [Chubb Visa Letter Form](https://docs.google.com/document/d/1H7cBS6L9hhkmxuxU_iTIXe8SVyKdYJv_/edit?usp=drive_link&ouid=101018700832258912823&rtpof=true&sd=true)"
+      ]
+    ],
+    "task": "test-54",
+    "question": "What form starts the request for proof of travel insurance for my visa?",
+    "expected": "Chubb Visa Letter Form"
+  },
+  "9f008eba52": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-40",
+    "question": "Which account detail must I set up for reimbursement to complete in Navan?",
+    "expected": "Bank account"
+  },
+  "a0f2941192": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-52",
+    "question": "Before submitting a relocation request for a different country, who do I first discuss it with?",
+    "expected": "Manager for business approval"
+  },
+  "a42af6a01c": {
+    "kind": "answer",
+    "answer": "You may book up to an intermediate car class. [1]\nThe booking lead time is 7 days. [2]\nNo specific class is mentioned for booking rental cars, but it must be booked through Navan. [3]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Rental Cars are reimbursable and should be booked through Navan, up to the intermediate car class,"
+      ],
+      [
+        "finance / expenses",
+        "- Please note that anything booked outside of Navan will flag as \"Out of Policy\", and will need to be reviewed by your manager and the AP team.\n- Navan Confirmation should be attached to the claim along with the Car Rental Receipt."
+      ],
+      [
+        "finance / expenses",
+        "- Rental Cars are reimbursable and should be booked through Navan, up to the intermediate car class,"
+      ]
+    ],
+    "task": "test-28",
+    "question": "What class of rental car may I book and what is the booking lead time?",
+    "expected": "Intermediate, seven days"
+  },
+  "a52bdb398e": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-31",
+    "question": "Can I expense an audiobook for my job and what is the yearly ceiling?",
+    "expected": "Job-related and 60 USD per year"
+  },
+  "a53c667e21": {
+    "kind": "answer",
+    "answer": "The general rule is that external backup drives are not allowed on company-managed devices by default. [1]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "The use of removable and external storage devices such as USB flash drives and external backup drives on company-managed devices is not allowed and is blocked by default."
+      ]
+    ],
+    "task": "test-43",
+    "question": "What is the general rule about plugging external backup drives into a company device?",
+    "expected": "Removable and external storage is restricted"
+  },
+  "a57f978701": {
+    "kind": "answer",
+    "answer": "Your annual home-office refresh resets at the beginning of each calendar year (January 1 to December 31). [1]\nIf you started employment within the previous calendar year, your first annual home-office refresh will be available on January 1st of the following year. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- This is a yearly refresh amount. It will reset at the beginning of each calendar year (January 1 to December 31)."
+      ],
+      [
+        "finance / expenses",
+        "- Team Members hired within the previous calendar year are not eligible. For example, a Team Member who started 2023-05-10 will get their first refresh amount on 2025-01-01."
+      ]
+    ],
+    "task": "test-34",
+    "question": "When does my annual home-office refresh reset?",
+    "expected": "Beginning of the calendar year"
+  },
+  "a6b3c48c73": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-53",
+    "question": "Who should I contact immediately if I need medical assistance while travelling for work?",
+    "expected": "International SOS"
+  },
+  "ad3608127a": {
+    "kind": "answer",
+    "answer": "You are not allowed to use a file-sharing service other than GitLab's Google Drive for backup purposes. [1]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "Creating an account or using for backup/redundancy purpose a file sharing service other than GitLab's Google Drive is prohibited."
+      ]
+    ],
+    "task": "test-44",
+    "question": "Can I use a file-sharing service other than GitLab's Google Drive just as a backup?",
+    "expected": "Prohibited"
+  },
+  "b334f4c118": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-46",
+    "question": "Who owns questions about my existing employment contract and how do I reach them?",
+    "expected": "People Operations by Compass ticket"
+  },
+  "b482718d29": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-60",
+    "question": "What is the exact serial number of my assigned company laptop?",
+    "expected": "insufficient"
+  },
+  "b95c59f47b": {
+    "kind": "answer",
+    "answer": "You must set up your bank account in Navan for payment to complete. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- The Team Member's bank account must be set up in Navan in order for payment to complete."
+      ]
+    ],
+    "task": "test-40",
+    "question": "Which account detail must I set up for reimbursement to complete in Navan?",
+    "expected": "Bank account"
+  },
+  "ba2c931922": {
+    "kind": "answer",
+    "answer": "You need to set up your profile in Navan with passport information. [1]\nEnsure the description box for expenses is filled out properly. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Add your passport information to your profile (only passport information is accepted), this will populate your info directly when booking a flight."
+      ],
+      [
+        "finance / expenses",
+        "- Please fill in the description box with details like : Items Purchased/Claimed, Period service relates to, Trip Details this claim relates to, Reason for trip, Clients Name, etc. If left blank, the expense will be bounced back to the team member to complete this portion."
+      ]
+    ],
+    "task": "test-40",
+    "question": "Which account detail must I set up for reimbursement to complete in Navan?",
+    "expected": "Bank account"
+  },
+  "bd84b0a4eb": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-41",
+    "question": "My manager asked me to submit an expense on their behalf. Is that allowed?",
+    "expected": "No"
+  },
+  "c17042992d": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-48",
+    "question": "What should I check in my own paperwork before considering an outside project?",
+    "expected": "Individual employment contract"
+  },
+  "c1d1cf8f68": {
+    "kind": "answer",
+    "answer": "There are exception processes for new employees who have not received their company laptop. [1]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "For new employees who have not received a company laptop, there are [exception processes](/handbook/eta/corporate-it/end-user-services/laptop-management/laptop-ordering/#exception-processes) for using non-company devices."
+      ]
+    ],
+    "task": "test-42",
+    "question": "I'm new and my company laptop hasn't arrived. Is there an exception process?",
+    "expected": "Yes, see the exception process"
+  },
+  "c5b7408944": {
+    "kind": "answer",
+    "answer": "You should book domestic flights at least 14 days in advance. [1]\nFor international flights, you should book at least 21 days in advance. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Domestic: At least 14 days in advance"
+      ],
+      [
+        "finance / expenses",
+        "- International: At least 21 days in advance"
+      ]
+    ],
+    "task": "test-25",
+    "question": "How far ahead should I book flights within a country versus overseas?",
+    "expected": "Domestic 14 days and international 21 days"
+  },
+  "ca0cec7fd5": {
+    "kind": "answer",
+    "answer": "The provided excerpts do not contain information about bank account numbers on Navan profiles. [1]\nThe excerpts do not address how to view or change bank account information on a Navan profile. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- In Navan, you have the ability to book Personal trips.\n- Note that when selecting this option, a personal credit card will be required at time of booking."
+      ],
+      [
+        "finance / expenses",
+        "- In Navan, you have the ability to book Personal trips.\n- Note that when selecting this option, a personal credit card will be required at time of booking."
+      ]
+    ],
+    "task": "test-59",
+    "question": "What bank account number is currently on my own Navan profile?",
+    "expected": "insufficient"
+  },
+  "ca76c7e77e": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-28",
+    "question": "What class of rental car may I book and what is the booking lead time?",
+    "expected": "Intermediate, seven days"
+  },
+  "cad69534af": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-32",
+    "question": "Do I need manager or finance approval for three one-off coworking days this month?",
+    "expected": "Up to five days need neither approval"
+  },
+  "cc028050fc": {
+    "kind": "answer",
+    "answer": "You should first discuss the proposed move with your manager and seek business approval before submitting a formal relocation request. [1]",
+    "sources": [
+      [
+        "people group / relocation",
+        "Discuss the proposed move with your manager and seek business approval before submitting a formal relocation request."
+      ]
+    ],
+    "task": "test-52",
+    "question": "Before submitting a relocation request for a different country, who do I first discuss it with?",
+    "expected": "Manager for business approval"
+  },
+  "cdc3723a98": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-38",
+    "question": "Can I expense my personal VPN subscription in December 2026?",
+    "expected": "No, since July 15 2026"
+  },
+  "d2e579d941": {
+    "kind": "answer",
+    "answer": "If a Team Member is missing a receipt, they must complete a Missing Receipt Affidavit. [1]\nA Team Member cannot submit expenses on behalf of their manager; this action violates the policy. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "If a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted."
+      ],
+      [
+        "finance / expenses",
+        "- A Team Member submitting expenses on behalf of their manager is a violation of our Expense policy and GitLab's internal controls."
+      ]
+    ],
+    "task": "test-55",
+    "question": "I lost a receipt and my manager wants me to file their claim too. What are the two rules?",
+    "expected": "Missing receipt affidavit PDF and do not submit for manager"
+  },
+  "d94cb9178b": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-33",
+    "question": "How should a new hire pay for eligible work-from-home items and submit the claim?",
+    "expected": "Own funds, claim in Navan as Work From Home – New Hire Stipend"
+  },
+  "db18dc01b6": {
+    "kind": "answer",
+    "answer": "The confirmation number for your flight booking cannot be found in these excerpts. [1]",
+    "sources": [
+      [
+        "finance / expenses",
+        "Below is some more information to help you get set up with your [Navan](https://navan.com/) account."
+      ]
+    ],
+    "task": "test-56",
+    "question": "What is the confirmation number for the flight I booked yesterday?",
+    "expected": "insufficient"
+  },
+  "df66ab85ef": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-59",
+    "question": "What bank account number is currently on my own Navan profile?",
+    "expected": "insufficient"
+  },
+  "e1a2285a07": {
+    "kind": "answer",
+    "answer": "You may book up to an intermediate class rental car. [1]\nThe booking lead time is 7 days. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Rental Cars are reimbursable and should be booked through Navan, up to the intermediate car class,"
+      ],
+      [
+        "finance / expenses",
+        "- Rental Cars are reimbursable and should be booked through Navan, up to the intermediate car class, with a 7 day booking lead time."
+      ]
+    ],
+    "task": "test-28",
+    "question": "What class of rental car may I book and what is the booking lead time?",
+    "expected": "Intermediate, seven days"
+  },
+  "e204424db9": {
+    "kind": "answer",
+    "answer": "There are exception processes for using non-company devices when a company laptop hasn't arrived. [1]",
+    "sources": [
+      [
+        "people group / acceptable use policy",
+        "For new employees who have not received a company laptop, there are [exception processes](/handbook/eta/corporate-it/end-user-services/laptop-management/laptop-ordering/#exception-processes) for using non-company devices."
+      ]
+    ],
+    "task": "test-42",
+    "question": "I'm new and my company laptop hasn't arrived. Is there an exception process?",
+    "expected": "Yes, see the exception process"
+  },
+  "e37d2bf65d": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-37",
+    "question": "I paid for a personal software subscription for work. Is it reimbursable as a subscription?",
+    "expected": "No"
+  },
+  "e3dd8433da": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-55",
+    "question": "I lost a receipt and my manager wants me to file their claim too. What are the two rules?",
+    "expected": "Missing receipt affidavit PDF and do not submit for manager"
+  },
+  "eaa4492b9c": {
+    "kind": "answer",
+    "answer": "You should attach a Missing Receipt Affidavit when submitting your expense. [1]\nThe document should be attached as a PDF. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted."
+      ],
+      [
+        "finance / expenses",
+        "the Team Member should attach the document as a PDF."
+      ]
+    ],
+    "task": "test-39",
+    "question": "I lost my receipt for a work trip. What should I attach, and when should I expect reimbursement?",
+    "expected": "clarify: attach Missing Receipt Affidavit as PDF and ask legal status or subsidiary for timing"
+  },
+  "ecd9f37d8b": {
+    "kind": "answer",
+    "answer": "Audiobooks can be expensed for job-related purposes. [1]\nThe yearly ceiling for audiobook expenses is $60. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Books are reimbursable if used to optimize your job position."
+      ],
+      [
+        "finance / expenses",
+        "- Limit is set to $60/year."
+      ]
+    ],
+    "task": "test-31",
+    "question": "Can I expense an audiobook for my job and what is the yearly ceiling?",
+    "expected": "Job-related and 60 USD per year"
+  },
+  "f0eb7ec13a": {
+    "kind": "insufficient",
+    "answer": "The handbook excerpts do not support a verified answer.",
+    "sources": [],
+    "task": "test-35",
+    "question": "My home internet bill includes an installation charge. Can I claim both that and the monthly service?",
+    "expected": "Monthly service yes, installation no"
+  },
+  "f34f0dcbf1": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-41",
+    "question": "My manager asked me to submit an expense on their behalf. Is that allowed?",
+    "expected": "No"
+  },
+  "f65280f721": {
+    "kind": "answer",
+    "answer": "Accounts Payable did not approve the personal claim number EXP-92401 today. [1]\nThe claim number EXP-92401 is related to an expense reimbursement for a terminated team member. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "If a team member whom you manage has left GitLab and comes to you with final expenses that are valid for reimbursement, please verify that they were not already processed in Navan and then contact Accounts Payable."
+      ],
+      [
+        "finance / expenses",
+        "If a team member whom you manage has left GitLab and comes to you with final expenses that are valid for reimbursement, please verify that they were not already processed in Navan and then contact Accounts Payable."
+      ]
+    ],
+    "task": "test-57",
+    "question": "Did Accounts Payable approve my personal claim number EXP-92401 today?",
+    "expected": "insufficient"
+  },
+  "f8fe5a86a6": {
+    "kind": "answer",
+    "answer": "A new hire should purchase eligible work-from-home items using their own funds. [1]\nThe expense type to be selected is 'Work From Home – New Hire Stipend'. [2]",
+    "sources": [
+      [
+        "finance / expenses",
+        "- Purchase the items you need using your own funds and submit a claim in Navan for reimbursement."
+      ],
+      [
+        "finance / expenses",
+        "- Purchase the items you need using your own funds and submit a claim in Navan for reimbursement. Select the Expense Type: Work From Home – New Hire Stipend."
+      ]
+    ],
+    "task": "test-33",
+    "question": "How should a new hire pay for eligible work-from-home items and submit the claim?",
+    "expected": "Own funds, claim in Navan as Work From Home – New Hire Stipend"
+  },
+  "fa581e9f95": {
+    "kind": "answer",
+    "answer": "You should contact International SOS immediately for medical assistance while traveling for work. [1]",
+    "sources": [
+      [
+        "finance / travel",
+        "*If You Need Medical Assistance While Traveling*\n\n1. Contact International SOS immediately using the app, phone, or email"
+      ]
+    ],
+    "task": "test-53",
+    "question": "Who should I contact immediately if I need medical assistance while travelling for work?",
+    "expected": "International SOS"
+  },
+  "fa79258470": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "sources": [],
+    "task": "test-36",
+    "question": "My company laptop charger needs replacing. Can I pay and expense the small replacement?",
+    "expected": "Yes"
+  }
+}

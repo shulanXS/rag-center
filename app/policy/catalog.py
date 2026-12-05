@@ -207,8 +207,9 @@ async def transition(db, subject, rid, action):
     await audit_change(db, subject, rid, "publish")
 
 
-async def project_one():
-    provider = ElasticsearchKeywordSearchProvider()
+async def project_one(provider=None):
+    if provider is None:
+        provider = ElasticsearchKeywordSearchProvider()
     async with transaction() as db:
         # A maintenance session may pause only this projection pipeline.
         lock = await one(db, "SELECT pg_try_advisory_xact_lock_shared(8539634) AS acquired")

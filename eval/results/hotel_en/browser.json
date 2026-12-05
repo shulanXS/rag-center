@@ -1,0 +1,12 @@
+{
+  "chromium": "148.0.7778.96",
+  "checks": [
+    "OIDC sign-in",
+    "English question",
+    "clarification",
+    "receipt after reload",
+    "open source",
+    "correct prior quote",
+    "new question"
+  ]
+}

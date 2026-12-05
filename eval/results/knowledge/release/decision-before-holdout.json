@@ -1,0 +1,15 @@
+{
+  "catalog": "6cb5c5d0f3235e4bb97db4305ab245bf0ff9399de961eaeebf5303b5ad7deb75",
+  "dense_dev_complete_facts_and_status": 16,
+  "bounded_dev_complete_facts_and_status": 22,
+  "total_dev": 32,
+  "held_reader_arms": [
+    "dense",
+    "dense+1",
+    "gold",
+    "empty"
+  ],
+  "promotion": "Prefer a net increase in complete, supported answers after blinded review, pass all permission cases and meet p95 ratios 1.2 simple / 2.0 compound. Otherwise keep the baseline. Report both arms.",
+  "model": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "scope": "public English Support and Reliability documentation; synthetic identities"
+}

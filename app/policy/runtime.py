@@ -17,7 +17,13 @@ def timezone():
     return ZoneInfo(os.getenv("POLICY_TIMEZONE", "Asia/Shanghai"))
 
 
+def handbook_demo():
+    return demo() and os.getenv("HANDBOOK_PILOT") == "1"
+
+
 def embedding_endpoint():
+    if handbook_demo():
+        return "http://127.0.0.1:18870/embeddings"
     return (
         "local:fixture"
         if demo()
@@ -45,7 +51,6 @@ def check_config():
         "POLICY_PUBLIC_URL",
         "POLICY_ISSUER",
         "POLICY_EMBEDDING_URL",
-        "POLICY_ANSWER_ENDPOINT",
         "ELASTICSEARCH_URL",
     ):
         u = urlsplit(os.environ.get(name, ""))
@@ -63,8 +68,6 @@ def check_config():
         "POLICY_EMBEDDING_MODEL",
         "POLICY_EMBEDDING_KEY",
         "POLICY_SEARCH_KEY",
-        "POLICY_MODEL_NAME",
-        "POLICY_MODEL_KEY",
         "DATABASE_URL",
         "CELERY_BROKER_URL",
     ):
@@ -95,6 +98,10 @@ async def verify_database(db):
 
 
 async def embed(texts, client):
+    if handbook_demo():
+        response = await client.post(embedding_endpoint(), json={"input": texts}, timeout=120)
+        response.raise_for_status()
+        return [item["embedding"] for item in response.json()["data"]]
     if demo():
         from .catalog import embedding
 

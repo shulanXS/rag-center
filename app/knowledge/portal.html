@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee knowledge</title>
+<style>
+:root{font:17px/1.55 "Inter",system-ui,sans-serif;color:#142e32;background:#f5f7f4}body{margin:0}
+header{background:#173e40;color:white}header>div,main{max-width:54rem;margin:auto;padding:1.1rem 1.4rem}
+header>div{display:flex;align-items:center;justify-content:space-between}header a{color:white}main{padding-top:3rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;line-height:1.1}label{display:block;font-weight:600}
+textarea{display:block;box-sizing:border-box;width:100%;margin:.5rem 0 1rem;padding:1rem;font:inherit;border:1px solid #748588;border-radius:5px;background:white}
+button{background:#14594f;color:white;padding:.65rem 1.4rem;font:inherit;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.55}
+article{border-top:1px solid #b3c3c1;margin:1rem 0;padding:1rem 0}blockquote{margin:.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+article a{color:#0b584f;overflow-wrap:anywhere}small{color:#4b6662}#message{min-height:1.5em}
+</style></head><body>
+<header><div><strong>Employee knowledge</strong><a id="account" href="/auth/login">Sign in</a></div></header>
+<main><h1>Ask the knowledge base</h1><form id="ask"><label for="q">Your question</label>
+<textarea id="q" required maxlength="1200" rows="3" placeholder="How do we hand over open tickets before taking time off?"></textarea>
+<button id="submit" type="submit">Find an answer</button></form>
+<p id="message" role="status" aria-live="polite"></p><section id="results" aria-label="Answer and sources"></section></main>
+<script>
+const byId=id=>document.getElementById(id);
+fetch('/api/me',{cache:'no-store'}).then(async r=>{if(r.ok){const user=await r.json();const name=document.createElement('span');name.textContent=user.name;byId('account').replaceWith(name);}});
+byId('ask').addEventListener('submit',async event=>{
+ event.preventDefault(); const q=byId('q').value.trim();
+ if(!q) return;
+ byId('submit').disabled=true; byId('message').textContent='Checking your sources…'; byId('results').replaceChildren();
+ try {
+  const r=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+  if(r.status===401){byId('message').textContent='Sign in to search the knowledge base.';return;}
+  if(r.status===409){byId('message').textContent='The available sources changed. Submit your question again.';return;}
+  if(!r.ok) throw Error();
+  const a=await r.json();
+  byId('message').textContent={answer:'Answer from your sources',partial:'The sources answer part of your question.',clarify:a.clarification,insufficient:'Your available sources do not establish an answer.'}[a.status];
+  for(const c of a.citations){const box=document.createElement('article'),quote=document.createElement('blockquote'),link=document.createElement('a');
+   quote.textContent=c.quote; link.href='/sources/'+encodeURIComponent(c.chunk)+'#L'+c.line;
+   link.textContent=c.document.split('/').pop()+' · line '+c.line; box.append(quote,link);byId('results').append(box);}
+ }catch{byId('message').textContent='The service could not complete the request. Try again.';}
+ finally{byId('submit').disabled=false;}
+});
+</script></body></html>

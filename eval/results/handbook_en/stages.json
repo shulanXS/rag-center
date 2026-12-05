@@ -1,0 +1,158 @@
+{
+  "scope": "Same-host diagnostic, sequential six-question sample. Ollama reports nanoseconds. Model residency captured before first question.",
+  "resident_at_start": [
+    {
+      "name": "qwen2.5:latest",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size": 4924207104,
+      "size_vram": 4924207104,
+      "context_length": 4096
+    }
+  ],
+  "records": [
+    {
+      "query": "How do I claim a lost travel receipt?",
+      "stages": {
+        "embedding_latency_ms": 57.78,
+        "vector_store_latency_ms": 35.97,
+        "vector_latency_ms": 93.77,
+        "bm25_latency_ms": 15.04,
+        "hybrid_latency_ms": 93.97,
+        "cost_ms": 93.97,
+        "hybrid_with_scope_and_canonical_read_ms": 142.72,
+        "serve_retrieval_including_neighbors_ms": 94.37,
+        "reader_wall_ms": 1174.74
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 48974591,
+          "total_duration": 1171652968,
+          "eval_duration": 296124064,
+          "prompt_eval_duration": 566248187,
+          "prompt_eval_count": 1328,
+          "eval_count": 21
+        }
+      ]
+    },
+    {
+      "query": "Which tool can I use for an e-card coworkers sign?",
+      "stages": {
+        "embedding_latency_ms": 29.73,
+        "vector_store_latency_ms": 7.61,
+        "vector_latency_ms": 37.36,
+        "bm25_latency_ms": 10.53,
+        "hybrid_latency_ms": 37.55,
+        "cost_ms": 37.55,
+        "hybrid_with_scope_and_canonical_read_ms": 82.63,
+        "serve_retrieval_including_neighbors_ms": 88.59,
+        "reader_wall_ms": 1457.06
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 47101765,
+          "total_duration": 1454238198,
+          "eval_duration": 458537908,
+          "prompt_eval_duration": 576243520,
+          "prompt_eval_count": 2221,
+          "eval_count": 29
+        }
+      ]
+    },
+    {
+      "query": "When should I book international airfare?",
+      "stages": {
+        "embedding_latency_ms": 27.97,
+        "vector_store_latency_ms": 7.49,
+        "vector_latency_ms": 35.47,
+        "bm25_latency_ms": 10.26,
+        "hybrid_latency_ms": 35.65,
+        "cost_ms": 35.65,
+        "hybrid_with_scope_and_canonical_read_ms": 82.28,
+        "serve_retrieval_including_neighbors_ms": 89.66,
+        "reader_wall_ms": 992.64
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 50106935,
+          "total_duration": 988677488,
+          "eval_duration": 367267676,
+          "prompt_eval_duration": 249651412,
+          "prompt_eval_count": 1108,
+          "eval_count": 26
+        }
+      ]
+    },
+    {
+      "query": "What is the exact serial number of my personal laptop?",
+      "stages": {
+        "embedding_latency_ms": 26.16,
+        "vector_store_latency_ms": 8.86,
+        "vector_latency_ms": 35.03,
+        "bm25_latency_ms": 9.04,
+        "hybrid_latency_ms": 35.2,
+        "cost_ms": 35.2,
+        "hybrid_with_scope_and_canonical_read_ms": 80.78,
+        "serve_retrieval_including_neighbors_ms": 90.45,
+        "reader_wall_ms": 913.53
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 47390816,
+          "total_duration": 909894641,
+          "eval_duration": 294295300,
+          "prompt_eval_duration": 320655321,
+          "prompt_eval_count": 1302,
+          "eval_count": 21
+        }
+      ]
+    },
+    {
+      "query": "Where can I set my Slack pronouns?",
+      "stages": {
+        "embedding_latency_ms": 27.65,
+        "vector_store_latency_ms": 8.28,
+        "vector_latency_ms": 35.94,
+        "bm25_latency_ms": 8.79,
+        "hybrid_latency_ms": 36.13,
+        "cost_ms": 36.13,
+        "hybrid_with_scope_and_canonical_read_ms": 79.38,
+        "serve_retrieval_including_neighbors_ms": 89.74,
+        "reader_wall_ms": 827.34
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 47631805,
+          "total_duration": 823714601,
+          "eval_duration": 348093638,
+          "prompt_eval_duration": 131864370,
+          "prompt_eval_count": 639,
+          "eval_count": 25
+        }
+      ]
+    },
+    {
+      "query": "Can I expense a home internet installation fee?",
+      "stages": {
+        "embedding_latency_ms": 25.35,
+        "vector_store_latency_ms": 8.16,
+        "vector_latency_ms": 33.53,
+        "bm25_latency_ms": 8.92,
+        "hybrid_latency_ms": 33.7,
+        "cost_ms": 33.7,
+        "hybrid_with_scope_and_canonical_read_ms": 78.76,
+        "serve_retrieval_including_neighbors_ms": 97.02,
+        "reader_wall_ms": 964.17
+      },
+      "ollama_calls_duration_ns": [
+        {
+          "load_duration": 46789022,
+          "total_duration": 960706909,
+          "eval_duration": 295849486,
+          "prompt_eval_duration": 361196934,
+          "prompt_eval_count": 1451,
+          "eval_count": 21
+        }
+      ]
+    }
+  ]
+}

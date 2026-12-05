@@ -1,0 +1,12 @@
+{
+  "chromium": "159.0.8154.6",
+  "checks": [
+    "OIDC sign-in",
+    "English homepage",
+    "partial answer and clarification",
+    "follow-up",
+    "receipt after refresh",
+    "canonical source link",
+    "new question"
+  ]
+}

@@ -18,8 +18,15 @@ jobs:
         run: python scripts/policy_pilot.py evaluate
       - name: Enforce access, withdrawal, recovery and data-flow gates
         run: python scripts/policy_pilot.py drills
+      - name: Check the employee policy contract
+        run: .venv/bin/python -c 'from scripts.policy_pilot import run; run("-m","app.policy.contract_checks")'
       - name: Measure concurrent employee questions
         run: .venv/bin/python -c 'from scripts.policy_pilot import run; run("-m","app.policy.loadtest")'
+      - name: Check browser submission, recovery and receipt ownership
+        run: |
+          python -m pip install playwright==1.60.0
+          python -m playwright install --with-deps --only-shell chromium
+          python -m scripts.policy_portal_check eval/reports/policy-pilot/browser.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

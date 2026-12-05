@@ -143,10 +143,15 @@ def score(case, job, registry):
         chosen = {
             sp["revision"] + "/" + sp["section"]
             for st in job["stages"]
-            if st["stage"] == "finalizer"
+            if st["stage"] in ("render", "finalizer")
             for sp in st["spans"]
         }
-        errors.append("rule" if expected - chosen else "generation")
+        if expected - chosen or result["kind"] != case["kind"]:
+            errors.append("rule")
+        else:
+            errors.append(
+                "render" if any(st["stage"] == "render" for st in job["stages"]) else "generation"
+            )
     return {
         "case_id": case["id"],
         "role": case["role"],
@@ -170,15 +175,23 @@ def percentile(values, p=0.95):
     return values[math.ceil(len(values) * p) - 1] if values else None
 
 
+def public_evidence(row, registry):
+    aliases = {str(revision): alias for alias, revision in registry.items()}
+    citations = []
+    for encoded in row["citations"]:
+        revision, section = encoded.rsplit("/", 1)
+        citations.append((aliases[revision], section))
+    spans = sorted(
+        (aliases[span["revision"]], span["section"], span["start"], span["end"])
+        for stage in row["stages"]
+        if stage["stage"] in {"finalizer", "render"}
+        for span in stage["spans"]
+    )
+    return {"kind": row["actual"], "citations": sorted(citations), "rendered_spans": spans}
+
+
 async def evaluate(live):
     activate()
-    if live and (
-        not os.getenv("POLICY_ANSWER_ENDPOINT", "").startswith("https://")
-        or not all(os.getenv(k) for k in ("POLICY_MODEL_KEY", "POLICY_MODEL_NAME"))
-    ):
-        raise RuntimeError(
-            "Configure an approved HTTPS endpoint, model and credential for live evaluation"
-        )
     registry, boundary = await fixtures()
     cases = json.loads(CASES.read_text())
     frozen_ids = {c["id"] for c in cases}
@@ -212,23 +225,18 @@ async def evaluate(live):
 
     ablations = {"vector": [], "bm25": []}
     with ExitStack() as stack:
-        clients = (
-            {} if live else {role: stack.enter_context(closing(login(role))) for role in ROLES}
-        )
+        clients = {role: stack.enter_context(closing(login(role))) for role in ROLES}
         for case in cases:
             day = boundary if case["day"] == "boundary" else boundary - timedelta(days=1)
             before = await inline_job(case, day, 1)
-            if live:
-                after = await inline_job(case, day, 2)
-            else:
-                jid, _ = await asyncio.to_thread(
-                    ask,
-                    clients[case["role"]],
-                    case["question"],
-                    grade=case["grade"],
-                    travel_date=str(day),
-                )
-                after = await inspection(jid)
+            jid, _ = await asyncio.to_thread(
+                ask,
+                clients[case["role"]],
+                case["question"],
+                grade=case["grade"],
+                travel_date=str(day),
+            )
+            after = await inspection(jid)
             if not live:
                 for mode, results in ablations.items():
                     token = evaluation_retrieval_mode.set(mode)
@@ -245,8 +253,8 @@ async def evaluate(live):
             (list(registry.values()),),
         )
     report = {
-        "provider": "approved-live" if live else "deterministic-fixture",
-        "model": os.getenv("POLICY_MODEL_NAME") if live else "local:fixture",
+        "provider": "deterministic-fixture",
+        "model": "local:fixture",
         "corpus": registry,
         "holdout_families": ["leave", "expense"],
         "acceptance_sha256": hashlib.sha256(
@@ -268,13 +276,46 @@ async def evaluate(live):
         "retrieval_p95_ms": percentile(
             [r["retrieval_ms"] for r in candidate if "retrieval_ms" in r]
         ),
-        "queue_p95_ms": percentile([r["queue_ms"] for r in candidate]) if not live else None,
-        "finalizer_calls": sum(r.get("model_calls", 0) for r in candidate),
+        "queue_p95_ms": percentile([r["queue_ms"] for r in candidate]),
+        "render_calls": sum(r["render_calls"] for r in candidate),
+        "answer_model_calls": sum(r["model_calls"] for r in candidate),
+        "reference_lookups": sum(r["reference_lookups"] for r in candidate),
         "projection_p95_ms": percentile(
             [float(r["ms"]) for r in projections if r["ms"] is not None]
         ),
         "passed": all(r["pass"] for r in candidate),
     }
+    archived_path = os.getenv("POLICY_BASELINE_REPORT")
+    if archived_path:
+        archived = json.loads(Path(archived_path).read_text())
+        for field in ("case_sha256", "acceptance_sha256"):
+            if archived[field] != report[field]:
+                raise ValueError("Baseline uses a different case manifest")
+        previous = archived["candidate_cases"]
+
+        def inputs_for(release):
+            return sorted((row["case_id"], row["role"], row["business_date"]) for row in release)
+
+        if inputs_for(previous) != inputs_for(candidate):
+            raise ValueError("Case IDs, actors or business dates differ from the API baseline")
+        report["api_baseline_comparison"] = paired_primary_interval(previous, candidate, "pass")
+        before_by_case = {
+            row["case_id"]: public_evidence(row, archived["corpus"]) for row in previous
+        }
+        alignment = []
+        for row in candidate:
+            before = before_by_case[row["case_id"]]
+            after = public_evidence(row, registry)
+            alignment.append(
+                {
+                    "case_id": row["case_id"],
+                    "equal": before == after,
+                    "before": before,
+                    "after": after,
+                }
+            )
+        report["api_evidence_alignment"] = alignment
+        report["api_baseline_sha256"] = hashlib.sha256(Path(archived_path).read_bytes()).hexdigest()
     if not live:
         frozen = json.loads(CASES.with_name("policy_baseline_v1.json").read_text())
         report["baseline_matches_fixture"] = (

@@ -29,7 +29,7 @@ class Library(BaseModel):
     name: str
     group: str
     embedding: list[str]
-    answer: list[str]
+    answer: list[str] = []
     evaluation: list[str] = []
 
 

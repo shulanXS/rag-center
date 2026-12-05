@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "answer": {
+    "kind": "insufficient",
+    "answer": "I could not verify this from the available handbook sections.",
+    "citations": [],
+    "handbook_query": "Did Accounts Payable approve my personal claim number EXP-92401 today?"
+  }
+}

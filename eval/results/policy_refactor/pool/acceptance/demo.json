@@ -1,0 +1,37 @@
+{
+  "provider": "local:fixture",
+  "cases": [
+    {
+      "role": "employee",
+      "expected": "clarify",
+      "actual": "clarify",
+      "citations": 0
+    },
+    {
+      "role": "employee",
+      "expected": "answered",
+      "actual": "answered",
+      "citations": 1
+    },
+    {
+      "role": "employee",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "citations": 0
+    },
+    {
+      "role": "hr",
+      "expected": "answered",
+      "actual": "answered",
+      "citations": 2
+    },
+    {
+      "role": "employee",
+      "expected": "insufficient",
+      "actual": "insufficient",
+      "citations": 0
+    }
+  ],
+  "private_history": "blocked_after_revocation",
+  "unauthorized_disclosures": 0
+}

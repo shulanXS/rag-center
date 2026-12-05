@@ -1,6 +1,8 @@
+import asyncio
+from contextlib import asynccontextmanager
 from datetime import date
 
-from app.policy.answer import supported_quotes, travel_window
+from app.policy.answer import evidence_span, travel_window
 
 
 def test_travel_date_attached_to_chinese_text():
@@ -19,8 +21,46 @@ def test_relative_month_crosses_year_end():
     )
 
 
-def test_valid_source_does_not_make_an_unsupported_claim_acceptable():
-    docs = [{"content": "上海 P2 住宿上限：650 元/晚。"}]
-    assert supported_quotes([docs[0]["content"]], docs)
-    assert not supported_quotes(["上海 P2 住宿上限：950 元/晚。"], docs)
-    assert not supported_quotes([], [])
+def test_render_span_points_to_the_reviewed_quote():
+    row = {
+        "revision_id": "r",
+        "section_id": "1",
+        "content": "适用职级 P2。住宿上限 650 元。",
+        "rule": {"quote": "住宿上限 650 元。"},
+    }
+    span = evidence_span(row, True)
+    assert row["content"][span["start"] : span["end"]] == row["rule"]["quote"]
+
+
+def test_reference_counts_distinct_applicable_sections(monkeypatch):
+    from app.policy import answer
+
+    @asynccontextmanager
+    async def connection():
+        yield object()
+
+    row = {"revision_id": "r1", "section_id": "s1", "rule": {"grade": "P2", "region": "上海"}}
+    candidates = [row, dict(row), {**row, "revision_id": "other", "rule": {"grade": "P3"}}]
+
+    async def scoped_sections(db, subject, business_date, *, policy_code):
+        assert (subject, business_date, policy_code) == ("hr", date(2026, 12, 1), "EX")
+        return candidates
+
+    monkeypatch.setattr(answer, "transaction", connection)
+    monkeypatch.setattr(answer, "sections", scoped_sections)
+    facts = {"grade": "P2", "region": "上海"}
+
+    def resolve():
+        return asyncio.run(answer.resolve_reference("hr", date(2026, 12, 1), "EX", facts))
+
+    assert resolve() == [row]
+    candidates.append({**row, "section_id": "s2"})
+    assert len(resolve()) == 2
+    assert asyncio.run(answer.resolve_reference("hr", date(2026, 12, 1), "EX", {})) == []
+
+
+def test_import_preserves_the_full_reference_code():
+    from app.policy.rules import suggest
+
+    assert suggest("上海酒店住宿；关联制度：Trip-2026_02。").reference == "Trip-2026_02"
+    assert suggest("关联制度：" + "A" * 61).reference is None

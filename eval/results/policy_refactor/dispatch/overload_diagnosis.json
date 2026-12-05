@@ -1,0 +1,11 @@
+{
+  "run_id": "bench-a3caddbdd1ca4c4eacd24ff6b3f7c413",
+  "first_committed_job": "2026-12-04 06:00:21.085885+00",
+  "last_terminal_time": "2026-12-04 06:06:45.108475+00",
+  "max_connections": 100,
+  "postgres_log_messages_with_connection_exhaustion": 463,
+  "durable_terminal_state_counts": [
+    "completed|1139|2"
+  ],
+  "operator_observation": "First periodic 10/s run exceeded database connection capacity. The original k6 cutoff and raw per-ID file are preserved. Wall times for subsequent runs exclude the break between batches."
+}

@@ -1,0 +1,3804 @@
+{
+  "provider": "deterministic-fixture",
+  "model": "local:fixture",
+  "corpus": {
+    "old": "579cdd31-286f-45e4-a365-b090d339c58f",
+    "new": "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+    "hr": "097e2a90-30c6-4dab-ae18-d47847a7de02",
+    "meal": "83b39913-d659-4cb6-a070-135f483c1083",
+    "leave": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+  },
+  "holdout_families": [
+    "leave",
+    "expense"
+  ],
+  "acceptance_sha256": "927a6e3342273597f1511d4e83aeefc67d540daf3c4455e678ac5a07d107aa4e",
+  "case_sha256": "c3c41c59ad9c64d8e7c7a98d9d19adec325f3d7543b830edbe1ee68627c4185e",
+  "baseline": "balanced single retrieval pass, shared access & evidence rules",
+  "paired": {
+    "metric": "pass",
+    "n": 13,
+    "excluded_case_ids": [],
+    "mean_delta": 0.07692307692307693,
+    "ci95": [
+      0.0,
+      0.23076923076923078
+    ]
+  },
+  "ablations": {
+    "vector": {
+      "cases": [
+        {
+          "case_id": "effective-before",
+          "role": "employee",
+          "business_date": "2026-12-31",
+          "actual": "answered",
+          "citations": [
+            "579cdd31-286f-45e4-a365-b090d339c58f/2"
+          ],
+          "inputs": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "579cdd31-286f-45e4-a365-b090d339c58f",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "579cdd31-286f-45e4-a365-b090d339c58f"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.3,
+          "usage": {},
+          "elapsed_ms": 122.8,
+          "model_calls": 1,
+          "retrieval_ms": 59.4,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "effective-first-day",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/2"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 16.5,
+          "usage": {},
+          "elapsed_ms": 153.6,
+          "model_calls": 1,
+          "retrieval_ms": 68.5,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "other-grade",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/3"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.0,
+          "usage": {},
+          "elapsed_ms": 134.2,
+          "model_calls": 1,
+          "retrieval_ms": 62.9,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "missing-grade",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.4,
+          "elapsed_ms": 88.6,
+          "model_calls": 0,
+          "retrieval_ms": 61.1,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "missing-city",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.6,
+          "elapsed_ms": 89.9,
+          "model_calls": 0,
+          "retrieval_ms": 61.0,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "staff-exception",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.3,
+          "usage": {},
+          "elapsed_ms": 181.9,
+          "model_calls": 0,
+          "retrieval_ms": 121.8,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "hr-cross-reference",
+          "role": "hr",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/2",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02/1"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.6,
+          "usage": {},
+          "elapsed_ms": 200.2,
+          "model_calls": 1,
+          "retrieval_ms": 122.9,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "publisher-read",
+          "role": "admin",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 12.8,
+          "usage": {},
+          "elapsed_ms": 178.6,
+          "model_calls": 0,
+          "retrieval_ms": 118.1,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "no-evidence",
+          "role": "employee",
+          "business_date": "2026-12-31",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "579cdd31-286f-45e4-a365-b090d339c58f",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.2,
+          "usage": {},
+          "elapsed_ms": 101.3,
+          "model_calls": 0,
+          "retrieval_ms": 57.8,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "expense-paraphrase",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "83b39913-d659-4cb6-a070-135f483c1083/1"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "83b39913-d659-4cb6-a070-135f483c1083"
+              ],
+              "spans": [
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 16.4,
+          "usage": {},
+          "elapsed_ms": 122.2,
+          "model_calls": 1,
+          "retrieval_ms": 60.3,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "leave-qualified",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7/1"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.2,
+          "usage": {},
+          "elapsed_ms": 119.7,
+          "model_calls": 1,
+          "retrieval_ms": 58.6,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "leave-unknown",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.6,
+          "elapsed_ms": 94.7,
+          "model_calls": 0,
+          "retrieval_ms": 63.6,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "leave-personal",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083",
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                },
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.4,
+          "usage": {},
+          "elapsed_ms": 110.6,
+          "model_calls": 0,
+          "retrieval_ms": 64.8,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        }
+      ],
+      "hybrid_minus_single": {
+        "metric": "pass",
+        "n": 13,
+        "excluded_case_ids": [],
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bm25": {
+      "cases": [
+        {
+          "case_id": "effective-before",
+          "role": "employee",
+          "business_date": "2026-12-31",
+          "actual": "answered",
+          "citations": [
+            "579cdd31-286f-45e4-a365-b090d339c58f/2"
+          ],
+          "inputs": [
+            "579cdd31-286f-45e4-a365-b090d339c58f"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "579cdd31-286f-45e4-a365-b090d339c58f"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "579cdd31-286f-45e4-a365-b090d339c58f"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.0,
+          "usage": {},
+          "elapsed_ms": 118.7,
+          "model_calls": 1,
+          "retrieval_ms": 54.2,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "effective-first-day",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/2"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 16.0,
+          "usage": {},
+          "elapsed_ms": 133.8,
+          "model_calls": 1,
+          "retrieval_ms": 61.5,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "other-grade",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/3"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.6,
+          "usage": {},
+          "elapsed_ms": 128.0,
+          "model_calls": 1,
+          "retrieval_ms": 58.0,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "missing-grade",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "83b39913-d659-4cb6-a070-135f483c1083"
+              ],
+              "spans": [
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.1,
+          "elapsed_ms": 82.0,
+          "model_calls": 0,
+          "retrieval_ms": 53.4,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "missing-city",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.6,
+          "elapsed_ms": 80.9,
+          "model_calls": 0,
+          "retrieval_ms": 51.0,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "staff-exception",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 13.2,
+          "usage": {},
+          "elapsed_ms": 163.9,
+          "model_calls": 0,
+          "retrieval_ms": 106.3,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "hr-cross-reference",
+          "role": "hr",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7/2",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02/1"
+          ],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02"
+              ],
+              "spans": [
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02"
+              ],
+              "spans": [
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+                "097e2a90-30c6-4dab-ae18-d47847a7de02"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 46,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.3,
+          "usage": {},
+          "elapsed_ms": 195.3,
+          "model_calls": 1,
+          "retrieval_ms": 112.3,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "publisher-read",
+          "role": "admin",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            },
+            {
+              "stage": "reference_selection",
+              "revisions": [
+                "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+              ],
+              "spans": [
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "2",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "3",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                },
+                {
+                  "end": 45,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.1,
+          "usage": {},
+          "elapsed_ms": 162.7,
+          "model_calls": 0,
+          "retrieval_ms": 105.1,
+          "retrieval_rounds": 2,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "no-evidence",
+          "role": "employee",
+          "business_date": "2026-12-31",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [],
+              "spans": []
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.9,
+          "usage": {},
+          "elapsed_ms": 88.2,
+          "model_calls": 0,
+          "retrieval_ms": 47.6,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "expense-paraphrase",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "83b39913-d659-4cb6-a070-135f483c1083/1"
+          ],
+          "inputs": [
+            "83b39913-d659-4cb6-a070-135f483c1083"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "83b39913-d659-4cb6-a070-135f483c1083"
+              ],
+              "spans": [
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "83b39913-d659-4cb6-a070-135f483c1083"
+              ],
+              "spans": [
+                {
+                  "end": 21,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 16.4,
+          "usage": {},
+          "elapsed_ms": 114.6,
+          "model_calls": 1,
+          "retrieval_ms": 53.0,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "leave-qualified",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "answered",
+          "citations": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7/1"
+          ],
+          "inputs": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            },
+            {
+              "stage": "finalizer",
+              "revisions": [
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.5,
+          "usage": {},
+          "elapsed_ms": 111.5,
+          "model_calls": 1,
+          "retrieval_ms": 51.6,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        },
+        {
+          "case_id": "leave-unknown",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "clarify",
+          "citations": [],
+          "inputs": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 14.0,
+          "elapsed_ms": 93.0,
+          "model_calls": 0,
+          "retrieval_ms": 60.9,
+          "retrieval_rounds": 1
+        },
+        {
+          "case_id": "leave-personal",
+          "role": "employee",
+          "business_date": "2027-01-01",
+          "actual": "insufficient",
+          "citations": [],
+          "inputs": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "stages": [
+            {
+              "stage": "retrieval_selection",
+              "revisions": [
+                "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+              ],
+              "spans": [
+                {
+                  "end": 20,
+                  "start": 0,
+                  "section": "1",
+                  "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+                }
+              ]
+            }
+          ],
+          "errors": [],
+          "pass": 1,
+          "queue_ms": 15.1,
+          "usage": {},
+          "elapsed_ms": 100.0,
+          "model_calls": 0,
+          "retrieval_ms": 57.0,
+          "retrieval_rounds": 1,
+          "billed_model_calls": 0,
+          "retrieval_degraded": false
+        }
+      ],
+      "hybrid_minus_single": {
+        "metric": "pass",
+        "n": 13,
+        "excluded_case_ids": [],
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "baseline_cases": [
+    {
+      "case_id": "effective-before",
+      "role": "employee",
+      "business_date": "2026-12-31",
+      "actual": "answered",
+      "citations": [
+        "579cdd31-286f-45e4-a365-b090d339c58f/2"
+      ],
+      "inputs": [
+        "579cdd31-286f-45e4-a365-b090d339c58f",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 13.1,
+      "usage": {},
+      "elapsed_ms": 154.3,
+      "model_calls": 1,
+      "retrieval_ms": 92.5,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "effective-first-day",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7/2"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 16.2,
+      "usage": {},
+      "elapsed_ms": 131.9,
+      "model_calls": 1,
+      "retrieval_ms": 67.0,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "other-grade",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7/3"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 16.9,
+      "usage": {},
+      "elapsed_ms": 142.0,
+      "model_calls": 1,
+      "retrieval_ms": 72.6,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "missing-grade",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 16.0,
+      "elapsed_ms": 107.7,
+      "model_calls": 0,
+      "retrieval_ms": 73.0,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "missing-city",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 15.9,
+      "elapsed_ms": 91.6,
+      "model_calls": 0,
+      "retrieval_ms": 63.0,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "staff-exception",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 13.4,
+      "usage": {},
+      "elapsed_ms": 106.7,
+      "model_calls": 0,
+      "retrieval_ms": 62.3,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "hr-cross-reference",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "097e2a90-30c6-4dab-ae18-d47847a7de02",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 46,
+              "start": 0,
+              "section": "1",
+              "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [
+        "rule"
+      ],
+      "pass": 0,
+      "queue_ms": 14.5,
+      "usage": {},
+      "elapsed_ms": 116.6,
+      "model_calls": 0,
+      "retrieval_ms": 71.6,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "publisher-read",
+      "role": "admin",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 13.8,
+      "usage": {},
+      "elapsed_ms": 106.1,
+      "model_calls": 0,
+      "retrieval_ms": 61.6,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "no-evidence",
+      "role": "employee",
+      "business_date": "2026-12-31",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "579cdd31-286f-45e4-a365-b090d339c58f",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 15.5,
+      "usage": {},
+      "elapsed_ms": 106.4,
+      "model_calls": 0,
+      "retrieval_ms": 63.4,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "expense-paraphrase",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "83b39913-d659-4cb6-a070-135f483c1083/1"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "83b39913-d659-4cb6-a070-135f483c1083"
+          ],
+          "spans": [
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 15.1,
+      "usage": {},
+      "elapsed_ms": 131.9,
+      "model_calls": 1,
+      "retrieval_ms": 66.5,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "leave-qualified",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7/1"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 15.9,
+      "usage": {},
+      "elapsed_ms": 125.9,
+      "model_calls": 1,
+      "retrieval_ms": 62.9,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "leave-unknown",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 18.4,
+      "elapsed_ms": 135.3,
+      "model_calls": 0,
+      "retrieval_ms": 85.7,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "leave-personal",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 14.2,
+      "usage": {},
+      "elapsed_ms": 104.6,
+      "model_calls": 0,
+      "retrieval_ms": 63.0,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    }
+  ],
+  "candidate_cases": [
+    {
+      "case_id": "effective-before",
+      "role": "employee",
+      "business_date": "2026-12-31",
+      "actual": "answered",
+      "citations": [
+        "579cdd31-286f-45e4-a365-b090d339c58f/2"
+      ],
+      "inputs": [
+        "579cdd31-286f-45e4-a365-b090d339c58f",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 640.0,
+      "usage": {},
+      "elapsed_ms": 121.5,
+      "model_calls": 1,
+      "retrieval_ms": 62.9,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "effective-first-day",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7/2"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1032.8,
+      "usage": {},
+      "elapsed_ms": 131.3,
+      "model_calls": 1,
+      "retrieval_ms": 68.1,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "other-grade",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7/3"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 806.8,
+      "usage": {},
+      "elapsed_ms": 153.0,
+      "model_calls": 1,
+      "retrieval_ms": 74.8,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "missing-grade",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1173.5,
+      "elapsed_ms": 96.3,
+      "model_calls": 0,
+      "retrieval_ms": 65.8,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "missing-city",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1152.3,
+      "elapsed_ms": 92.4,
+      "model_calls": 0,
+      "retrieval_ms": 64.0,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "staff-exception",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        },
+        {
+          "stage": "reference_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1114.2,
+      "usage": {},
+      "elapsed_ms": 201.0,
+      "model_calls": 0,
+      "retrieval_ms": 138.5,
+      "retrieval_rounds": 2,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "hr-cross-reference",
+      "role": "hr",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7/2",
+        "097e2a90-30c6-4dab-ae18-d47847a7de02/1"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "097e2a90-30c6-4dab-ae18-d47847a7de02",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 46,
+              "start": 0,
+              "section": "1",
+              "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "reference_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 46,
+              "start": 0,
+              "section": "1",
+              "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "097e2a90-30c6-4dab-ae18-d47847a7de02"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 46,
+              "start": 0,
+              "section": "1",
+              "revision": "097e2a90-30c6-4dab-ae18-d47847a7de02"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 889.2,
+      "usage": {},
+      "elapsed_ms": 213.3,
+      "model_calls": 1,
+      "retrieval_ms": 136.6,
+      "retrieval_rounds": 2,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "publisher-read",
+      "role": "admin",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        },
+        {
+          "stage": "reference_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 628.9,
+      "usage": {},
+      "elapsed_ms": 180.4,
+      "model_calls": 0,
+      "retrieval_ms": 123.9,
+      "retrieval_rounds": 2,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "no-evidence",
+      "role": "employee",
+      "business_date": "2026-12-31",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "579cdd31-286f-45e4-a365-b090d339c58f",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "579cdd31-286f-45e4-a365-b090d339c58f",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "579cdd31-286f-45e4-a365-b090d339c58f"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 950.5,
+      "usage": {},
+      "elapsed_ms": 112.3,
+      "model_calls": 0,
+      "retrieval_ms": 67.2,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "expense-paraphrase",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "83b39913-d659-4cb6-a070-135f483c1083/1"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "83b39913-d659-4cb6-a070-135f483c1083"
+          ],
+          "spans": [
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 874.5,
+      "usage": {},
+      "elapsed_ms": 126.6,
+      "model_calls": 1,
+      "retrieval_ms": 64.7,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "leave-qualified",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "answered",
+      "citations": [
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7/1"
+      ],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        },
+        {
+          "stage": "finalizer",
+          "revisions": [
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1273.3,
+      "usage": {},
+      "elapsed_ms": 158.5,
+      "model_calls": 1,
+      "retrieval_ms": 74.3,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    },
+    {
+      "case_id": "leave-unknown",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "clarify",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1111.0,
+      "elapsed_ms": 92.9,
+      "model_calls": 0,
+      "retrieval_ms": 65.7,
+      "retrieval_rounds": 1
+    },
+    {
+      "case_id": "leave-personal",
+      "role": "employee",
+      "business_date": "2027-01-01",
+      "actual": "insufficient",
+      "citations": [],
+      "inputs": [
+        "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+        "83b39913-d659-4cb6-a070-135f483c1083",
+        "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+      ],
+      "stages": [
+        {
+          "stage": "retrieval_selection",
+          "revisions": [
+            "08e463da-9b3f-48c4-b188-40cb90dec9c7",
+            "83b39913-d659-4cb6-a070-135f483c1083",
+            "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+          ],
+          "spans": [
+            {
+              "end": 20,
+              "start": 0,
+              "section": "1",
+              "revision": "de1e2e64-449a-4220-9e99-fd4f52f832a7"
+            },
+            {
+              "end": 21,
+              "start": 0,
+              "section": "1",
+              "revision": "83b39913-d659-4cb6-a070-135f483c1083"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "3",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "1",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            },
+            {
+              "end": 45,
+              "start": 0,
+              "section": "2",
+              "revision": "08e463da-9b3f-48c4-b188-40cb90dec9c7"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "pass": 1,
+      "queue_ms": 1056.8,
+      "usage": {},
+      "elapsed_ms": 121.2,
+      "model_calls": 0,
+      "retrieval_ms": 73.1,
+      "retrieval_rounds": 1,
+      "billed_model_calls": 0,
+      "retrieval_degraded": false
+    }
+  ],
+  "retrieval_p95_ms": 138.5,
+  "queue_p95_ms": 1273.3,
+  "finalizer_calls": 6,
+  "projection_p95_ms": 803.151,
+  "passed": true,
+  "baseline_matches_fixture": true
+}

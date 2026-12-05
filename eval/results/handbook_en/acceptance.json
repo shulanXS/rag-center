@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "idempotent": true,
+    "other_owner_hidden": true,
+    "missing_receipt_pdf": true,
+    "asked_for_detail": true,
+    "entity_timeline": true
+  },
+  "initial": {
+    "kind": "clarify",
+    "answer": "I lost my receipt for a work trip. What should I attach?\nIf a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted. Missing Receipt Affidavit located [here](https://docs.google.com/spreadsheets/d/179q0Wos-CemLCe1uxgMpZ80JukSC4KYx8JICFgHzN0I/edit?usp=sharing) (please ensure to make a copy). When attaching the receipt affidavit, the Team Member should attach the document as a PDF. [1]\nwhen should I expect reimbursement?\nThe procedure by which reimbursable expenses are processed varies and is dependent on contributor legal status (e.g. independent contractor, Team Member) and subsidiary assignment. [2]\nWhat is my legal status under this policy, and which subsidiary am I assigned to?",
+    "citations": [
+      {
+        "end": 402,
+        "url": "/api/revisions/81e9e385-d928-4c3b-94f6-d699bb52095d/9",
+        "quote": "If a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted. Missing Receipt Affidavit located [here](https://docs.google.com/spreadsheets/d/179q0Wos-CemLCe1uxgMpZ80JukSC4KYx8JICFgHzN0I/edit?usp=sharing) (please ensure to make a copy). When attaching the receipt affidavit, the Team Member should attach the document as a PDF.",
+        "start": 0,
+        "title": "finance / expenses",
+        "section": "9",
+        "page_url": "/policies/81e9e385-d928-4c3b-94f6-d699bb52095d/sections/9",
+        "revision": "81e9e385-d928-4c3b-94f6-d699bb52095d",
+        "effective_from": "2026-12-02"
+      },
+      {
+        "end": 180,
+        "url": "/api/revisions/81e9e385-d928-4c3b-94f6-d699bb52095d/10",
+        "quote": "The procedure by which reimbursable expenses are processed varies and is dependent on contributor legal status (e.g. independent contractor, Team Member) and subsidiary assignment.",
+        "start": 0,
+        "title": "finance / expenses",
+        "section": "10",
+        "page_url": "/policies/81e9e385-d928-4c3b-94f6-d699bb52095d/sections/10",
+        "revision": "81e9e385-d928-4c3b-94f6-d699bb52095d",
+        "effective_from": "2026-12-02"
+      }
+    ],
+    "handbook_query": "I lost my receipt for a work trip. What should I attach, and when should I expect reimbursement?"
+  },
+  "followup": {
+    "kind": "answer",
+    "answer": "I lost my receipt for a work trip. What should I attach?\nIf a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted. Missing Receipt Affidavit located [here](https://docs.google.com/spreadsheets/d/179q0Wos-CemLCe1uxgMpZ80JukSC4KYx8JICFgHzN0I/edit?usp=sharing) (please ensure to make a copy). When attaching the receipt affidavit, the Team Member should attach the document as a PDF. [1]\nwhen should I expect reimbursement?\n- Expenses for GitLab Inc, GitLab Federal, GitLab Ltd (UK), GitLab BV (Belgium and Netherlands), GitLab GmbH (Germany), GitLab PTY Ltd (Australia and New Zealand), GitLab GK (Japan) GitLab LTD (Ireland), GitLab Israel Ltd., GitLab Korea Limited, GitLab Canada Corp and GitLab Singapore PTE. LTD. are reimbursed via Navan within 7 business days for the expenses within policy or after approval by the Accounts Payable team (for out of policy expenses). [2]\n- Navan will be implementing a Batched Payment system for team members who are reimbursed directly through Navan. If you submit multiple expenses during the week, Navan will batch these expenses into one single weekly payment that will be paid out on Mondays. These payments will include all approved expenses up until the Sunday evening prior, and should hit the team member’s bank accounts on Tuesday or Wednesday. [3]",
+    "citations": [
+      {
+        "end": 402,
+        "url": "/api/revisions/81e9e385-d928-4c3b-94f6-d699bb52095d/9",
+        "quote": "If a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted. Missing Receipt Affidavit located [here](https://docs.google.com/spreadsheets/d/179q0Wos-CemLCe1uxgMpZ80JukSC4KYx8JICFgHzN0I/edit?usp=sharing) (please ensure to make a copy). When attaching the receipt affidavit, the Team Member should attach the document as a PDF.",
+        "start": 0,
+        "title": "finance / expenses",
+        "section": "9",
+        "page_url": "/policies/81e9e385-d928-4c3b-94f6-d699bb52095d/sections/9",
+        "revision": "81e9e385-d928-4c3b-94f6-d699bb52095d",
+        "effective_from": "2026-12-02"
+      },
+      {
+        "end": 508,
+        "url": "/api/revisions/81e9e385-d928-4c3b-94f6-d699bb52095d/11",
+        "quote": "- Expenses for GitLab Inc, GitLab Federal, GitLab Ltd (UK), GitLab BV (Belgium and Netherlands), GitLab GmbH (Germany), GitLab PTY Ltd (Australia and New Zealand), GitLab GK (Japan) GitLab LTD (Ireland), GitLab Israel Ltd., GitLab Korea Limited, GitLab Canada Corp and GitLab Singapore PTE. LTD. are reimbursed via Navan within 7 business days for the expenses within policy or after approval by the Accounts Payable team (for out of policy expenses).",
+        "start": 57,
+        "title": "finance / expenses",
+        "section": "11",
+        "page_url": "/policies/81e9e385-d928-4c3b-94f6-d699bb52095d/sections/11",
+        "revision": "81e9e385-d928-4c3b-94f6-d699bb52095d",
+        "effective_from": "2026-12-02"
+      },
+      {
+        "end": 1254,
+        "url": "/api/revisions/81e9e385-d928-4c3b-94f6-d699bb52095d/11",
+        "quote": "- Navan will be implementing a Batched Payment system for team members who are reimbursed directly through Navan. If you submit multiple expenses during the week, Navan will batch these expenses into one single weekly payment that will be paid out on Mondays. These payments will include all approved expenses up until the Sunday evening prior, and should hit the team member’s bank accounts on Tuesday or Wednesday.",
+        "start": 838,
+        "title": "finance / expenses",
+        "section": "11",
+        "page_url": "/policies/81e9e385-d928-4c3b-94f6-d699bb52095d/sections/11",
+        "revision": "81e9e385-d928-4c3b-94f6-d699bb52095d",
+        "effective_from": "2026-12-02"
+      }
+    ],
+    "handbook_query": "I lost my receipt for a work trip. What should I attach, and when should I expect reimbursement?\nAdditional employee detail: I am an employee of GitLab Inc."
+  }
+}

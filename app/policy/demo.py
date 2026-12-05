@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from .auth import PUBLIC
+from .auth import ISSUER, PUBLIC
 from .seed import HR
 
 
@@ -28,7 +28,8 @@ def login(name):
     page = client.get("/auth/login")
     form = Form()
     form.feed(page.text)
-    if not form.action or urlsplit(form.action)[:2] != ("http", "127.0.0.1:18766"):
+    if (not form.action or urlsplit(form.action)[:2] != urlsplit(ISSUER)[:2]
+        or urlsplit(ISSUER).scheme != "http" or urlsplit(ISSUER).hostname != "127.0.0.1"):
         raise RuntimeError("local Keycloak login form unavailable")
     # Chromium treats loopback as a secure context. httpx omits Keycloak's
     # secure login cookies on HTTP, so forward these only to this exact local form.
@@ -48,8 +49,9 @@ def login(name):
     return client
 
 
-def ask(client, text, **fields):
-    r = client.post("/api/questions", json={"question": text, **fields})
+def ask(client, text, *, request_key=None, **fields):
+    headers = {"Idempotency-Key": request_key} if request_key is not None else {}
+    r = client.post("/api/questions", headers=headers, json={"question": text, **fields})
     r.raise_for_status()
     jid = r.json()["id"]
     for _ in range(100):

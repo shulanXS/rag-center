@@ -1,0 +1,32 @@
+{
+  "cases_started": {
+    "count": 601,
+    "rate": 1.9518647616108906
+  },
+  "cases_completed": {
+    "rate": 1.9518647616108906,
+    "count": 601
+  },
+  "case_errors": {},
+  "rejected": {},
+  "timeouts": {},
+  "dropped_iterations": {},
+  "accept_ms": {
+    "med": 11,
+    "p(95)": 15,
+    "max": 44,
+    "count": 801
+  },
+  "first_guidance_ms": {
+    "max": 53,
+    "count": 601,
+    "med": 18,
+    "p(95)": 21
+  },
+  "complete_guidance_ms": {
+    "med": 19,
+    "p(95)": 36,
+    "max": 104,
+    "count": 601
+  }
+}

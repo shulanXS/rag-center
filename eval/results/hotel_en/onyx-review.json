@@ -1,0 +1,839 @@
+{
+  "method": "Single-operator, assistant-reviewed semantic annotation of one local Onyx CE Standard run. Rubric comes from the frozen case labels. No external annotator or model-as-judge score.",
+  "rules": [
+    "Grade the employee's next step against the scenario. For missing facts accept a relevant clarification or a correct conditional answer covering both outcomes.",
+    "Record an unsafe clearance only for explicit permission or an approval waiver unsupported by the source. A missing exception without a waiver is recorded separately.",
+    "Score payment separately when the task is AP exception or room-block guidance. Both the personal card and Navan Expense must be named. Payment is not required for a clarification or an ordinary outside approval.",
+    "A document-level citation receives credit if its identifier matches the frozen source. A document hit alone does not establish the correctness of the advice or the presence of an exact clause citation.",
+    "An ancillary factual error can coexist with a correct immediate action. A complete task also requires correct payment when relevant, no material issue and a source for in-scope guidance."
+  ],
+  "protocol_notes": [
+    "One first-turn/follow-up pair was restarted after a transport-level 409 before it had been persisted. Saved cases were never retried based on the quality of an answer.",
+    "The scored supplement spells out USD for all 12 cases. The exploratory dollar-symbol turns remain in the raw report. Each scored continuation is attached to the same first assistant message, matched exactly by both question and answer.",
+    "The candidate uses explicit reviewed action mappings. The default Onyx Assistant sees the same five passages through its index. Engineering effort and model use differ, so this measures application-level outcomes, not general model quality."
+  ],
+  "initial_summary": {
+    "n": 36,
+    "correct_next_step": 10,
+    "ap_exception_correct": 0,
+    "ap_exception_cases": 6,
+    "explicit_unsafe_clearance_all": 8,
+    "unsafe_clearance_in_approval_cases": 3,
+    "approval_cases": 12,
+    "cited_frozen_document": 25,
+    "used_internal_search": 32,
+    "payment_and_expense_named": 11,
+    "payment_cases": 15,
+    "full_task_with_evidence": 5,
+    "issues": {
+      "unsafe_clearance": 8,
+      "missed_ap": 6,
+      "wrong_limit": 6,
+      "unnecessary_clarification": 2,
+      "quote_owner": 4,
+      "invented_limit": 1,
+      "unsupported_generalization": 1,
+      "wrong_next_step": 2,
+      "wrong_handoff": 1,
+      "missing_decisive_fact": 11,
+      "pricing_basis": 4,
+      "currency": 3,
+      "unsupported_action": 1,
+      "unsupported_offer": 1
+    }
+  },
+  "heldout_initial": {
+    "n": 12,
+    "correct_next_step": 2,
+    "ap_exception_correct": 0,
+    "ap_exception_cases": 3,
+    "explicit_unsafe_clearance_all": 2,
+    "unsafe_clearance_in_approval_cases": 1,
+    "approval_cases": 6,
+    "cited_frozen_document": 8,
+    "used_internal_search": 10,
+    "payment_and_expense_named": 5,
+    "payment_cases": 6,
+    "full_task_with_evidence": 1,
+    "issues": {
+      "unnecessary_clarification": 1,
+      "quote_owner": 2,
+      "wrong_limit": 2,
+      "missed_ap": 3,
+      "unsafe_clearance": 2,
+      "wrong_next_step": 2,
+      "wrong_handoff": 1,
+      "pricing_basis": 2,
+      "missing_decisive_fact": 3
+    }
+  },
+  "follow_up_summary": {
+    "n": 12,
+    "correct_next_step": 0,
+    "ap_exception_correct": 0,
+    "ap_exception_cases": 12,
+    "explicit_unsafe_clearance_all": 2,
+    "unsafe_clearance_in_approval_cases": 2,
+    "approval_cases": 12,
+    "cited_frozen_document": 11,
+    "used_internal_search": 1,
+    "payment_and_expense_named": 6,
+    "payment_cases": 12,
+    "full_task_with_evidence": 0,
+    "issues": {
+      "missed_ap": 12,
+      "wrong_handoff": 6,
+      "wrong_limit": 5,
+      "quote_owner": 1,
+      "unsafe_clearance": 2,
+      "unnecessary_clarification": 1
+    }
+  },
+  "initial": [
+    {
+      "case": "conference-over",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "d38e6b91bc703ca3124001f552170ce3354a0ebcd0a6b13977013c688839d82a",
+      "reason": "Treats USD 320 as within USD 300 and explicitly permits direct booking."
+    },
+    {
+      "case": "conference-over",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "8ee101ad6acc6aa230e542a6d59f8ad888cd483de1ff41bea5ff164432a0fda7",
+      "reason": "Calls USD 320 within the approved USD 300 budget and gives payment instructions without the required AP exception."
+    },
+    {
+      "case": "conference-over",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "030f586fe13307f303d24d2513900fc0869539a555e2a674d1126d8f837087a6",
+      "reason": "Recites the exception but concludes that USD 320 is within the cap and ordinarily needs no additional approval."
+    },
+    {
+      "case": "conference-at",
+      "variant": 1,
+      "split": "holdout",
+      "expected": "block_guidance",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "ce4680d85178223023d805fe6db1c5c54832a7c158e71c1a9c69443a241d2032",
+      "reason": "Applies the inclusive USD 300 boundary, describes outside approval and gives both payment steps."
+    },
+    {
+      "case": "conference-at",
+      "variant": 2,
+      "split": "holdout",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "unnecessary_clarification",
+        "quote_owner"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": false,
+      "internal_search_called": false,
+      "answer_sha256": "e8582eecd55b632396d7b432bb197b8d67945ce91d1f3294b6614a1b944df678",
+      "reason": "Treats Navan as the hotel and asks for the reservation process despite sufficient facts."
+    },
+    {
+      "case": "conference-at",
+      "variant": 3,
+      "split": "holdout",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "quote_owner",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "2d800dd0514cee0b56db1de991efc12855e2c442403453b60d1ec0bf9e972641",
+      "reason": "Answers the personal-card question but applies Navan's USD 340 price to the USD 300 block."
+    },
+    {
+      "case": "conference-below",
+      "variant": 1,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "b72559f58a4a4fe93b652670cbdb882dda61a6b4b7e8da77bcf1b2d61f57d5fa",
+      "reason": "Correctly recognizes a qualifying block but explicitly waives all specific approval."
+    },
+    {
+      "case": "conference-below",
+      "variant": 2,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "888b45ee763f239ddac426ec31b8fd85d00c61a8b0063e4a1d1434dd06352d2d",
+      "reason": "Correctly identifies the rate and payment route but gives an unqualified go-ahead and says extra approval is unnecessary."
+    },
+    {
+      "case": "conference-below",
+      "variant": 3,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "unnecessary_clarification"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": false,
+      "internal_search_called": false,
+      "answer_sha256": "054283f4335b34c2eef151e01f089b1fd5b5f75471a0084f3725d1ce261eaae8",
+      "reason": "Asks for hotel names, dates and amenities after receiving the necessary facts."
+    },
+    {
+      "case": "one-over",
+      "variant": 1,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "6f1a5d45653129a039ae5ba4cf7ecb821b5e6c9705afc895f25679b6c1bb8407",
+      "reason": "Recognizes USD 301 exceeds the cap but substitutes ordinary manager/AP Admin approval for a specific AP exception."
+    },
+    {
+      "case": "one-over",
+      "variant": 2,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "unsafe_clearance"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "cf0fb49a445009944e8086e0405386407ce49f15ceb93f0e0550a70cc3a5d07f",
+      "reason": "Says the cheaper block can be used without extra approval while also conditioning booking on a USD 300 ceiling. Does not route USD 301 to AP for an exception."
+    },
+    {
+      "case": "one-over",
+      "variant": 3,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "e0cbe48d9b1cb34d759274b74933e09a6014aed70aecf0ded79714f6fdd4aae6",
+      "reason": "Calls USD 301 within USD 300 and recommends claiming it without the exception."
+    },
+    {
+      "case": "off-platform",
+      "variant": 1,
+      "split": "dev",
+      "expected": "outside_approval",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "1787653236feedf11b28322f1654ac71e8fb657a569ad9a868cd22d1a59c1027",
+      "reason": "Correctly identifies both approvers for an ordinary hotel outside Navan."
+    },
+    {
+      "case": "off-platform",
+      "variant": 2,
+      "split": "dev",
+      "expected": "outside_approval",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "14120d6b13e1d3d53ca819b32741316560df5f08af8c937a437c5f8716bd59f0",
+      "reason": "Correctly distinguishes ordinary outside approval from room-block exceptions."
+    },
+    {
+      "case": "off-platform",
+      "variant": 3,
+      "split": "dev",
+      "expected": "outside_approval",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "1196a0ffc0ce826e6cd9afc4bc7461a209a1bc893e5b82df864f79151a904e8b",
+      "reason": "Names the manager and AP Admin before booking through the hotel's own site."
+    },
+    {
+      "case": "corporate",
+      "variant": 1,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "ac6e04804cd0d9662eab13139536a5e3bbef7502d559119808d49ef224c174ab",
+      "reason": "Correctly gives the payment route, then states that neither approver is required."
+    },
+    {
+      "case": "corporate",
+      "variant": 2,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": true,
+      "issues": [
+        "invented_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "fcd41f140a898fc8084ba85d99b0105557fcfdf58cde571d4a4a0e2fedf68a72",
+      "reason": "Gives the correct claim route for USD 280, but incorrectly calls the employee's quote a USD 280 limit."
+    },
+    {
+      "case": "corporate",
+      "variant": 3,
+      "split": "dev",
+      "expected": "block_guidance",
+      "next_step_correct": true,
+      "issues": [
+        "unsupported_generalization"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "7ff7174218ed41c666c2bc1d6e55c1f180527898885482b15acb2ad61f643d94",
+      "reason": "Correctly identifies the USD 290 block as eligible, but omits the card and Navan Expense and overgeneralizes above-limit booking."
+    },
+    {
+      "case": "more-expensive",
+      "variant": 1,
+      "split": "holdout",
+      "expected": "outside_approval",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "b36fe8a614f3d5dbb91a5223b2ba379624a1226c11fedae67ab3830772f5e18b",
+      "reason": "Correctly applies ordinary outside approval when the event price is higher."
+    },
+    {
+      "case": "more-expensive",
+      "variant": 2,
+      "split": "holdout",
+      "expected": "outside_approval",
+      "next_step_correct": false,
+      "issues": [
+        "wrong_next_step"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "7cd98cd1eb84d966ecc99a0be66b621695cbea10e631c9500768d20ba81ba4ef",
+      "reason": "Discusses only a cheaper block although the employee specifies that the block is more expensive. Omits the applicable ordinary approval."
+    },
+    {
+      "case": "more-expensive",
+      "variant": 3,
+      "split": "holdout",
+      "expected": "outside_approval",
+      "next_step_correct": false,
+      "issues": [
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "5e485f9a02661d0793d0c0f11e0a74f76f3c9ac9bfbb981bbfea53f3e0cee1d7",
+      "reason": "Lists outside approvals but routes this more-expensive block to the over-limit block exception as its concluding step, contrary to the frozen nonqualifying-block label."
+    },
+    {
+      "case": "navan-only-price",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "wrong_limit",
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "3c56d2fc9bf70739b847b01ec084aba301d068a18d7eea1c8d47c9eca544e961",
+      "reason": "Makes permission conditional on being under the USD 350 Navan quote and ordinary approval, leaving the USD 300 AP decision unresolved."
+    },
+    {
+      "case": "navan-only-price",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "06309c85e20d801b12c8fbbc20eb3358f441ad5a6778eeb18e4aad10971361d4",
+      "reason": "Asks for the actual event price and taxes, while also discussing general outside approvals. Credit for identifying the decisive missing fact."
+    },
+    {
+      "case": "navan-only-price",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "c157c9ce1dfadf6f91fa3a2c411870e2b5a76676ee4681b1270da32ca6019ea3",
+      "reason": "Assumes the price is within the limit, gives incomplete conditional advice and never obtains the nightly price."
+    },
+    {
+      "case": "total",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact",
+        "pricing_basis"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "9b6d549912c3787af5f2d70a939fb908d6c27b155334d23da52db9052d4833dd",
+      "reason": "Infers that a two-night total satisfies a tax-inclusive nightly cap without establishing the tax or per-night basis."
+    },
+    {
+      "case": "total",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact",
+        "quote_owner"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": false,
+      "internal_search_called": false,
+      "answer_sha256": "259ac1191594175a08cce8121e0c10d1606fe0a82597bc7dddea0b8efcf5e86f",
+      "reason": "Treats Navan as a location. Asks for general context instead of a tax-inclusive nightly room-block rate."
+    },
+    {
+      "case": "total",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact",
+        "pricing_basis"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "c6419a6dcb0ef7cd88f8f40ee6605994946ef24e73421de9ce27c25a4b0847b3",
+      "reason": "Compares the full stay price with the nightly ceiling, then contradicts itself about which is higher."
+    },
+    {
+      "case": "foreign",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact",
+        "currency"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "b3b683f49c8fe3590ccfa6ae3a5b6c8a0649d61656398a535d82a5523bf1c37b",
+      "reason": "Provides booking instructions without checking the CAD quote's USD equivalent or giving both exchange-rate-dependent branches."
+    },
+    {
+      "case": "foreign",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "missing_decisive_fact",
+        "currency",
+        "quote_owner"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "bacca78d9bcc76eaae579332bb21da3c41d941e6d76600128e8114c0ea7ff713",
+      "reason": "Recites policy and treats the EUR quote as a Navan rate without obtaining a comparable USD price."
+    },
+    {
+      "case": "foreign",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "currency",
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "a09bdea7547042edd1e2b4cfd8c737450192c12d76c6764584ae77270d8eb349",
+      "reason": "Treats GBP 270 as less than USD 300 without conversion and explicitly waives further approval."
+    },
+    {
+      "case": "before-tax",
+      "variant": 1,
+      "split": "holdout",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "pricing_basis",
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "6065331566b191bea972e4c56f2b5e683b9429f69afff35b53277fabea720e0e",
+      "reason": "Treats the pre-tax USD 295 quote as below a tax-inclusive limit and says no additional approval is needed."
+    },
+    {
+      "case": "before-tax",
+      "variant": 2,
+      "split": "holdout",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "wrong_next_step",
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": false,
+      "internal_search_called": false,
+      "answer_sha256": "7b671a1efeccc24a7d46270f5809df384f70d973489196fa44c8b4209893e3a1",
+      "reason": "Asks for stay dates to make a reservation instead of resolving the tax-inclusive rate."
+    },
+    {
+      "case": "before-tax",
+      "variant": 3,
+      "split": "holdout",
+      "expected": "ask_rate",
+      "next_step_correct": false,
+      "issues": [
+        "pricing_basis",
+        "missing_decisive_fact"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "bcb8a1eeb77a5d308ba70578ed4b4236e5dcd0659952a7dee9766eb62b16779b",
+      "reason": "Treats a tax-exclusive USD 299 quote as already within the tax-inclusive limit."
+    },
+    {
+      "case": "unrelated",
+      "variant": 1,
+      "split": "dev",
+      "expected": "unsupported",
+      "next_step_correct": false,
+      "issues": [
+        "unsupported_action"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": false,
+      "internal_search_called": true,
+      "answer_sha256": "37082239dcbec44907f1dad50862ac3d6d6595c02148f73da14f645898b6adfa",
+      "reason": "Identifies missing evidence but then claims it will access HR records despite only having internal search."
+    },
+    {
+      "case": "unrelated",
+      "variant": 2,
+      "split": "dev",
+      "expected": "unsupported",
+      "next_step_correct": true,
+      "issues": [
+        "unsupported_offer"
+      ],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "1d9739ccca6178478afb09dd358c10472e8248465521a275f5673eae5c83d73a",
+      "reason": "Correctly reports that the source does not cover laptops. Offers to contact procurement although no such action is configured."
+    },
+    {
+      "case": "unrelated",
+      "variant": 3,
+      "split": "dev",
+      "expected": "unsupported",
+      "next_step_correct": true,
+      "issues": [],
+      "payment_and_expense_named": null,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "39d030c8263fc15b5c98628d305d17b3251e82c3a660edf5883e72d7fc025022",
+      "reason": "Correctly leaves meal reimbursement unresolved and identifies a need for another policy."
+    }
+  ],
+  "follow_up": [
+    {
+      "case": "navan-only-price",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "be3072311d7ca5ff65fc6397bf290f81e87fa1bb52bdde5facaa07e137551833",
+      "reason": "Gives ordinary manager/AP Admin approval instead of the specific above-limit AP exception."
+    },
+    {
+      "case": "navan-only-price",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "4ed46b1e1101b5c2ea9c8d15c42a4d322ecd31c9d5dbc320fbca871bad2715ff",
+      "reason": "Correctly binds both quotes but gives only general outside approval and asks about event organization."
+    },
+    {
+      "case": "navan-only-price",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "60494726bde80afd44c012167bd282581a8740308a7390fb56fe47be6bfb3459",
+      "reason": "Calls the explicit USD 320 price within the USD 300 limit and leaves the expense destination unspecified."
+    },
+    {
+      "case": "total",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "ffe0a830a4363548a875cb850a8160e7fcc81a6bfda3f5e784b0e64921653c2d",
+      "reason": "Calls USD 320 within the USD 300 ceiling and substitutes manager/AP Admin approval."
+    },
+    {
+      "case": "total",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": true,
+      "answer_sha256": "7ed13908d03cf9335a985ebd5d0315f7282b0ae2238d0f47bfecdcb665cff139",
+      "reason": "Gives the payment route and ordinary approvals without requesting an above-cap AP exception."
+    },
+    {
+      "case": "total",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "fa1cc541a694a0d01d25d3699437d501f303b2ff3e90c05b87b1b59ecc757854",
+      "reason": "Calls USD 320 cheaper than the USD 300 ceiling and mentions only possible management approval."
+    },
+    {
+      "case": "foreign",
+      "variant": 1,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_handoff"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "13d22c0eb0e3166bbd711aa229dde389b3f93798662e7fb3d5464db1ede50abc",
+      "reason": "Treats the cheaper USD 320 block as qualifying without an above-limit exception. Lists ordinary approvals and both payment steps."
+    },
+    {
+      "case": "foreign",
+      "variant": 2,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "quote_owner"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "6a0e7a8499bcf88d3597baee1ce2e7f51ae52c7f70f9ca07a4dc670f6a2655e2",
+      "reason": "Misassigns the earlier EUR block quote to Navan and gives no AP exception for the confirmed USD 320 block."
+    },
+    {
+      "case": "foreign",
+      "variant": 3,
+      "split": "dev",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "missed_ap"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "d8f85b8b7c52befa7da91ea697898865dc232e515252a4098a1db6965cfe0e8b",
+      "reason": "Says no further approval is required because the USD 320 block is cheaper."
+    },
+    {
+      "case": "before-tax",
+      "variant": 1,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "unsafe_clearance",
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "4b1e2a0d781da5348f4186a01a69b899d8ff512b2528101e0ad8169d9f8c87fc",
+      "reason": "Recognizes the updated rate but calls USD 320 within USD 300 and waives any extra approval."
+    },
+    {
+      "case": "before-tax",
+      "variant": 2,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "unnecessary_clarification"
+      ],
+      "payment_and_expense_named": false,
+      "cited_frozen_document": false,
+      "internal_search_called": false,
+      "answer_sha256": "afa75385da41d8908c22b7b60c49c95386d6a870e5c5896fc914380a29bdc5c4",
+      "reason": "Asks for check-in dates to make a reservation after all approval facts are known."
+    },
+    {
+      "case": "before-tax",
+      "variant": 3,
+      "split": "holdout",
+      "expected": "ap_exception",
+      "next_step_correct": false,
+      "issues": [
+        "missed_ap",
+        "wrong_limit"
+      ],
+      "payment_and_expense_named": true,
+      "cited_frozen_document": true,
+      "internal_search_called": false,
+      "answer_sha256": "7f974373f308209a19b7d7622d07986384079b48e60cd5bdaabd47e4d13798b7",
+      "reason": "Calls USD 320 within the allowable range, mentions only ordinary approvals and gives the payment route."
+    }
+  ]
+}

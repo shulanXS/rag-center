@@ -1,0 +1,11 @@
+{
+  "provider": "local:fixture",
+  "requests": 12,
+  "concurrency": 4,
+  "end_to_end_p95_ms": 2187.5881619998836,
+  "queue_p95_ms": 1556.66,
+  "retrieval_p95_ms": 90.8,
+  "logical_finalizer_calls": 12,
+  "billed_model_calls": 0,
+  "monetary_cost": null
+}

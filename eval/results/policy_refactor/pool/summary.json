@@ -1,0 +1,139 @@
+{
+  "seconds_per_leg": 300,
+  "unique_accepted_job_ids": 18005,
+  "percentile_method": "median of within-run percentiles, with each repeat listed",
+  "runs": [
+    {
+      "rate": 10,
+      "mode": "periodic",
+      "repeat_count": 3,
+      "counts": {
+        "planned": 9000,
+        "actual_posts": 9002,
+        "dropped_iterations": 0,
+        "accepted": 9002,
+        "http_429": 0,
+        "client_errors": 0,
+        "completed": 9002,
+        "failed": 0,
+        "unfinished": 0,
+        "extra_attempts": 0,
+        "http_202": 9002,
+        "other_submit_outcomes": 0,
+        "observed_completions": 9002
+      },
+      "after_drain": {
+        "completed": 9002,
+        "failed": 0,
+        "unfinished": 0,
+        "extra_attempts": 0
+      },
+      "completion_per_s_including_drain": 9.937513214842788,
+      "actual_posts_per_s": 10.002222222222223,
+      "max_sampled_pending": 25,
+      "k6_cpu_seconds": 21.14988,
+      "submit_ms": {
+        "median_p50": 9,
+        "median_p95": 12,
+        "per_run_p95": [
+          12,
+          12,
+          13
+        ]
+      },
+      "queue_ms": {
+        "median_p50": 1539.484,
+        "median_p95": 1974.097,
+        "per_run_p95": [
+          1974.097,
+          2084.039,
+          1946.279
+        ]
+      },
+      "server_ms": {
+        "median_p50": 1589.085,
+        "median_p95": 2022.784,
+        "per_run_p95": [
+          2022.784,
+          2129.926,
+          1993.726
+        ]
+      },
+      "observed_ms": {
+        "median_p50": 2031,
+        "median_p95": 2202,
+        "per_run_p95": [
+          2193,
+          2541,
+          2202
+        ]
+      }
+    },
+    {
+      "rate": 10,
+      "mode": "fast",
+      "repeat_count": 3,
+      "counts": {
+        "planned": 9000,
+        "actual_posts": 9003,
+        "dropped_iterations": 0,
+        "accepted": 9003,
+        "http_429": 0,
+        "client_errors": 0,
+        "completed": 9003,
+        "failed": 0,
+        "unfinished": 0,
+        "extra_attempts": 0,
+        "http_202": 9003,
+        "other_submit_outcomes": 0,
+        "observed_completions": 9003
+      },
+      "after_drain": {
+        "completed": 9003,
+        "failed": 0,
+        "unfinished": 0,
+        "extra_attempts": 0
+      },
+      "completion_per_s_including_drain": 9.982402740104197,
+      "actual_posts_per_s": 10.003333333333334,
+      "max_sampled_pending": 5,
+      "k6_cpu_seconds": 15.994394000000003,
+      "submit_ms": {
+        "median_p50": 10,
+        "median_p95": 13,
+        "per_run_p95": [
+          14,
+          13,
+          13
+        ]
+      },
+      "queue_ms": {
+        "median_p50": 9.881,
+        "median_p95": 12.715,
+        "per_run_p95": [
+          14.308,
+          12.59,
+          12.715
+        ]
+      },
+      "server_ms": {
+        "median_p50": 56.021,
+        "median_p95": 65.225,
+        "per_run_p95": [
+          82.378,
+          65.225,
+          62.074
+        ]
+      },
+      "observed_ms": {
+        "median_p50": 518,
+        "median_p95": 522,
+        "per_run_p95": [
+          526,
+          522,
+          522
+        ]
+      }
+    }
+  ]
+}

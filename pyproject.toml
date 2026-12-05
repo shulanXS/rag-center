@@ -8,7 +8,7 @@ dependencies = [
   "fastapi>=0.115.0",
   "httpx>=0.27.0",
   "pgvector>=0.3.0",
-  "psycopg[binary]>=3.2.0",
+  "psycopg[binary,pool]>=3.2.0",
   "pydantic>=2.8.0",
   "pydantic-settings>=2.4.0",
   "sqlalchemy>=2.0.0",
@@ -18,6 +18,7 @@ dependencies = [
   "langfuse>=2.0.0,<3.0.0",
   "cryptography>=42.0.0",
   "PyJWT[crypto]>=2.10,<3",
+  "tokenizers==0.22.2",
 ]
 
 [project.optional-dependencies]
@@ -47,3 +48,7 @@ exclude = ["migrations*", "tests*"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.setuptools.package-data]
+"app.policy" = ["*.html", "hotel_source.json", "hotel_source.LICENSE"]
+"app.knowledge" = ["*.html"]

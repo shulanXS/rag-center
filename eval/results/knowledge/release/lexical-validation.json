@@ -1,0 +1,14 @@
+{
+  "change": "One physical Elasticsearch index per generation; immutable snapshot upserts avoid duplicate writes, and _score ties break by chunk ID.",
+  "scope": "The two frozen holdout reader arms use pgvector only.",
+  "dev": {
+    "bm25": 30,
+    "dense": 0,
+    "rrf": 17
+  },
+  "holdout": {
+    "bm25": 41,
+    "dense": 0,
+    "rrf": 27
+  }
+}

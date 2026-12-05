@@ -67,21 +67,17 @@ async def scenarios(actor, service, registry, day):
     assert row["result"]["kind"] == "insufficient" and private not in row["inputs"]
     checks.append("queued_role_change")
     await change(actor, True)
-    original = answer.retrieve
-    count = 0
+    original = answer.resolve_reference
 
-    async def change_between_rounds(*args):
-        nonlocal count
-        count += 1
-        if count == 2:
-            await change(actor, False)
+    async def change_before_reference(*args):
+        await change(actor, False)
         return await original(*args)
 
     uid = await pending(actor, day, "上海住宿例外特殊审批")
-    with patch.object(answer, "retrieve", change_between_rounds):
+    with patch.object(answer, "resolve_reference", change_before_reference):
         await jobs.execute(uid)
     row = await read(uid)
-    assert count == 2 and row["state"] == "failed" and row["result"] is None
+    assert row["state"] == "failed" and row["result"] is None
     checks.append("revocation_between_rounds")
     await change(actor, True)
     uid = await pending(actor, day)
@@ -111,12 +107,7 @@ async def scenarios(actor, service, registry, day):
     checks.append("revoked_after_generation_before_publish")
     uid = await pending(actor, day, delivery=True)
     with patch.object(jobs.worker, "send_task", side_effect=ConnectionError):
-        try:
-            await jobs.dispatch(uid)
-        except ConnectionError:
-            pass
-        else:
-            raise AssertionError("expected broker error")
+        await jobs.dispatch_after_commit(uid)
     async with transaction() as db:
         assert await one(db, "SELECT 1 FROM policy.delivery WHERE job_id=%s", (uid,))
     await jobs.dispatch(uid)
@@ -158,7 +149,7 @@ async def scenarios(actor, service, registry, day):
             await jobs.execute(uid)
     row = await read(uid)
     assert row["state"] == "failed" and row["result"] is None and row["attempts"] == 3
-    checks.append("model_timeout_retry_limit")
+    checks.append("workflow_timeout_retry_limit")
     uid = await pending(actor, day)
     send = httpx.AsyncClient.send
     external = []
@@ -175,10 +166,14 @@ async def scenarios(actor, service, registry, day):
     ):
         await jobs.execute(uid)
     assert not external
-    assert (await read(uid))["state"] == "failed"
-    checks.append("unapproved_model_zero_requests")
-    assert not answer.supported_quotes(["住宿上限 9999 元。"], [{"content": "住宿上限 650 元。"}])
-    checks.append("unsupported_conclusion_rejected")
+    result = (await read(uid))["result"]
+    assert result["kind"] == "answered" and result["metrics"]["model_calls"] == 0
+    checks.append("local_render_zero_external_requests")
+    for citation in result["citations"]:
+        source = service.get(citation["url"]).json()["content"]
+        quote = source[citation["start"]:citation["end"]]
+        assert quote and quote in result["answer"]
+    checks.append("rendered_claims_match_source_spans")
     return checks
 
 

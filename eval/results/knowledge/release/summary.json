@@ -1,0 +1,542 @@
+{
+  "dev_retrieval": {
+    "bm25": {
+      "labeled_questions": 28,
+      "facts": 36,
+      "found20": 32,
+      "packed": 27,
+      "macro_fact_recall20": 0.9286,
+      "ndcg10": 0.6973
+    },
+    "dense": {
+      "labeled_questions": 28,
+      "facts": 36,
+      "found20": 27,
+      "packed": 26,
+      "macro_fact_recall20": 0.8036,
+      "ndcg10": 0.6461
+    },
+    "rrf": {
+      "labeled_questions": 28,
+      "facts": 36,
+      "found20": 33,
+      "packed": 25,
+      "macro_fact_recall20": 0.9286,
+      "ndcg10": 0.7553
+    }
+  },
+  "holdout_retrieval": {
+    "bm25": {
+      "labeled_questions": 42,
+      "facts": 65,
+      "found20": 63,
+      "packed": 50,
+      "macro_fact_recall20": 0.9643,
+      "ndcg10": 0.7838
+    },
+    "dense": {
+      "labeled_questions": 42,
+      "facts": 65,
+      "found20": 61,
+      "packed": 52,
+      "macro_fact_recall20": 0.9405,
+      "ndcg10": 0.777
+    },
+    "rrf": {
+      "labeled_questions": 42,
+      "facts": 65,
+      "found20": 64,
+      "packed": 57,
+      "macro_fact_recall20": 0.9762,
+      "ndcg10": 0.8635
+    }
+  },
+  "holdout_reader": {
+    "dense": {
+      "n": 48,
+      "exact_anchors_and_status": 23,
+      "matched_status": 27,
+      "found_facts": 31,
+      "packed_facts": 52,
+      "expected_facts": 65,
+      "anchor_pass_by_kind": {
+        "term": 8,
+        "paraphrase": 6,
+        "cross": 1,
+        "partial": 2,
+        "none": 6
+      },
+      "exact_passes_with_additional_lines": 10
+    },
+    "dense+1": {
+      "n": 48,
+      "exact_anchors_and_status": 28,
+      "matched_status": 38,
+      "found_facts": 43,
+      "packed_facts": 53,
+      "expected_facts": 65,
+      "anchor_pass_by_kind": {
+        "term": 8,
+        "paraphrase": 5,
+        "cross": 5,
+        "partial": 4,
+        "none": 6
+      },
+      "exact_passes_with_additional_lines": 15
+    },
+    "gold": {
+      "n": 48,
+      "exact_anchors_and_status": 30,
+      "matched_status": 35,
+      "found_facts": 48,
+      "packed_facts": 65,
+      "expected_facts": 65,
+      "anchor_pass_by_kind": {
+        "term": 10,
+        "paraphrase": 9,
+        "cross": 2,
+        "partial": 3,
+        "none": 6
+      },
+      "exact_passes_with_additional_lines": 0
+    },
+    "empty": {
+      "n": 48,
+      "exact_anchors_and_status": 6,
+      "matched_status": 6,
+      "found_facts": 0,
+      "packed_facts": 0,
+      "expected_facts": 65,
+      "anchor_pass_by_kind": {
+        "none": 6
+      },
+      "exact_passes_with_additional_lines": 0
+    }
+  },
+  "blinded": {
+    "reviewer": "Codex, a single AI reviewer on the project; no independent human adjudication",
+    "n": 48,
+    "passes": {
+      "dense": 24,
+      "dense+1": 30
+    },
+    "repaired": [
+      "holdout-26",
+      "holdout-27",
+      "holdout-28",
+      "holdout-32",
+      "holdout-34",
+      "holdout-36",
+      "holdout-41",
+      "holdout-42"
+    ],
+    "regressed": [
+      "holdout-22",
+      "holdout-23"
+    ],
+    "paired_groups": {
+      "cross": {
+        "n": 12,
+        "dense": 1,
+        "bounded": 7,
+        "repairs": 6,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md": {
+        "n": 8,
+        "dense": 3,
+        "bounded": 4,
+        "repairs": 1,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md": {
+        "n": 6,
+        "dense": 3,
+        "bounded": 5,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/how-to-respond-to-tickets.md": {
+        "n": 3,
+        "dense": 1,
+        "bounded": 1,
+        "repairs": 0,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/improving-documentation.md": {
+        "n": 5,
+        "dense": 2,
+        "bounded": 4,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/meeting-frt-sla.md": {
+        "n": 1,
+        "dense": 0,
+        "bounded": 0,
+        "repairs": 0,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md": {
+        "n": 7,
+        "dense": 1,
+        "bounded": 3,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "gitlab-com/content-sites/handbook/content/handbook/support/workflows/pairing-sessions.md": {
+        "n": 5,
+        "dense": 2,
+        "bounded": 3,
+        "repairs": 1,
+        "regressions": 0
+      },
+      "gitlab-com/runbooks/ARCHITECTURE.md": {
+        "n": 5,
+        "dense": 2,
+        "bounded": 4,
+        "repairs": 3,
+        "regressions": 1
+      },
+      "gitlab-com/runbooks/README.md": {
+        "n": 6,
+        "dense": 2,
+        "bounded": 3,
+        "repairs": 1,
+        "regressions": 0
+      },
+      "gitlab-com/runbooks/docs/incidents/README.md": {
+        "n": 8,
+        "dense": 3,
+        "bounded": 4,
+        "repairs": 2,
+        "regressions": 1
+      },
+      "none": {
+        "n": 6,
+        "dense": 6,
+        "bounded": 6,
+        "repairs": 0,
+        "regressions": 0
+      },
+      "paraphrase": {
+        "n": 12,
+        "dense": 6,
+        "bounded": 4,
+        "repairs": 0,
+        "regressions": 2
+      },
+      "partial": {
+        "n": 6,
+        "dense": 3,
+        "bounded": 5,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "term": {
+        "n": 12,
+        "dense": 8,
+        "bounded": 8,
+        "repairs": 0,
+        "regressions": 0
+      }
+    }
+  },
+  "load-bounded": [
+    {
+      "cell": "answers-15pm-1",
+      "duration": "300s",
+      "done": 76,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2992,
+      "single_p95_ms": 2086.5,
+      "multi_p95_ms": 3030.4
+    },
+    {
+      "cell": "answers-15pm-2",
+      "duration": "300s",
+      "done": 75,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3062.4,
+      "single_p95_ms": 2109.4,
+      "multi_p95_ms": 3097.2
+    },
+    {
+      "cell": "answers-15pm-3",
+      "duration": "300s",
+      "done": 75,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3236.6,
+      "single_p95_ms": 2196.05,
+      "multi_p95_ms": 3338.7999999999997
+    },
+    {
+      "cell": "answers-30pm-1",
+      "duration": "300s",
+      "done": 148,
+      "errors": 0,
+      "dropped": 2,
+      "p95_ms": 25785.5,
+      "single_p95_ms": 14448.9,
+      "multi_p95_ms": 27024.6
+    },
+    {
+      "cell": "answers-30pm-2",
+      "duration": "300s",
+      "done": 148,
+      "errors": 0,
+      "dropped": 2,
+      "p95_ms": 26124.6,
+      "single_p95_ms": 15105.3,
+      "multi_p95_ms": 27180.399999999998
+    },
+    {
+      "cell": "answers-30pm-3",
+      "duration": "300s",
+      "done": 148,
+      "errors": 0,
+      "dropped": 2,
+      "p95_ms": 24988.75,
+      "single_p95_ms": 14388.3,
+      "multi_p95_ms": 26845.6
+    },
+    {
+      "cell": "answers-6pm-1",
+      "duration": "300s",
+      "done": 31,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3150.5,
+      "single_p95_ms": 2088.65,
+      "multi_p95_ms": 4039
+    },
+    {
+      "cell": "answers-6pm-2",
+      "duration": "300s",
+      "done": 31,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3293,
+      "single_p95_ms": 2306.500000000002,
+      "multi_p95_ms": 3293
+    },
+    {
+      "cell": "answers-6pm-3",
+      "duration": "300s",
+      "done": 30,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3201.5,
+      "single_p95_ms": 2282.7,
+      "multi_p95_ms": 3311.0499999999997
+    }
+  ],
+  "load-dense": [
+    {
+      "cell": "answers-15pm-1",
+      "duration": "300s",
+      "done": 76,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2738.75,
+      "single_p95_ms": 2032.5,
+      "multi_p95_ms": 2780
+    },
+    {
+      "cell": "answers-15pm-2",
+      "duration": "300s",
+      "done": 76,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2776.75,
+      "single_p95_ms": 1898.5,
+      "multi_p95_ms": 2890.6
+    },
+    {
+      "cell": "answers-15pm-3",
+      "duration": "300s",
+      "done": 75,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2678.1,
+      "single_p95_ms": 1914.1499999999999,
+      "multi_p95_ms": 2731.8
+    },
+    {
+      "cell": "answers-30pm-1",
+      "duration": "300s",
+      "done": 150,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 6215.55,
+      "single_p95_ms": 5987.05,
+      "multi_p95_ms": 6539.9
+    },
+    {
+      "cell": "answers-30pm-2",
+      "duration": "300s",
+      "done": 151,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 3162.5,
+      "single_p95_ms": 2874.4,
+      "multi_p95_ms": 3361
+    },
+    {
+      "cell": "answers-30pm-3",
+      "duration": "300s",
+      "done": 151,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 8954,
+      "single_p95_ms": 8385.749999999998,
+      "multi_p95_ms": 9391
+    },
+    {
+      "cell": "answers-6pm-1",
+      "duration": "300s",
+      "done": 31,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2851.5,
+      "single_p95_ms": 2120.2000000000003,
+      "multi_p95_ms": 2891
+    },
+    {
+      "cell": "answers-6pm-2",
+      "duration": "300s",
+      "done": 31,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2961.5,
+      "single_p95_ms": 2220.6000000000017,
+      "multi_p95_ms": 2961.5
+    },
+    {
+      "cell": "answers-6pm-3",
+      "duration": "300s",
+      "done": 31,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 2795,
+      "single_p95_ms": 1996.9,
+      "multi_p95_ms": 2820
+    },
+    {
+      "cell": "search-120pm-1",
+      "duration": "300s",
+      "done": 600,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 309.4499999999996,
+      "single_p95_ms": 318.14999999999986,
+      "multi_p95_ms": 235.69999999999874
+    },
+    {
+      "cell": "search-120pm-2",
+      "duration": "300s",
+      "done": 601,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 235,
+      "single_p95_ms": 157.49999999999773,
+      "multi_p95_ms": 266
+    },
+    {
+      "cell": "search-120pm-3",
+      "duration": "300s",
+      "done": 601,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 43,
+      "single_p95_ms": 42,
+      "multi_p95_ms": 46
+    },
+    {
+      "cell": "search-300pm-1",
+      "duration": "300s",
+      "done": 1500,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 28,
+      "single_p95_ms": 28,
+      "multi_p95_ms": 31
+    },
+    {
+      "cell": "search-300pm-2",
+      "duration": "300s",
+      "done": 1500,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 39,
+      "single_p95_ms": 38.049999999999955,
+      "multi_p95_ms": 41.049999999999955
+    },
+    {
+      "cell": "search-300pm-3",
+      "duration": "300s",
+      "done": 1495,
+      "errors": 0,
+      "dropped": 6,
+      "p95_ms": 48.299999999999955,
+      "single_p95_ms": 47,
+      "multi_p95_ms": 55.099999999999966
+    },
+    {
+      "cell": "search-60pm-1",
+      "duration": "300s",
+      "done": 300,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 45,
+      "single_p95_ms": 45.04999999999998,
+      "multi_p95_ms": 44
+    },
+    {
+      "cell": "search-60pm-2",
+      "duration": "300s",
+      "done": 301,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 42,
+      "single_p95_ms": 42,
+      "multi_p95_ms": 43
+    },
+    {
+      "cell": "search-60pm-3",
+      "duration": "300s",
+      "done": 300,
+      "errors": 0,
+      "dropped": 0,
+      "p95_ms": 44,
+      "single_p95_ms": 45.04999999999998,
+      "multi_p95_ms": 42.05
+    }
+  ],
+  "release_gate": {
+    "p95_ratios": {
+      "6": {
+        "clean": true,
+        "single": 1.0766437128572774,
+        "multi": 1.1452957454168107
+      },
+      "15": {
+        "clean": true,
+        "single": 1.102003500248152,
+        "multi": 1.1141007194244603
+      },
+      "30": {
+        "clean": false,
+        "single": 2.4133588328141573,
+        "multi": 4.132265019342803
+      }
+    },
+    "all_matched_cells": true,
+    "authorization_passed": true,
+    "rule": "Median of the three per-round p95s for each query type at matched arrival rate. Require no failed or dropped tasks, single <=1.2x, compound <=2.0x, positive blinded quality delta and passing access drills.",
+    "eligible": false
+  }
+}

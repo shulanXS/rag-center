@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handbook | Employee help</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:#19343a;background:#f6f6f0}
+body{max-width:680px;margin:6vh auto;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #afc1bc;padding-bottom:12px}
+h1{font:normal clamp(2rem,6vw,3rem)/1.1 Georgia,serif;margin:2rem 0 .75rem}h2{font-size:1.15rem}label{display:block;font-weight:600}
+textarea{display:block;box-sizing:border-box;width:100%;font:inherit;background:white;padding:12px;border:1px solid #708783;border-radius:5px;margin:8px 0}
+button{font:inherit;border:1px solid #53736e;border-radius:5px;padding:7px 14px;cursor:pointer;background:white;color:#143f39}
+button[type=submit]{background:#164c43;color:white}button:disabled{opacity:.55}a{color:#125d50}
+section{border-top:1px solid #afc1bc;margin-top:24px}#answer{white-space:pre-wrap}#status{color:#594e3a}
+</style>
+<header><strong>Employee help</strong><a id="login" href="/auth/login">Sign in</a><form hidden id="logout" action="/auth/logout" method="post"><button>Sign out</button></form></header>
+<main><h1>Employee handbook</h1><p>Find the policy and source for your question.</p>
+<form id="ask" hidden><label for="question">Your question</label><textarea id="question" rows="3" maxlength="1000" required placeholder="I lost my receipt for a work trip. What should I attach?"></textarea><button type="submit">Ask</button> <button id="fresh" type="button" hidden>Start a new question</button></form>
+<p id="status" role="status"></p><section id="result" hidden aria-live="polite"><h2>Policy guidance</h2><p id="answer"></p><div id="sources"></div></section></main>
+<script>
+const el = id => document.getElementById(id);
+const slot = 'handbook-receipt';
+let jobId = null, requestKey = null, pendingBody = null, busy = false;
+function clear() {
+  sessionStorage.removeItem(slot);
+  jobId = requestKey = pendingBody = null;
+  el('result').hidden = el('fresh').hidden = true;
+  el('answer').textContent = el('sources').textContent = el('status').textContent = '';
+  el('question').value = '';
+  document.querySelector('label[for=question]').textContent = 'Your question';
+}
+async function api(path, options) {
+  const response = await fetch(path, {...options, cache:'no-store'});
+  if (!response.ok) {
+    if ([401,403,404].includes(response.status)) clear();
+    throw Error('Request could not be completed (' + response.status + ').');
+  }
+  return response.json();
+}
+async function display(id) {
+  const {result} = await api('/api/questions/' + id);
+  if (!result) throw Error('Your answer is still pending. Try again.');
+  jobId = id;
+  el('answer').textContent = result.answer.replace(/\[([^\]]+)\]\((?:https?:\/\/|\/)[^)\s]+\)/g, '$1');
+  el('sources').replaceChildren();
+  for (const citation of result.citations) {
+    const link = document.createElement('a');
+    link.href = citation.page_url;
+    link.textContent = '[' + (el('sources').childElementCount + 1) + '] ' + citation.title + ' · section ' + citation.section;
+    link.target = '_blank'; link.rel = 'noopener';
+    const row = document.createElement('p'); row.append(link); el('sources').append(row);
+  }
+  el('result').hidden = el('fresh').hidden = false;
+  document.querySelector('label[for=question]').textContent = result.kind === 'clarify' ? 'Add the missing detail' : 'Add a detail or correction';
+}
+el('fresh').onclick = () => {clear(); el('question').focus();};
+el('ask').onsubmit = async event => {
+  event.preventDefault(); if (busy) return;
+  busy = true; el('fresh').disabled = el('ask').querySelector('[type=submit]').disabled = true;
+  const body = JSON.stringify({question:el('question').value, previous_question_id:jobId});
+  if (body !== pendingBody) { requestKey = crypto.randomUUID(); pendingBody = body; }
+  sessionStorage.setItem(slot,requestKey);
+  el('status').textContent = 'Checking the policy…';
+  try {
+    const {id} = await api('/api/questions',{method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':requestKey}, body});
+    await display(id); pendingBody = null; el('question').value = ''; el('status').textContent = '';
+  } catch (err) { el('status').textContent = err.message; }
+  finally { busy = false; el('fresh').disabled = el('ask').querySelector('[type=submit]').disabled = false; }
+};
+el('logout').onsubmit = () => {clear();};
+async function recheck() {
+  if (!busy && jobId && !document.hidden) {
+    try {await api('/api/questions/' + jobId);}
+    catch (err) {el('status').textContent = err.message;}
+  }
+}
+window.addEventListener('focus', recheck);
+document.addEventListener('visibilitychange', recheck);
+setInterval(recheck,10000);
+(async () => {
+  try {
+    await api('/api/me'); el('login').hidden = true; el('logout').hidden = el('ask').hidden = false;
+    requestKey = sessionStorage.getItem(slot);
+    if (requestKey) {
+      const {id} = await api('/api/question-receipts',{headers:{'Idempotency-Key':requestKey}});
+      await display(id);
+    }
+  } catch (err) {if (el('login').hidden) el('status').textContent = err.message;}
+})();
+</script></html>

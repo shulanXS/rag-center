@@ -1,0 +1,20 @@
+{
+  "issues": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/working-with-issues.md",
+  "community": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/community-support.md",
+  "communication": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/communication-tips.md",
+  "retro": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer-emergency-retro.md",
+  "calls": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer_calls.md",
+  "escalation": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+  "response": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/how-to-respond-to-tickets.md",
+  "ooo": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+  "frt": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/meeting-frt-sla.md",
+  "pair": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/pairing-sessions.md",
+  "feedback": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+  "docs": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/improving-documentation.md",
+  "incident": "gitlab-com/runbooks/docs/incidents/README.md",
+  "outage": "gitlab-com/runbooks/docs/incidents/when-gitlab-com-is-down.md",
+  "contribute": "gitlab-com/runbooks/CONTRIBUTING.md",
+  "conventions": "gitlab-com/runbooks/CONVENTIONS.md",
+  "architecture": "gitlab-com/runbooks/ARCHITECTURE.md",
+  "oncall": "gitlab-com/runbooks/README.md"
+}

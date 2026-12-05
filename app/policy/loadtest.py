@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import time
 from contextlib import ExitStack, closing
 from pathlib import Path
@@ -16,6 +17,7 @@ async def main():
     queues = []
     retrieval = []
     calls = 0
+    renders = 0
     with ExitStack() as stack:
         clients = [
             stack.enter_context(closing(login(name)))
@@ -38,6 +40,7 @@ async def main():
                 metrics = job["result"]["metrics"]
                 retrieval.append(metrics["retrieval_ms"])
                 calls += metrics["model_calls"]
+                renders += metrics["render_calls"]
     report = {
         "provider": "local:fixture",
         "requests": len(elapsed),
@@ -45,11 +48,12 @@ async def main():
         "end_to_end_p95_ms": percentile(elapsed),
         "queue_p95_ms": percentile(queues),
         "retrieval_p95_ms": percentile(retrieval),
-        "logical_finalizer_calls": calls,
+        "answer_model_calls": calls,
+        "local_render_calls": renders,
         "billed_model_calls": 0,
         "monetary_cost": None,
     }
-    path = Path("eval/reports/policy-pilot/load.json")
+    path = Path(os.getenv("POLICY_REPORT_DIR", "eval/reports/policy-pilot")) / "load.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))

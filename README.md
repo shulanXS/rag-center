@@ -1,8 +1,20 @@
-# RAG Center · Enterprise Policy Assistant
+# RAG Center · Employee Knowledge
 
-RAG Center helps employees find the company policy that applies to their situation and open the clause behind the answer. The local pilot covers travel expenses and leave. It runs with synthetic policies, three employee roles, and a deterministic model fixture. You can run the whole demo without a model API key.
+## Employee knowledge across teams
 
-## Run the pilot
+Search pinned Support and Reliability documentation, ask a question with an employee identity, and open the cited source lines. The independent local service uses port 18965. [Setup, evaluation and measurements](docs/knowledge-rag.md).
+
+## English handbook retrieval and QA
+
+Ask a question across a pinned English handbook, open the evidence behind the answer and supply missing details. The local employee service runs on port 18865. It uses English Elasticsearch BM25, BGE embeddings, pgvector and a local Ollama reader. The evaluation compares retrieval alternatives, audits unsupported answers and replays authorization changes. [Run the handbook service and reproduce the experiments](docs/english-handbook-rag.md).
+
+## English employee hotel pilot
+
+Run the English conference hotel workflow in its own local Compose project. Employees can ask in English, supply a missing quote, correct a price, and open the policy clause behind the decision. [Setup, release checks and measurements](docs/english-hotel-pilot.md).
+
+RAG Center helps employees find the company policy that applies to their situation and open the clause behind the answer. The local pilot covers travel expenses and leave. It runs with synthetic policies, three employee roles, and a deterministic embedding fixture. You can run the whole demo without a model API key.
+
+## Run the original policy pilot
 
 Use Linux or WSL with Python 3.11, uv, Docker, and Docker Compose v2. The launcher uses loopback ports 18765–18769. The first run downloads dependencies and builds the Elasticsearch image with its Chinese text analyzer.
 
@@ -38,33 +50,27 @@ flowchart LR
     API <-->|OIDC login| IdP[Keycloak in the pilot]
     API -->|Session, grants, job and outbox| PG[(PostgreSQL + pgvector)]
     PG -->|Dispatch due jobs| Dispatcher[Celery dispatcher]
+    API -->|After commit| Redis
     Dispatcher --> Redis[Redis broker] --> Worker[Celery worker]
     Worker -->|Scoped vector lookup and evidence checks| PG
     Worker -->|Scoped keyword lookup| ES[(Elasticsearch)]
-    Worker -->|Approved evidence| Model[Final answer step]
+    Worker -->|Reviewed quotations| Render[Local answer rendering]
     Worker -->|Answer and evidence record| PG
 ```
 
 - **Publication.** A knowledge administrator imports Markdown, DOCX, or text-based PDF, reviews the rule against its source, and publishes an indexed revision. PostgreSQL records the effective interval and prevents overlapping published revisions for the same policy and audience. Elasticsearch receives an asynchronous projection.
-- **Retrieval.** The worker resolves the employee’s library access and the business date before vector and keyword search. It validates candidate text against PostgreSQL before use. Most questions need one balanced retrieval pass. A clause pointing to an exception can trigger a bounded second pass.
-- **Answer and history.** Answers cite a revision, section, and source span. Source views and historical results recheck current permissions and withdrawal status. The enterprise profile requires approved inference destinations for each library and stage.
+- **Retrieval.** The worker resolves the employee’s library access and the business date before vector and keyword search. It validates candidate text against PostgreSQL before use. Most questions need one balanced retrieval pass. An explicit exception reference is resolved by policy code against the currently authorized, effective clauses. An incomplete or ambiguous match produces an insufficient-evidence response.
+- **Answer and history.** Answers cite a revision, section, and source span. Source views and historical results recheck current permissions and withdrawal status. The enterprise profile requires approved embedding destinations for each library.
 
 ## Verify a change
 
-With the pilot running, execute the same enterprise scenarios exercised by CI.
+With the pilot running, exercise the employee API, permissions, source citations and job recovery. Reports are written to `eval/reports/policy-pilot/`.
 
 ```bash
 python3 scripts/policy_pilot.py verify
 ```
 
-| Check | What it exercises |
-| --- | --- |
-| Sign-in and employee workflow | Three Keycloak roles, five Q&A examples, source access, feedback, and answer ownership |
-| Paired evaluation | Thirteen labeled cases covering dates, missing facts, expected evidence, and forbidden evidence. Compares one pass with a bounded second pass and reports a paired bootstrap interval. |
-| Failure and authorization drills | Eighteen scenarios including revocation during execution, duplicate job delivery, model timeout, concurrent publication, and withdrawal with a stale search index |
-| Load probe | Twelve requests at concurrency four, with queue time, retrieval latency, end-to-end latency, and model call counts |
-
-Reports are written to `eval/reports/policy-pilot/`. In the recorded synthetic run, one pass answered 12 of 13 cases correctly and the bounded workflow answered 13 of 13. The 95% interval for the improvement was 0 to 23.1 percentage points. A clean-install recovery drill restored 25 tables and matched their contents to the snapshot. Real-model quality and production capacity require a separate evaluation on the deploying organization’s policies. [Case definitions](eval/fixtures/policy_acceptance_v2.json) · [Clean-install results](docs/clean-install.json)
+[Measured results](eval/results/policy_refactor/RESULTS.md) · [Reproduce the experiments](eval/results/policy_refactor/README.md) · [Engineering decisions and interview guide](eval/results/policy_refactor/INTERVIEW.md)
 
 ## Enterprise deployment
 

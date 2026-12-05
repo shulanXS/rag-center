@@ -1,6 +1,8 @@
 """Employee-facing API. Legacy administration and experiment routes are not mounted here."""
 
+import json
 import logging
+import os
 import time
 from contextlib import asynccontextmanager
 from datetime import date, datetime
@@ -9,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -22,19 +24,33 @@ from .answer import ambiguity, output
 from .catalog import Draft, can_manage, draft, review, supersede, transition
 from .dates import ClarifyDate, travel_window
 from .imports import parse_source
-from .jobs import submit
+from .jobs import dispatch_after_commit, submit
 from .privacy import activate
 from .rules import Rule, suggest
-from .storage import libraries, one, rows, sections, transaction, validate_inputs
+from .storage import (
+    close_service_pool,
+    digest,
+    libraries,
+    one,
+    open_service_pool,
+    rows,
+    sections,
+    transaction,
+    validate_inputs,
+)
 
 
 @asynccontextmanager
 async def lifespan(app):
     activate()
     runtime.check_config()
-    async with transaction() as db:
-        await runtime.verify_database(db)
-    yield
+    await open_service_pool("policy-api")
+    try:
+        async with transaction() as db:
+            await runtime.verify_database(db)
+        yield
+    finally:
+        await close_service_pool()
 
 
 app = FastAPI(lifespan=lifespan, title="制度助手", docs_url=None, redoc_url=None, openapi_url=None)
@@ -119,8 +135,15 @@ async def me(request: Request):
         }
 
 
+def idempotency_key(request: Request) -> str | None:
+    key = request.headers.get("Idempotency-Key")
+    if key is not None and (not key.strip() or len(key) > 180):
+        raise HTTPException(422, "无效的幂等键")
+    return key
+
+
 @app.post("/api/questions", status_code=202)
-async def ask(request: Request, body: Question):
+async def ask(request: Request, body: Question, background: BackgroundTasks):
     actor = await auth.principal(request)
     today = datetime.now(runtime.timezone()).date()
     immediate = None
@@ -129,14 +152,27 @@ async def ask(request: Request, body: Question):
     except (ClarifyDate, ValueError):
         day = end = today
         immediate = output("clarify", "请确认完整业务日期，确保与表单日期一致。")
-    if not runtime.demo():
-        try:
-            await get_rate_limit_service().check_retrieve(actor.subject)
-        except AppError as exc:
-            raise HTTPException(429, "请求配额已用完") from exc
+    key = idempotency_key(request)
+    fingerprint = digest(body.model_dump_json()) if key is not None else None
     async with transaction() as db:
         if not await libraries(db, actor.subject):
             raise HTTPException(403)
+        if key is not None:
+            await db.execute(
+                "SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",
+                (json.dumps(["question", actor.subject, key]),),
+            )
+            previous = await one(db, "SELECT id,request_digest FROM policy.job "
+                                 "WHERE owner_id=%s AND request_key=%s", (actor.subject, key))
+            if previous:
+                if previous["request_digest"] != fingerprint:
+                    raise HTTPException(409, "幂等键对应不同的问题")
+                return {"id": previous["id"]}
+        if not runtime.demo():
+            try:
+                await get_rate_limit_service().check_retrieve(actor.subject)
+            except AppError as exc:
+                raise HTTPException(429, "请求配额已用完") from exc
         await db.execute("SELECT pg_advisory_xact_lock(8539635)")
         if await one(
             db,
@@ -148,7 +184,8 @@ async def ask(request: Request, body: Question):
             raise HTTPException(429, "待处理任务已满")
         if not immediate and await ambiguity(db, actor.subject, day, end, body.question):
             immediate = output("clarify", "这段时间内制度发生变化，请提供准确的业务日期。")
-        jid = await submit(db, actor.subject, body.question, day, body.grade, immediate)
+        jid = await submit(db, actor.subject, body.question, day, body.grade, immediate,
+                           key=key, fingerprint=fingerprint)
         facts = {
             k: v
             for k, v in {"region": body.region, "qualification": body.qualification}.items()
@@ -158,6 +195,8 @@ async def ask(request: Request, body: Question):
             from psycopg.types.json import Jsonb
 
             await db.execute("UPDATE policy.job SET facts=%s WHERE id=%s", (Jsonb(facts), jid))
+    if not immediate and os.getenv("POLICY_FAST_DISPATCH", "1") == "1":
+        background.add_task(dispatch_after_commit, jid)
     return {"id": jid}
 
 
@@ -169,6 +208,23 @@ async def owned(db, actor, jid):
         raise HTTPException(404)
     await validate_inputs(db, actor.subject, job["travel_date"], job["inputs"])
     return job
+
+
+@app.get("/api/question-receipts")
+async def receipt(request: Request):
+    actor = await auth.principal(request)
+    key = idempotency_key(request)
+    if key is None:
+        raise HTTPException(422, "缺少幂等键")
+    async with transaction() as db:
+        row = await one(
+            db, "SELECT id, travel_date, inputs FROM policy.job WHERE owner_id=%s AND request_key=%s",
+            (actor.subject, key),
+        )
+        if not row:
+            raise HTTPException(404)
+        await validate_inputs(db, actor.subject, row["travel_date"], row["inputs"])
+        return {"id": row["id"]}
 
 
 @app.get("/api/questions/{jid}")
@@ -187,11 +243,11 @@ async def result(request: Request, jid: UUID):
 async def source(request: Request, rid: str, section_id: str):
     actor = await auth.principal(request)
     async with transaction() as db:
-        # Published historical sources remain readable until withdrawn.
+        # The managed policy archive permits historical reads. The English handbook also enforces current eligibility in sections().
         rev = await one(db, "SELECT effective_from FROM policy.revision WHERE id=%s", (rid,))
         evidence = (
             await sections(
-                db, actor.subject, rev["effective_from"], revision_ids=[rid], apply_scope=False
+                db, actor.subject, rev["effective_from"], revision_ids=[rid]
             )
             if rev
             else []
@@ -355,7 +411,7 @@ async def original_file(request: Request, rid: str):
     async with transaction() as db:
         rev = await one(db, "SELECT effective_from FROM policy.revision WHERE id=%s", (rid,))
         if not rev or not await sections(
-            db, actor.subject, rev["effective_from"], revision_ids=[rid], apply_scope=False
+            db, actor.subject, rev["effective_from"], revision_ids=[rid]
         ):
             raise HTTPException(404)
         item = await one(

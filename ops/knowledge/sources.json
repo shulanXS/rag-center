@@ -1,0 +1,34 @@
+[
+  {
+    "library": "support",
+    "project": "gitlab-com/content-sites/handbook",
+    "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+    "paths": [
+      "content/handbook/support/workflows/working-with-issues.md",
+      "content/handbook/support/workflows/community-support.md",
+      "content/handbook/support/workflows/communication-tips.md",
+      "content/handbook/support/workflows/customer-emergency-retro.md",
+      "content/handbook/support/workflows/customer_calls.md",
+      "content/handbook/support/workflows/emergency-to-escalation-process.md",
+      "content/handbook/support/workflows/how-to-respond-to-tickets.md",
+      "content/handbook/support/workflows/ooo-ticket-management.md",
+      "content/handbook/support/workflows/meeting-frt-sla.md",
+      "content/handbook/support/workflows/pairing-sessions.md",
+      "content/handbook/support/workflows/feedbacks_and_complaints.md",
+      "content/handbook/support/workflows/improving-documentation.md"
+    ]
+  },
+  {
+    "library": "engineering",
+    "project": "gitlab-com/runbooks",
+    "revision": "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b",
+    "paths": [
+      "docs/incidents/README.md",
+      "docs/incidents/when-gitlab-com-is-down.md",
+      "CONTRIBUTING.md",
+      "CONVENTIONS.md",
+      "ARCHITECTURE.md",
+      "README.md"
+    ]
+  }
+]

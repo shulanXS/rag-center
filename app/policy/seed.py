@@ -1,6 +1,7 @@
 """Synthetic pilot data. Repeated startup preserves withdrawals and group changes."""
 
 import asyncio
+import os
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -60,6 +61,10 @@ async def seed():
             next_month = (
                 datetime.now(ZoneInfo("Asia/Shanghai")).date().replace(day=28) + timedelta(days=4)
             ).replace(day=1)
+            if boundary := os.getenv("POLICY_SEED_BOUNDARY"):
+                next_month = date.fromisoformat(boundary)
+                if next_month <= date(2020, 1, 1):
+                    raise ValueError("The synthetic policy change must follow its first effective date")
             for start, end, base in [(date(2020, 1, 1), next_month, 500), (next_month, None, 650)]:
                 await draft(
                     db,
