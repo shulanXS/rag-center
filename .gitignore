@@ -12,6 +12,7 @@ postgres_data/
 logs/
 data/uploads/
 eval/reports/
+eval/datasets/imported_from_feedback.json
 .claude/
 zzz/
 eval/results/*
