@@ -19,3 +19,5 @@ eval/results/*
 eval/results/knowledge/*
 !eval/results/knowledge/release/
 !eval/results/knowledge/cutover.json
+/build/
+/dist/
