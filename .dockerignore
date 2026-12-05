@@ -1,13 +1,7 @@
 **
 !app/
 !app/**
-!scripts/
-!scripts/policy_access.py
-!scripts/policy_acceptance.py
-!migrations/
-!migrations/**
 !pyproject.toml
 !uv.lock
-!alembic.ini
 **/__pycache__/
 **/*.pyc

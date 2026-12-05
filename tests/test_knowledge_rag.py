@@ -5,9 +5,8 @@ from pydantic import ValidationError
 
 from app.knowledge import service
 from app.knowledge.api import Question
-from scripts.handbook_layout import bounded_sections
 from scripts.knowledge_eval import cases, coverage
-from scripts.knowledge_sources import markdown_sections
+from scripts.knowledge_sources import bounded_sections, markdown_sections
 
 
 def test_short_nested_sections_and_code_fence(tmp_path):
@@ -112,3 +111,13 @@ def test_unpaired_horizontal_rule_is_markdown(tmp_path):
     file.write_text("---\nShort source note.\n")
     [section] = markdown_sections(file, "guide.md")
     assert (section["first"], section["last"], section["text"]) == (1, 2, "---\nShort source note.")
+
+
+def test_reciprocal_rank_fusion_preserves_order_and_limit():
+    def chunk(library, cid):
+        return {"library": library, "id": cid}
+
+    a, b, c = chunk("support", "a"), chunk("engineering", "b"), chunk("support", "c")
+    assert service.reciprocal_rank_fusion([a, c], [b, c], 3) == ["c", "b", "a"]
+    assert service.reciprocal_rank_fusion([c, a], [], 1) == ["c"]
+    assert service.reciprocal_rank_fusion([], [], 20) == []

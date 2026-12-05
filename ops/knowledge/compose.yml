@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: knowledge
       POSTGRES_PASSWORD: synthetic-local-only
-    ports: ["127.0.0.1:18967:5432"]
+    ports: ["127.0.0.1:${KNOWLEDGE_PG_PORT:-18967}:5432"]
     volumes: [knowledge_pg:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres", "-d", "knowledge"]
@@ -18,7 +18,7 @@ services:
       discovery.type: single-node
       xpack.security.enabled: "false"
       ES_JAVA_OPTS: -Xms384m -Xmx384m
-    ports: ["127.0.0.1:18969:9200"]
+    ports: ["127.0.0.1:${KNOWLEDGE_ES_PORT:-18969}:9200"]
     volumes: [knowledge_es:/usr/share/elasticsearch/data]
     healthcheck:
       test: ["CMD","curl","-fsS","http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow"]
@@ -29,8 +29,8 @@ services:
     image: quay.io/keycloak/keycloak:26.4.7@sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007
     command: ["start-dev","--import-realm"]
     environment:
-      KC_HOSTNAME: http://127.0.0.1:18966
-    ports: ["127.0.0.1:18966:8080"]
+      KC_HOSTNAME: http://127.0.0.1:${KNOWLEDGE_IDP_PORT:-18966}
+    ports: ["127.0.0.1:${KNOWLEDGE_IDP_PORT:-18966}:8080"]
     volumes: ["${KNOWLEDGE_REALM:?prepare the local realm}:/opt/keycloak/data/import/realm.json:ro"]
 volumes:
   knowledge_pg:

@@ -1,22 +1,15 @@
 [project]
 name = "rag-center"
 version = "0.1.0"
-description = "Managed enterprise policy retrieval, publication, and evidence evaluation."
+description = "Source-grounded employee knowledge retrieval and evaluation."
 requires-python = ">=3.11"
 dependencies = [
-  "alembic>=1.13.0",
   "fastapi>=0.115.0",
   "httpx>=0.27.0",
-  "pgvector>=0.3.0",
   "psycopg[binary,pool]>=3.2.0",
   "pydantic>=2.8.0",
   "pydantic-settings>=2.4.0",
-  "sqlalchemy>=2.0.0",
   "uvicorn[standard]>=0.30.0",
-  "celery[redis]>=5.4.0",
-  "redis>=5.0.0",
-  "langfuse>=2.0.0,<3.0.0",
-  "cryptography>=42.0.0",
   "PyJWT[crypto]>=2.10,<3",
   "tokenizers==0.22.2",
 ]
@@ -26,29 +19,16 @@ dev = [
   "pytest>=8.0.0",
   "ruff>=0.6.0",
 ]
-eval = [
-  "ragas>=0.2.0,<0.5",
-  "datasets>=2.0.0",
-  "openai>=1.0.0",
-]
-parsers = [
-  "mammoth>=1.6.0",
-  "markdownify>=0.13.0",
-  "pymupdf>=1.24.0",
-]
-
 [build-system]
 requires = ["setuptools>=68.0.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["app*"]
-exclude = ["migrations*", "tests*"]
+include = ["app", "app.knowledge*"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
 
 [tool.setuptools.package-data]
-"app.policy" = ["*.html", "hotel_source.json", "hotel_source.LICENSE"]
 "app.knowledge" = ["*.html"]

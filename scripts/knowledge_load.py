@@ -8,7 +8,7 @@ import subprocess
 from contextlib import closing
 from pathlib import Path
 
-from app.policy.demo import login
+from scripts.knowledge_login import login
 
 
 def main():

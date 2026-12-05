@@ -50,7 +50,10 @@ def main():
         tag = os.environ.get("KNOWLEDGE_READER", "qwen2.5:latest")
         reader = next(
             m
-            for m in client.get("http://127.0.0.1:11434/api/tags").json()["models"]
+            for m in client.get(
+                os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+                + "/api/tags"
+            ).json()["models"]
             if m["name"] == tag
         )
     result = {
@@ -81,7 +84,13 @@ def main():
         "optional_reranker": {"id": RERANK_MODEL, "revision": RERANK_SHA},
         "k6": output(k6, "version"),
         "docker_images": {
-            name: output("docker", "inspect", "--format", "{{.Image}}", f"rag-knowledge-{name}-1")
+            name: output(
+                "docker",
+                "inspect",
+                "--format",
+                "{{.Image}}",
+                f"{os.getenv('COMPOSE_PROJECT_NAME', 'rag-knowledge')}-{name}-1",
+            )
             for name in ("postgres", "elastic", "keycloak")
         },
         "document_count": len(catalog),

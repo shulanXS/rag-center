@@ -12,9 +12,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field, ValidationError
 from tokenizers import Tokenizer
 
-from app.core.rag.candidate import Candidate
-from app.core.rag.fusion import fuse_within_pass
-from app.policy.storage import one, rows, transaction
+from app.knowledge.storage import one, rows, transaction
 
 from .index import encode, projection_url
 
@@ -41,6 +39,22 @@ async def guard(db, subject, ids):
         raise HTTPException(403)
     if {r["id"] for r in await allowed(db, subject, ids)} != set(ids):
         raise HTTPException(409, "Evidence access or revision changed")
+
+
+def reciprocal_rank_fusion(dense, lexical, limit):
+    """Rank scoped chunk IDs with the same tie order as the measured RRF baseline."""
+    ranks = {}
+    for branch in (dense, lexical):
+        for rank, item in enumerate(branch, start=1):
+            key = (item["library"], item["id"])
+            ranks.setdefault(key, []).append(rank)
+
+    def sort_key(key):
+        positions = ranks[key]
+        score = sum(1.0 / (60 + rank) for rank in positions)
+        return -score, -len(positions), min(positions), key
+
+    return [cid for _, cid in sorted(ranks, key=sort_key)[:limit]]
 
 
 async def ranked(subject, query, mode, client, *, connection=None):
@@ -95,16 +109,7 @@ async def ranked(subject, query, mode, client, *, connection=None):
                 for h in resp.json()["hits"]["hits"]
             ]
         if mode == "rrf":
-
-            def candidates(items):
-                return [Candidate(chunk_id=r["id"], kb_id=r["library"]) for r in items]
-
-            order = [
-                x.chunk_id
-                for x in fuse_within_pass(
-                    vector_chunks=candidates(dense), bm25_chunks=candidates(lexical), top_n=20
-                )
-            ]
+            order = reciprocal_rank_fusion(dense, lexical, limit=20)
         else:
             order = [r["id"] for r in (lexical if mode == "bm25" else dense)]
         canonical = {r["id"]: r for r in await allowed(db, subject, order)}
@@ -251,7 +256,12 @@ async def read(subject, query, entries, client, dependencies):
         async with transaction() as db:
             await guard(db, subject, dependencies)
             stream = await stack.enter_async_context(
-                client.stream("POST", "http://127.0.0.1:11434/api/chat", json=body)
+                client.stream(
+                    "POST",
+                    os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+                    + "/api/chat",
+                    json=body,
+                )
             )
             stream.raise_for_status()
             lines = stream.aiter_lines()

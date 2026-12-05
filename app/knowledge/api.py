@@ -12,8 +12,8 @@ from fastapi.responses import FileResponse, HTMLResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.policy import auth
-from app.policy.storage import close_service_pool, one, open_service_pool, transaction
+from app.knowledge import auth
+from app.knowledge.storage import close_service_pool, one, open_service_pool, transaction
 
 from .service import Mode, allowed, answer, guard, ranked
 

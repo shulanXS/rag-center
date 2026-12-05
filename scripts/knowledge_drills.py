@@ -16,10 +16,16 @@ import psycopg
 from fastapi import HTTPException
 from psycopg.rows import dict_row
 
-from app.core.config import settings
 from app.knowledge import index, service
-from app.policy.demo import login
-from app.policy.storage import close_service_pool, one, open_service_pool, rows, transaction
+from app.knowledge.storage import (
+    close_service_pool,
+    one,
+    open_service_pool,
+    rows,
+    settings,
+    transaction,
+)
+from scripts.knowledge_login import login
 
 HR = "34000000-0000-4000-8000-000000000002"
 QUESTION = "Which Slack command declares an engineering incident and how should Support hand over an ongoing account escalation?"
@@ -338,7 +344,8 @@ async def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
-    if "127.0.0.1:18967/knowledge" not in os.environ["DATABASE_URL"]:
+    expected = f"postgresql+psycopg://postgres:synthetic-local-only@127.0.0.1:{os.getenv('KNOWLEDGE_PG_PORT', '18967')}/knowledge"
+    if os.environ["DATABASE_URL"] != expected:
         raise ValueError("Requires the dedicated local rehearsal database")
     catalog = json.loads((Path(os.environ["KNOWLEDGE_DATA"]) / "catalog.json").read_text())
     report = {"generation": (await active())["active"]}

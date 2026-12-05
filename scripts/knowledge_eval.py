@@ -14,7 +14,7 @@ from pathlib import Path
 import httpx
 
 from app.knowledge import service
-from app.policy.storage import close_service_pool, open_service_pool, rows, transaction
+from app.knowledge.storage import close_service_pool, open_service_pool, rows, transaction
 
 SUBJECT = "34000000-0000-4000-8000-000000000002"
 FIX = Path("eval/fixtures")

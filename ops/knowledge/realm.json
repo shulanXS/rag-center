@@ -1,0 +1,75 @@
+{
+  "realm": "policy-pilot",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "policy-portal",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:18965/auth/callback"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:18965"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "id": "34000000-0000-4000-8000-000000000001",
+      "username": "employee",
+      "firstName": "employee",
+      "lastName": "Demo",
+      "email": "employee@example.invalid",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-employee-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "34000000-0000-4000-8000-000000000002",
+      "username": "hr",
+      "firstName": "hr",
+      "lastName": "Demo",
+      "email": "hr@example.invalid",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-hr-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "34000000-0000-4000-8000-000000000003",
+      "username": "admin",
+      "firstName": "admin",
+      "lastName": "Demo",
+      "email": "admin@example.invalid",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-admin-only",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

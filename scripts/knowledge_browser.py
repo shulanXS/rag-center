@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -17,7 +18,7 @@ def main():
         browser = driver.chromium.launch(executable_path=a.chromium)
         with browser.new_context(locale="en-US") as ctx:
             page = ctx.new_page()
-            page.goto("http://127.0.0.1:18965")
+            page.goto(os.getenv("KNOWLEDGE_PUBLIC_URL", "http://127.0.0.1:18965"))
             page.get_by_role("link", name="Sign in").click()
             page.locator('input[name="username"]').fill("employee")
             page.locator('input[name="password"]').fill("demo-employee-only")

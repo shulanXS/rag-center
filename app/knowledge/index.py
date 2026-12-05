@@ -12,13 +12,35 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from app.policy.storage import one, rows, transaction
+from app.knowledge.storage import database_dsn, one, rows, transaction
 
 from . import MODEL_REV
 
-ES = os.getenv("ELASTICSEARCH_URL", "http://127.0.0.1:18969").rstrip("/") + "/knowledge_sections"
+ES = (
+    os.getenv("ELASTICSEARCH_URL", "http://127.0.0.1:18969").rstrip("/")
+    + "/"
+    + os.getenv("KNOWLEDGE_INDEX", "knowledge_sections")
+)
 ENCODER = os.getenv("KNOWLEDGE_ENCODER", "http://127.0.0.1:18870/embeddings")
 DDL = """
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE SCHEMA IF NOT EXISTS policy;
+CREATE TABLE IF NOT EXISTS policy.employee (
+            subject text PRIMARY KEY, display_name text NOT NULL,
+            active boolean NOT NULL DEFAULT true, publisher boolean NOT NULL DEFAULT false
+        );
+CREATE TABLE IF NOT EXISTS policy.service_key (
+            digest text PRIMARY KEY, subject text NOT NULL REFERENCES policy.employee,
+            scopes text[] NOT NULL
+        );
+CREATE TABLE IF NOT EXISTS policy.session (
+            digest text PRIMARY KEY, subject text NOT NULL REFERENCES policy.employee,
+            expires_at timestamptz NOT NULL
+        );
+CREATE TABLE IF NOT EXISTS policy.login (
+            digest text PRIMARY KEY, verifier text NOT NULL, nonce text NOT NULL,
+            expires_at timestamptz NOT NULL
+        );
 CREATE SCHEMA IF NOT EXISTS knowledge;
 CREATE TABLE IF NOT EXISTS knowledge.state(singleton bool PRIMARY KEY CHECK(singleton), active text);
 INSERT INTO knowledge.state(singleton,active) VALUES(true,NULL) ON CONFLICT DO NOTHING;
@@ -272,7 +294,7 @@ async def main():
         return await init()
     if a.action in ("import", "drain", "worker"):
         catalog = Path(a.args[0]) if a.args else Path(os.environ["KNOWLEDGE_DATA"]) / "catalog.json"
-        dsn = os.environ["DATABASE_URL"].replace("+psycopg", "")
+        dsn = database_dsn()
         async with await psycopg.AsyncConnection.connect(
             dsn, autocommit=True, row_factory=dict_row
         ) as guard:

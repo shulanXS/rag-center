@@ -1,0 +1,92 @@
+{
+  "baseline_revision": "e8e4e532257828035c433fde971c659f86777b21",
+  "corpus": {
+    "documents": 18,
+    "chunks": 306,
+    "catalog_sha256": "ee7ba0370fba1e8c8ac5aa78bc07028eabace3f7f02ccdc007f6b7215c7d41ec",
+    "generation": "6cb5c5d0f3235e4bb97db4305ab245bf0ff9399de961eaeebf5303b5ad7deb75",
+    "encoded_on_first_import": 306,
+    "encoded_on_identical_import": 0
+  },
+  "top20_lists_identical_to_baseline": {
+    "dev": {
+      "dense": 32,
+      "bm25": 32,
+      "rrf": 32
+    },
+    "holdout": {
+      "dense": 48,
+      "bm25": 48,
+      "rrf": 48
+    }
+  },
+  "tests_with_postgresql": 9,
+  "browser": {
+    "pinned_full_document_link": true,
+    "browser": "159.0.8154.6",
+    "identity": "employee",
+    "sign_in": true,
+    "answer_visible": true,
+    "source_line_opened": true,
+    "source_fragment": "L18"
+  },
+  "image": {
+    "id": "sha256:256a0483bd4082271633c305c6052cca72a17e3bfffb8d13c20e47d77b6342a1",
+    "oidc_login": true,
+    "default_answer": "feedback",
+    "owner_history_status": 200,
+    "cited_source_status": 200
+  },
+  "projection": {
+    "identical_import_bm25_scores_stable": true,
+    "identical_import_new_vectors": 0,
+    "new_generation_preserves_previous_bm25_scores": true,
+    "previous_visible_during_outage": true,
+    "recovered_from_outbox": true,
+    "delivery_ms": 337.7,
+    "modified_chunk_new_vectors": 1,
+    "delete_publish_ms": 167.2,
+    "old_revision_and_deleted_source_hidden": true
+  },
+  "access": {
+    "bm25": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "dense": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "rrf": {
+      "employee_libraries": [
+        "support"
+      ],
+      "reviewer_libraries": [
+        "engineering",
+        "support"
+      ]
+    },
+    "owner_only": true,
+    "reopen_after_revoke": 409,
+    "source_after_revoke": 404,
+    "revoke_before_input_model_calls": 0,
+    "revoke_after_accept_publish": 409,
+    "uncited_input_withdrawal_blocks_history": true
+  },
+  "pool_followup": {
+    "pool_max_size": 1,
+    "reader": "deterministic fixture to request a second retrieval",
+    "reader_calls": 2
+  },
+  "archived_summary_recomputed_identically": true
+}

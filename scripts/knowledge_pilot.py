@@ -5,24 +5,42 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import urlopen
 
-from scripts.policy_pilot import ROOT, ready
-from scripts.policy_pilot import env as pilot_env
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def ready(url):
+    for _ in range(120):
+        try:
+            with urlopen(url, timeout=2) as r:
+                return r.status
+        except OSError:
+            time.sleep(1)
+    raise RuntimeError("service not ready: " + url)
 
 
 def environment():
     data = Path(os.getenv("KNOWLEDGE_DATA", "/tmp/rag-knowledge")).resolve()
-    return dict(
-        pilot_env(),
-        KNOWLEDGE_DATA=str(data),
-        KNOWLEDGE_REALM=str(data / "realm.json"),
-        DATABASE_URL="postgresql+psycopg://postgres:synthetic-local-only@127.0.0.1:18967/knowledge",
-        POLICY_PUBLIC_URL="http://127.0.0.1:18965",
-        POLICY_ISSUER="http://127.0.0.1:18966/realms/policy-pilot",
-        ELASTICSEARCH_URL="http://127.0.0.1:18969",
-        ELASTICSEARCH_INDEX="knowledge_sections",
+    public = os.getenv("KNOWLEDGE_PUBLIC_URL") or os.getenv(
+        "POLICY_PUBLIC_URL", "http://127.0.0.1:18965"
     )
+    idp_port = os.getenv("KNOWLEDGE_IDP_PORT", "18966")
+    pg_port = os.getenv("KNOWLEDGE_PG_PORT", "18967")
+    es_port = os.getenv("KNOWLEDGE_ES_PORT", "18969")
+    return {
+        "DATABASE_URL": f"postgresql+psycopg://postgres:synthetic-local-only@127.0.0.1:{pg_port}/knowledge",
+        "ELASTICSEARCH_URL": f"http://127.0.0.1:{es_port}",
+        **os.environ,
+        "KNOWLEDGE_DATA": str(data),
+        "KNOWLEDGE_REALM": str(data / "realm.json"),
+        "KNOWLEDGE_PUBLIC_URL": public,
+        "KNOWLEDGE_ISSUER": os.getenv("KNOWLEDGE_ISSUER")
+        or os.getenv("POLICY_ISSUER", f"http://127.0.0.1:{idp_port}/realms/policy-pilot"),
+    }
 
 
 def main():
@@ -34,10 +52,10 @@ def main():
     root = Path(env["KNOWLEDGE_DATA"])
     root.mkdir(parents=True, exist_ok=True)
     if args.action == "infra":
-        realm = json.loads((ROOT / "ops/policy/realm.json").read_text())
+        realm = json.loads((ROOT / "ops/knowledge/realm.json").read_text())
         realm["clients"][0].update(
-            redirectUris=[env["POLICY_PUBLIC_URL"] + "/auth/callback"],
-            webOrigins=[env["POLICY_PUBLIC_URL"]],
+            redirectUris=[env["KNOWLEDGE_PUBLIC_URL"] + "/auth/callback"],
+            webOrigins=[env["KNOWLEDGE_PUBLIC_URL"]],
         )
         Path(env["KNOWLEDGE_REALM"]).write_text(json.dumps(realm))
         subprocess.run(
@@ -45,10 +63,9 @@ def main():
             env=env,
             check=True,
         )
-        ready(env["POLICY_ISSUER"] + "/.well-known/openid-configuration")
+        ready(env["KNOWLEDGE_ISSUER"] + "/.well-known/openid-configuration")
         return
     if args.action == "init":
-        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], env=env, check=True)
         cmd = ["-m", "app.knowledge.index", "init"]
     elif args.action == "import":
         cmd = ["-m", "app.knowledge.index", "import", *args.args]
@@ -60,7 +77,7 @@ def main():
             "--host",
             "127.0.0.1",
             "--port",
-            "18965",
+            str(urlsplit(env["KNOWLEDGE_PUBLIC_URL"]).port or 18965),
             "--no-access-log",
         ]
     else:

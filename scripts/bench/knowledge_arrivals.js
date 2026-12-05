@@ -12,7 +12,7 @@ for (const s of ['answer', 'partial', 'clarify', 'insufficient']) statuses[s] = 
 const prompt = new Counter('prompt_tokens');
 const output = new Counter('output_tokens');
 const queries = JSON.parse(open('../../eval/fixtures/knowledge_load.json'));
-const url = 'http://127.0.0.1:18965';
+const url = __ENV.KNOWLEDGE_PUBLIC_URL || 'http://127.0.0.1:18965';
 const search = __ENV.KNOWLEDGE_PHASE === 'search';
 export const options = {
   scenarios: {employee: {executor:'constant-arrival-rate',rate:Number(__ENV.KNOWLEDGE_PER_MINUTE),

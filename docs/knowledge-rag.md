@@ -4,19 +4,19 @@ The local employee portal searches pinned GitLab Support and Reliability documen
 
 ## Run from a checkout
 
-Use Linux or WSL2 with Docker Compose, uv, Ollama and a local k6 binary. Run commands from the repository root. The app listens on 127.0.0.1. The original policy, hotel and handbook profiles keep their original URLs and data volumes.
+Use Linux or WSL2 with Docker Compose, uv, Ollama and a local k6 binary. Run commands from the repository root. The app listens on 127.0.0.1. The default local ports are 18965 (API), 18966 (OIDC), 18967 (PostgreSQL), 18969 (Elasticsearch), 18870 (encoder) and 11434 (Ollama).
 
 ```bash
 uv sync --locked --extra dev
 export KNOWLEDGE_DATA=/tmp/rag-knowledge
-export HANDBOOK_DATA=/tmp/rag-handbook-en
+export KNOWLEDGE_MODEL_DIR="$KNOWLEDGE_DATA/model"
 export ENCODER_ENV=/tmp/rag-knowledge-encoder
 uv venv "$ENCODER_ENV" --python 3.11
 uv pip install --python "$ENCODER_ENV/bin/python" --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
 uv pip install --python "$ENCODER_ENV/bin/python" 'sentence-transformers==5.1.2' 'transformers==4.57.1' httpx
-.venv/bin/python -m scripts.handbook_data weights "$HANDBOOK_DATA"
+.venv/bin/python -m scripts.knowledge_assets encoder "$KNOWLEDGE_DATA"
 .venv/bin/python -m scripts.knowledge_assets reader "$KNOWLEDGE_DATA"
-.venv/bin/python -m scripts.knowledge_sources "$KNOWLEDGE_DATA" --tokenizer "$HANDBOOK_DATA/model/tokenizer.json"
+.venv/bin/python -m scripts.knowledge_sources "$KNOWLEDGE_DATA" --tokenizer "$KNOWLEDGE_MODEL_DIR/tokenizer.json"
 ollama pull qwen2.5:latest
 .venv/bin/python -m scripts.knowledge_pilot infra
 .venv/bin/python -m scripts.knowledge_pilot init
@@ -25,7 +25,7 @@ ollama pull qwen2.5:latest
 Start the encoder in a terminal with the same environment. In another terminal import the catalog and start the API. Keep Ollama running on port 11434. Compare the reader digest and tokenizer checksum with the recorded manifest when replaying model measurements. The first-party model tag can change. The recorded run used Qwen2.5 7.6B Q4_K_M and BGE-small-en-v1.5 on four CPU threads. [Machine and model manifest](../eval/results/knowledge/release/manifest.json)
 
 ```bash
-HANDBOOK_DATA=/tmp/rag-handbook-en /tmp/rag-knowledge-encoder/bin/python -m scripts.handbook_encoder
+"$ENCODER_ENV/bin/python" -m scripts.knowledge_encoder
 ```
 
 ```bash
@@ -33,13 +33,26 @@ HANDBOOK_DATA=/tmp/rag-handbook-en /tmp/rag-knowledge-encoder/bin/python -m scri
 .venv/bin/python -m scripts.knowledge_pilot serve
 ```
 
-Open <http://127.0.0.1:18965>. Sign in as `employee` for Support or `hr` for both libraries. The fixture password is `demo-<username>-only`. The reviewer account name is inherited from the local identity fixture. Swagger is available at `/docs`. The API uses an authenticated cookie and checks the Origin on writes. [Local realm fixture](../ops/policy/realm.json)
+Open <http://127.0.0.1:18965>. Sign in as `employee` for Support or `hr` for both libraries. The fixture password is `demo-<username>-only`. The reviewer account name is inherited from the local identity fixture. Swagger is available at `/docs`. The API uses an authenticated cookie and checks the Origin on writes. [Local realm fixture](../ops/knowledge/realm.json)
+
+### Run the API image on Linux
+
+After initializing and importing the local fixture, use Linux host networking to reach the loopback backing services. Run one API on the registered callback port. The image contains the API and the outbox worker. Downloaded models and source data live outside it.
+
+```bash
+docker build -t employee-knowledge:local .
+docker run --rm --network host --user "$(id -u):$(id -g)" -v "$KNOWLEDGE_DATA:/data:ro" employee-knowledge:local
+```
+
+On Docker Desktop with host networking enabled and inference running in WSL, add `-e KNOWLEDGE_ENCODER=http://host.docker.internal:18870/embeddings -e KNOWLEDGE_OLLAMA_URL=http://host.docker.internal:11434` before the image name. To run the worker, append `python -m app.knowledge.index worker` to the Docker command.
+
+Set `DATABASE_URL`, `ELASTICSEARCH_URL`, `KNOWLEDGE_ENCODER`, `KNOWLEDGE_OLLAMA_URL`, `KNOWLEDGE_PUBLIC_URL` and `KNOWLEDGE_ISSUER` when using different hosts. The local realm uses synthetic employee accounts. Existing installations retain their identity schema and session cookies.
 
 ## Retrieval and publication
 
 - **Import.** The Git repository, full commit and file checksum identify every original. The Markdown parser retains short sections, the heading hierarchy and raw line/column offsets. The encoder sees a title and structural prefix in addition to the text. A split table or list can carry the original header or parent line into the reader. The generation digest covers the catalog and embedding revision. To add a source, add its repository, pinned commit and path to the manifest and its verified SHA-256 to the companion file. [Source list](../ops/knowledge/sources.json) · [Original-file checksums](../ops/knowledge/sources.sha256.json)
 - **Publish.** A content and model hash reuses embeddings. A PostgreSQL transaction records immutable chunk rows and a pending projection. The publisher writes a separate Elasticsearch index for each generation using no-op-detecting upserts in batches, refreshes it and checks total cardinality, chunk identity, body hash and scope against the authoritative rows before changing the active generation. A failed projection preserves the previous generation. Repeated imports still verify and project the snapshot. The measured savings concern embedding computation. [Index and outbox](../app/knowledge/index.py)
-- **Retrieve.** OIDC resolves an employee subject. Exact pgvector search and Elasticsearch BM25 receive the same document access and revision scope. The ranked IDs are resolved to canonical text in PostgreSQL. Candidate depth is 20, RRF uses the existing retrieval kernel and the reader considers the first eight chunks. Exact vector search at 306 chunks keeps ranking experiments reproducible. ANN tuning calls for a larger measured collection. [Query path](../app/knowledge/service.py) · [pgvector](https://github.com/pgvector/pgvector)
+- **Retrieve.** OIDC resolves an employee subject. Exact pgvector search and Elasticsearch BM25 receive the same document access and revision scope. The ranked IDs are resolved to canonical text in PostgreSQL. Candidate depth is 20, RRF sums the reciprocal ranks from both lists with k=60 and the reader considers the first eight chunks. Exact vector search at 306 chunks keeps ranking experiments reproducible. ANN tuning calls for a larger measured collection. [Query path](../app/knowledge/service.py) · [pgvector](https://github.com/pgvector/pgvector)
 - **Answer.** The Qwen tokenizer budgets up to 2,000 evidence tokens. The reader selects numbered source spans through a JSON schema. The API returns verbatim lines, a disposition, model token use and an owner-scoped receipt. The bounded candidate can perform two separate searches and reader calls on an explicitly compound question, each with 995 evidence tokens. On a single question it can make one follow-up search only after a partial answer identifies missing evidence. A follow-up can consume a second context window. [Reader implementation](../app/knowledge/service.py)
 - **Reauthorize.** The service records every chunk sent to the reader. It locks the authority record while handing input to Ollama and releases it after the first streamed model frame. A change that commits during subsequent generation is checked again before the receipt is written. Reopening an answer or source checks current eligibility. This protocol can delay revocation during model admission. It cannot retract text already delivered to a client. [Authorization rehearsal](../eval/results/knowledge/release/drills.json)
 
@@ -68,6 +81,7 @@ run scripts.knowledge_eval reader dev --arms dense bm25 bm25-ce dense+1 gold emp
 run scripts.knowledge_eval rank holdout --out "$OUT/holdout-rank.jsonl"
 run scripts.knowledge_eval reader holdout --arms dense dense+1 gold empty --out "$OUT/holdout-reader.jsonl"
 run scripts.knowledge_results blind "$OUT"
+# Complete the blind review and save blind/review.json before aggregating.
 run scripts.knowledge_results summary "$OUT"
 ```
 
@@ -103,7 +117,7 @@ A reproducibility check found that term filtering within a shared Elasticsearch 
 
 Archived outputs support exact rescoring. Fresh local inference can select different lines even with the recorded seed and temperature. A single authoring and evaluation team and a sequential baseline-then-candidate load schedule limit generalization.
 
-The prior English handbook used different documents and labels. Its offline replay remains available through `.venv/bin/python -B -m scripts.handbook_results`. All deltas above compare new-service arms on identical questions. Business value here is the ability to verify a cross-team handoff, retract stale evidence and measure failures with a reproducible workload. The project has no measured workplace adoption or employee time savings.
+The earlier handbook used different documents and labels. Its replay commands are in the [frozen checkout](../README.md#evidence). All deltas above compare new-service arms on identical questions. Business value here is the ability to verify a cross-team handoff, retract stale evidence and measure failures with a reproducible workload. The project has no measured workplace adoption or employee time savings.
 
 | Engineering result | English résumé bullet | Likely interview follow-up |
 |---|---|---|
@@ -134,4 +148,6 @@ For ordinary questions the bounded-to-single-pass ratios of median per-round p95
 
 The 27 retained windows comprise 135 measured minutes. A lexical-isolation check ran between completed search windows. The interrupted preliminary windows are excluded. The bounded arm was timed after verifying that a follow-up search can reuse the authorization transaction's database connection with a pool size of one. That regression uses real PostgreSQL and retrieval with a deterministic reader stub to trigger a follow-up. The quality and load experiments use the real Ollama reader. [Publication, access and single-connection drills](../eval/results/knowledge/release/drills.json)
 
-The final repository regression run passed **434 tests** with real PostgreSQL and the legacy IK-enabled Elasticsearch test dependency. Chromium verified OIDC sign-in, the employee answer page, the source line and the pinned link to the complete file. The wheel also loaded the employee API and page with the repository's scripts hidden. [Browser checks](../eval/results/knowledge/release/browser.json)
+Run the current PostgreSQL-backed suite with `TEST_DATABASE_URL="$DATABASE_URL" .venv/bin/python -m pytest -q` after setting the connection to a disposable database. To replay the browser, run `uv run --with playwright python -m playwright install chromium`, then `uv run --with playwright python -m scripts.knowledge_browser --out "$OUT/browser.json"` with the fixture API running.
+
+The archived pre-cutover regression run passed **434 tests** with real PostgreSQL and the legacy IK-enabled Elasticsearch test dependency. Chromium verified OIDC sign-in, the employee answer page, the source line and the pinned link to the complete file. The wheel also loaded the employee API and page with the repository's scripts hidden. [Browser checks](../eval/results/knowledge/release/browser.json)
