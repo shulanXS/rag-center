@@ -74,13 +74,17 @@ async def login():
         }
     )
     response = RedirectResponse(BASE + "/auth?" + query)
-    cookie(response, "policy_login", state, 300)
+    cookie(response, "knowledge_login", state, 300)
     return response
 
 
 @router.get("/callback")
 async def callback(request: Request, state: str, code: str):
-    if not secrets.compare_digest(state.encode(), request.cookies.get("policy_login", "").encode()):
+    # Honor an authorization flow started immediately before the cutover.
+    if not state or not any(
+        secrets.compare_digest(state.encode(), request.cookies.get(name, "").encode())
+        for name in ("knowledge_login", "policy_login")
+    ):
         raise HTTPException(401)
     async with transaction() as db:
         pending = await one(
@@ -138,9 +142,13 @@ async def callback(request: Request, state: str, code: str):
             (digest(session), claims["sub"]),
         )
     response = RedirectResponse("/", status_code=303)
-    response.delete_cookie("policy_login")
-    cookie(response, "policy_session", session, 28800)
+    response.delete_cookie("knowledge_login")
+    cookie(response, "knowledge_session", session, 28800)
     return response
+
+
+def session_token(request: Request):
+    return request.cookies.get("knowledge_session") or request.cookies.get("policy_session", "")
 
 
 async def principal(request: Request, scope="retrieve"):
@@ -169,7 +177,7 @@ async def principal(request: Request, scope="retrieve"):
             db,
             """SELECT e.* FROM policy.session s JOIN policy.employee e ON e.subject=s.subject
                     WHERE s.digest=%s AND s.expires_at>now() AND e.active""",
-            (digest(request.cookies.get("policy_session", "")),),
+            (digest(session_token(request)),),
         )
         if not row:
             raise HTTPException(401)
@@ -182,10 +190,15 @@ async def principal(request: Request, scope="retrieve"):
 async def logout(request: Request):
     await principal(request)
     async with transaction() as db:
+        # Browsers can still present both names for up to one pre-cutover session lifetime.
+        tokens = [
+            request.cookies[name]
+            for name in ("knowledge_session", "policy_session")
+            if name in request.cookies
+        ]
         await db.execute(
-            "DELETE FROM policy.session WHERE digest=%s",
-            (digest(request.cookies.get("policy_session", "")),),
+            "DELETE FROM policy.session WHERE digest=ANY(%s)", ([digest(t) for t in tokens],)
         )
     response = RedirectResponse("/", status_code=303)
-    response.delete_cookie("policy_session")
+    response.delete_cookie("knowledge_session")
     return response

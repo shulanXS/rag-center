@@ -52,12 +52,12 @@ def main():
                 if out.exists():
                     raise FileExistsError(out)
                 with closing(login("hr")) as client:
-                    token = client.cookies.get("policy_session")
+                    token = client.cookies.get("knowledge_session")
                     if not token:
                         raise RuntimeError("No employee session")
                     env = dict(
                         os.environ,
-                        KNOWLEDGE_SESSION="policy_session=" + token,
+                        KNOWLEDGE_SESSION="knowledge_session=" + token,
                         KNOWLEDGE_PHASE=phase,
                         KNOWLEDGE_MODE=a.mode,
                         KNOWLEDGE_SUPPLEMENT=str(int(a.supplement)),

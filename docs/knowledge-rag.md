@@ -46,7 +46,7 @@ docker run --rm --network host --user "$(id -u):$(id -g)" -v "$KNOWLEDGE_DATA:/d
 
 On Docker Desktop with host networking enabled and inference running in WSL, add `-e KNOWLEDGE_ENCODER=http://host.docker.internal:18870/embeddings -e KNOWLEDGE_OLLAMA_URL=http://host.docker.internal:11434` before the image name. To run the worker, append `python -m app.knowledge.index worker` to the Docker command.
 
-Set `DATABASE_URL`, `ELASTICSEARCH_URL`, `KNOWLEDGE_ENCODER`, `KNOWLEDGE_OLLAMA_URL`, `KNOWLEDGE_PUBLIC_URL` and `KNOWLEDGE_ISSUER` when using different hosts. The local realm uses synthetic employee accounts. Existing installations retain their identity schema and session cookies.
+Set `DATABASE_URL`, `ELASTICSEARCH_URL`, `KNOWLEDGE_ENCODER`, `KNOWLEDGE_OLLAMA_URL`, `KNOWLEDGE_PUBLIC_URL` and `KNOWLEDGE_ISSUER` when using different hosts. The local realm uses synthetic employee accounts. The API accepts unexpired pre-cutover sessions. New logins use a service-specific cookie, allowing both local portals to retain their own browser session.
 
 ## Retrieval and publication
 
