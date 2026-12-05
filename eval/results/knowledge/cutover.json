@@ -20,7 +20,7 @@
       "rrf": 48
     }
   },
-  "tests_with_postgresql": 9,
+  "tests_with_postgresql": 10,
   "browser": {
     "pinned_full_document_link": true,
     "browser": "159.0.8154.6",
@@ -31,7 +31,7 @@
     "source_fragment": "L18"
   },
   "image": {
-    "id": "sha256:256a0483bd4082271633c305c6052cca72a17e3bfffb8d13c20e47d77b6342a1",
+    "id": "sha256:0f02685d2c73896659a63e89f87167611d7d7b9c45a012c007f9b876bc958b30",
     "oidc_login": true,
     "default_answer": "feedback",
     "owner_history_status": 200,
@@ -88,5 +88,33 @@
     "reader": "deterministic fixture to request a second retrieval",
     "reader_calls": 2
   },
-  "archived_summary_recomputed_identically": true
+  "archived_summary_recomputed_identically": true,
+  "verified_code_revision": "f23775ddcab701c91e0f79b6ad23e5adc52efc2c",
+  "pre_cutover_session": {
+    "identity": 200,
+    "existing_answer": 200,
+    "cited_source": 200
+  },
+  "coexisting_portal_sessions": {
+    "both_signed_in": [
+      200,
+      200
+    ],
+    "after_knowledge_logout": [
+      200,
+      401
+    ],
+    "browser": "159.0.8154.6",
+    "portal_order": [
+      "hotel",
+      "knowledge"
+    ]
+  },
+  "post_cutover_k6_smoke": {
+    "duration": "30s",
+    "offered_per_minute": 6,
+    "completed": 4,
+    "failed": 0,
+    "dropped": 0
+  }
 }
