@@ -1,0 +1,281 @@
+[
+  {
+    "id": "survey-delay",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "answer",
+      "items": [
+        {
+          "topic": "satisfaction survey timing after ticket marked solved",
+          "status": "supported",
+          "conclusion": "A satisfaction survey is automatically sent to the customer 24 hours after a ticket is marked as solved.",
+          "citations": [
+            {
+              "chunk": "1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2",
+              "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+              "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+              "line": 10,
+              "start": 0,
+              "end": 72,
+              "quote": "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+              "evidence_id": "1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2:10:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 10,
+                "start": 0,
+                "end": 72
+              },
+              "url": "/api/sources/1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2"
+            },
+            {
+              "chunk": "1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2",
+              "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+              "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+              "line": 11,
+              "start": 0,
+              "end": 35,
+              "quote": "automatically sent to the customer.",
+              "evidence_id": "1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2:11:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 11,
+                "start": 0,
+                "end": 35
+              },
+              "url": "/api/sources/1878b94e2f1d7e3600ab003297afd61dd6970a8d72d7a346303ea318c9d08ef2"
+            }
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2142,
+          "completion_tokens": 52,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "feedback-tag",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "answer",
+      "items": [
+        {
+          "topic": "Zendesk tag for customer feedback",
+          "status": "supported",
+          "conclusion": "Tag the ticket with the `feedback` tag. This applies in all cases, and for product feedback specifically, tag the ticket with the `feedback` tag prior to closing it.",
+          "citations": [
+            {
+              "chunk": "67e1433744eb2111777d738483f1fe0b172354845f1776794149187301f7784c",
+              "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+              "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+              "line": 18,
+              "start": 0,
+              "end": 220,
+              "quote": "In all cases, tag the ticket with the `feedback` tag. We may build a separate feedback channel, but until then, simply mark the Zendesk tickets for review. Our community team and support managers will work through these.",
+              "evidence_id": "67e1433744eb2111777d738483f1fe0b172354845f1776794149187301f7784c:18:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 18,
+                "start": 0,
+                "end": 220
+              },
+              "url": "/api/sources/67e1433744eb2111777d738483f1fe0b172354845f1776794149187301f7784c"
+            },
+            {
+              "chunk": "1e58166c36993771e23e4882b5addf5bbb19ef242c8db405d26dfb2004a5315e",
+              "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+              "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+              "line": 62,
+              "start": 0,
+              "end": 477,
+              "quote": "There may be cases where a customer will open a ticket to convey feedback on our products. When these tickets come in, post the feedback in the #product (or other appropriate) slack channel as well as a link to the ticket. Let the customer know that the feedback has been passed on to the product team. It may also be useful to ask if they have any other questions or feedback that they would like to convey. Prior to closing the ticket, tag the ticket with the `feedback` tag.",
+              "evidence_id": "1e58166c36993771e23e4882b5addf5bbb19ef242c8db405d26dfb2004a5315e:62:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 62,
+                "start": 0,
+                "end": 477
+              },
+              "url": "/api/sources/1e58166c36993771e23e4882b5addf5bbb19ef242c8db405d26dfb2004a5315e"
+            }
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2148,
+          "completion_tokens": 66,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "network-pool",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "answer",
+      "items": [
+        {
+          "topic": "default max_connections limit in httpx connection pool",
+          "status": "supported",
+          "conclusion": "The default for `max_connections` (maximum number of allowable connections in the pool) is 100.",
+          "citations": [
+            {
+              "chunk": "913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7",
+              "document": "httpx/resource-limits",
+              "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+              "line": 7,
+              "start": 0,
+              "end": 86,
+              "quote": "- `max_connections`, maximum number of allowable connections, or `None` for no limits.",
+              "evidence_id": "913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7:7:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 7,
+                "start": 0,
+                "end": 86
+              },
+              "url": "/api/sources/913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7"
+            },
+            {
+              "chunk": "913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7",
+              "document": "httpx/resource-limits",
+              "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+              "line": 8,
+              "start": 0,
+              "end": 13,
+              "quote": "(Default 100)",
+              "evidence_id": "913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7:8:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 8,
+                "start": 0,
+                "end": 13
+              },
+              "url": "/api/sources/913206e6bd4fedfa8962d59b6a744a8fd090588077edcdfd62189ef2b499eed7"
+            }
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2075,
+          "completion_tokens": 55,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "text-encoding",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "answer",
+      "items": [
+        {
+          "topic": "HTTPX str request body character encoding",
+          "status": "supported",
+          "conclusion": "HTTPX uses `utf-8` for encoding `str` request bodies. When using `content=<str>`, the request body is encoded to `utf-8` before being sent. This differs from Requests, which uses `latin1`. For an explicit encoding, pass encoded bytes, e.g. `content=<str>.encode(\"latin1\")`.",
+          "citations": [
+            {
+              "chunk": "f6b5360359c887f9f1fcce54d532dea6445b0228555604451dc4491f8f8c0ad9",
+              "document": "httpx/compatibility",
+              "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+              "line": 95,
+              "start": 0,
+              "end": 692,
+              "quote": "HTTPX uses `utf-8` for encoding `str` request bodies. For example, when using `content=<str>` the request body will be encoded to `utf-8` before being sent over the wire. This differs from Requests which uses `latin1`. If you need an explicit encoding, pass encoded bytes explicitly, e.g. `content=<str>.encode(\"latin1\")`. For response bodies, assuming the server didn't send an explicit encoding then HTTPX will do its best to figure out an appropriate encoding. HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`. Fallback to that or any content with less than 32 octets will be decoded using `utf-8` with the `error=\"replace\"` decoder strategy.",
+              "evidence_id": "f6b5360359c887f9f1fcce54d532dea6445b0228555604451dc4491f8f8c0ad9:95:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 95,
+                "start": 0,
+                "end": 692
+              },
+              "url": "/api/sources/f6b5360359c887f9f1fcce54d532dea6445b0228555604451dc4491f8f8c0ad9"
+            }
+          ]
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2066,
+          "completion_tokens": 105,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "on-call-now",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Who is personally on call for the next 15 minutes, according to the live shift roster?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2086,
+          "completion_tokens": 31,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  {
+    "id": "live-balance",
+    "sources_match": true,
+    "answer": {
+      "http": 200,
+      "receipt": true,
+      "detail": null,
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What is the exact current balance on my individual travel card as of this minute?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "model_usage": [
+        {
+          "model": "deepseek-flash",
+          "prompt_tokens": 2123,
+          "completion_tokens": 26,
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "source_commit": "b42ce47d64d0481d0916c8bc7b16e1e60274a5fc",
+  "checkout_clean_after_run": true,
+  "installation": "uv sync --locked --python 3.11 --extra dev, empty virtual environment",
+  "runtime": {
+    "reader": "DeepSeek API",
+    "models_returned": [
+      "deepseek-flash"
+    ],
+    "reader_tokenizer_sha256": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)"
+  },
+  "fresh_import": {
+    "documents": 35,
+    "chunks": 397,
+    "embeddings_computed": 397,
+    "generation": "465a09f5e1b2583ea8865bf6c420b1cf61b3821ff7e393cf6955dfe0ae65107b",
+    "database_and_index": "new, isolated"
+  },
+  "reused": "Running PostgreSQL, Elasticsearch, OIDC realm, CPU encoder, local package cache and configured DeepSeek credential.",
+  "pytest": {
+    "passed": 70,
+    "skipped": 0
+  },
+  "login_and_authorization": "smoke.json",
+  "quality_files": [
+    "after-handoff.json",
+    "questions.json"
+  ],
+  "load_metrics": "load/answers-6pm-1.json",
+  "load_receipts": "load/answers-6pm-1.jsonl"
+}

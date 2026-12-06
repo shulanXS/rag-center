@@ -89,7 +89,9 @@ To stop the demo, interrupt the API and encoder in their terminals. From the set
 
 ## Reader acceptance
 
-The final DeepSeek reader passed the handoff regression **8/8** after the initial API implementation missed the initiating role in all eight trials. Both DeepSeek versions passed **6/6** fresh smoke questions. The final five-minute run at six scheduled arrivals per minute recorded **30 completed, zero failed, zero dropped**, with a **2.68 s P95** for submitting an answer and reopening its receipt. These numbers apply to this fixture and run.
+The final DeepSeek reader passed the handoff regression **8/8** after the initial API implementation missed the initiating role in all eight trials. Both DeepSeek versions passed **6/6** fresh smoke questions. The final five-minute run at six scheduled arrivals per minute recorded **30 completed, zero failed, zero dropped**, with a **2.68 s P95** for submitting an answer and reopening its receipt. A separate clean clone rebuilt all 397 embeddings and repeated the same checks. Its five-minute window completed 30/30 with zero drops and a 2.13 s P95. [Clean-checkout run](eval/results/knowledge/deepseek/clean-checkout/run.json)
+
+These numbers apply to this fixture and the recorded windows.
 
 The handoff regression checks both participants’ actions and citations. Six fresh questions exercise supported facts and abstentions. The runner uses ordinary OIDC sessions, verifies citations against the original spans and reopens each receipt.
 

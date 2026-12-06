@@ -22,4 +22,8 @@ jobs:
       - run: uv sync --locked --extra dev --python 3.12
       - run: uv run --no-sync python -m app.knowledge.index init
       - run: uv run --no-sync pytest -q
+      - name: Verify the committed DeepSeek acceptance evidence offline
+        run: |
+          uv run --no-sync python -m scripts.knowledge_deepseek_check verify --out eval/results/knowledge/deepseek/accepted --require-load
+          uv run --no-sync python -m scripts.knowledge_deepseek_check verify --out eval/results/knowledge/deepseek/clean-checkout --require-load
       - run: docker build -t knowledge-ci .

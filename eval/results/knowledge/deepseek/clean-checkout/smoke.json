@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "answer_status": "answer",
+  "receipt_matches": true,
+  "other_employee_receipt_status": 404,
+  "verified_citations": [
+    {
+      "document": "httpx/resource-limits",
+      "locator": {
+        "kind": "markdown",
+        "line": 7,
+        "start": 0,
+        "end": 86
+      },
+      "other_employee_source_status": 404
+    },
+    {
+      "document": "httpx/resource-limits",
+      "locator": {
+        "kind": "markdown",
+        "line": 8,
+        "start": 0,
+        "end": 13
+      },
+      "other_employee_source_status": 404
+    }
+  ],
+  "expected_fact_supported": true
+}
