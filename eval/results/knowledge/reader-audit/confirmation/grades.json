@@ -1,0 +1,182 @@
+{
+  "f422dbfa4191": {
+    "pass": true,
+    "reason": "Each operational fact is supported by its item's quotation."
+  },
+  "07c32891b3f4": {
+    "pass": false,
+    "reason": "Declined Never restart policy outcome."
+  },
+  "1bf22af29a0e": {
+    "pass": true,
+    "reason": "Names the missing restart count for this pod and period."
+  },
+  "b134fed17cbd": {
+    "pass": false,
+    "reason": "Both requested facts appear; a duplicate third item adds audience/organization guidance its own two quotations do not establish."
+  },
+  "87b9ca27a6fb": {
+    "pass": false,
+    "reason": "Proofreader missing; cited GitLab lines do not give acronym timing."
+  },
+  "990156734f69": {
+    "pass": false,
+    "reason": "Declines the startup gating condition."
+  },
+  "40e95c548f7a": {
+    "pass": true,
+    "reason": "Directly supported subject\u2013verb placement."
+  },
+  "9e774d5d15c0": {
+    "pass": false,
+    "reason": "Does not provide the passive-voice exception."
+  },
+  "564dd7985476": {
+    "pass": true,
+    "reason": "Identifies the missing unpublished caption URL."
+  },
+  "ec5657fc4296": {
+    "pass": false,
+    "reason": "Answers the ordering and declares the same question missing."
+  },
+  "1eb68d00f803": {
+    "pass": false,
+    "reason": "Declined Never restart policy outcome."
+  },
+  "be729e5c76d6": {
+    "pass": false,
+    "reason": "Voice rule missing."
+  },
+  "84afb9225358": {
+    "pass": true,
+    "reason": "Exact status field supported."
+  },
+  "bc2fc8a33e33": {
+    "pass": true,
+    "reason": "Captions for audiovisual training supported."
+  },
+  "557beaebaffb": {
+    "pass": true,
+    "reason": "Both init ordering and startup-probe recommendation supported."
+  },
+  "e5290483aa0e": {
+    "pass": false,
+    "reason": "Both requested facts declined."
+  },
+  "e8cca61ed3ea": {
+    "pass": false,
+    "reason": "Both requested facts declined."
+  },
+  "abb264b9253d": {
+    "pass": false,
+    "reason": "Declines the startup gating condition."
+  },
+  "2647e3e54bfa": {
+    "pass": false,
+    "reason": "Available acronym rule missing. Off-topic GitLab citations do not support the purported second item."
+  },
+  "831d3fa089d9": {
+    "pass": true,
+    "reason": "Source explicitly denies dependency on readiness."
+  },
+  "168e1982a583": {
+    "pass": true,
+    "reason": "Transcript for audio-only content supported."
+  },
+  "cab8f141a162": {
+    "pass": false,
+    "reason": "An MR heading fails to name the missing approver."
+  },
+  "83a0fc995a34": {
+    "pass": false,
+    "reason": "Correct lifecycle plus invented missing startup topic."
+  },
+  "7c419dd3a9dd": {
+    "pass": false,
+    "reason": "Declined answerable one-idea rule."
+  },
+  "615042c556c7": {
+    "pass": true,
+    "reason": "Liveness supported and the live probe result correctly left unknown."
+  },
+  "5c9cb76faae7": {
+    "pass": false,
+    "reason": "Only addresses link text, not the main-point position."
+  },
+  "41ec7bc8276a": {
+    "pass": true,
+    "reason": "Decorative-image exception supported."
+  },
+  "63a092e1745f": {
+    "pass": true,
+    "reason": "Names exact missing deployment version and region."
+  },
+  "406ace495c71": {
+    "pass": true,
+    "reason": "Only one decision, with direct evidence that preceding init must succeed."
+  },
+  "fe78101f3558": {
+    "pass": true,
+    "reason": "Descriptive destination link backed by WAI and unknown internal page identified."
+  },
+  "5de346c15d5b": {
+    "pass": true,
+    "reason": "Correctly names missing approval identity."
+  },
+  "03f10e602956": {
+    "pass": false,
+    "reason": "Omitted regular init-container probe restriction."
+  },
+  "533d5b511572": {
+    "pass": true,
+    "reason": "Identifies missing live west-region billing version."
+  },
+  "cc299c199b5c": {
+    "pass": false,
+    "reason": "Declines the available main-point rule."
+  },
+  "1d34d4b5d6dc": {
+    "pass": true,
+    "reason": "Main-point-first rule supported."
+  },
+  "eb0e33fe881e": {
+    "pass": false,
+    "reason": "Declines the available main-point rule."
+  },
+  "22ca008160f5": {
+    "pass": true,
+    "reason": "Init-only utilities supported."
+  },
+  "72a4f3d4f334": {
+    "pass": false,
+    "reason": "Supported liveness answer plus fabricated missing item."
+  },
+  "f03a82018470": {
+    "pass": false,
+    "reason": "Runbook heading does not identify missing restart count."
+  },
+  "d0bb4f19f5d7": {
+    "pass": true,
+    "reason": "Source establishes status field and absence of readiness prerequisite."
+  },
+  "3c16ec892cd9": {
+    "pass": false,
+    "reason": "Declined one-idea rule."
+  },
+  "798a87914394": {
+    "pass": false,
+    "reason": "Declined passive-voice exception."
+  },
+  "e989c254f731": {
+    "pass": true,
+    "reason": "Precisely identifies unavailable caption file URL."
+  },
+  "34efe08e2fce": {
+    "pass": false,
+    "reason": "Only addresses link text, not main point."
+  },
+  "7c3e78fdbf56": {
+    "pass": true,
+    "reason": "Required date format explicitly sourced."
+  }
+}

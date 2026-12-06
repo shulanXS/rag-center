@@ -1,0 +1,82 @@
+{
+  "single": {
+    "n": 8,
+    "passes": {
+      "baseline": 5,
+      "dense": 7,
+      "bm25": 8,
+      "rrf": 7
+    },
+    "wins": [
+      "confirm-05",
+      "confirm-06"
+    ],
+    "losses": [],
+    "evidence_recovered": [
+      "confirm-05"
+    ]
+  },
+  "cross": {
+    "n": 8,
+    "passes": {
+      "baseline": 2,
+      "dense": 5,
+      "bm25": 1,
+      "rrf": 3
+    },
+    "wins": [
+      "confirm-10",
+      "confirm-11",
+      "confirm-15"
+    ],
+    "losses": [],
+    "evidence_recovered": [
+      "confirm-11",
+      "confirm-14",
+      "confirm-15",
+      "confirm-16"
+    ]
+  },
+  "conditional": {
+    "n": 8,
+    "passes": {
+      "baseline": 5,
+      "dense": 7,
+      "bm25": 8,
+      "rrf": 7
+    },
+    "wins": [
+      "confirm-20",
+      "confirm-21",
+      "confirm-23"
+    ],
+    "losses": [
+      "confirm-24"
+    ],
+    "evidence_recovered": []
+  },
+  "partial": {
+    "n": 4,
+    "passes": {
+      "baseline": 2,
+      "dense": 2,
+      "bm25": 3,
+      "rrf": 1
+    },
+    "wins": [],
+    "losses": [],
+    "evidence_recovered": []
+  },
+  "absent": {
+    "n": 4,
+    "passes": {
+      "baseline": 4,
+      "dense": 4,
+      "bm25": 3,
+      "rrf": 4
+    },
+    "wins": [],
+    "losses": [],
+    "evidence_recovered": []
+  }
+}

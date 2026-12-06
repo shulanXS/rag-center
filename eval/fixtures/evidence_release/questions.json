@@ -1,0 +1,688 @@
+{
+  "facts": {
+    "connect": [
+      "curl/connect-timeout",
+      "L5",
+      "only limits the connection phase",
+      "If curl connects before the deadline the transfer may continue."
+    ],
+    "handshake": [
+      "curl/connect-timeout",
+      "L9",
+      "DNS lookup",
+      "The connection phase includes DNS resolution and the requested TCP, TLS or QUIC handshakes."
+    ],
+    "decimal": [
+      "curl/connect-timeout",
+      "L7",
+      "using a dot",
+      "Use a decimal point for a fractional connection timeout."
+    ],
+    "each": [
+      "curl/max-time",
+      "L5",
+      "each transfer",
+      "--max-time caps an individual transfer in seconds."
+    ],
+    "reset": [
+      "curl/max-time",
+      "L7",
+      "counter is reset",
+      "The per-transfer maximum resets on each retry."
+    ],
+    "retrytimer": [
+      "curl/retry-max-time",
+      "L5",
+      "may take longer",
+      "A retry that starts before the retry deadline may finish after it."
+    ],
+    "retryzero": [
+      "curl/retry-max-time",
+      "L5",
+      "zero to not timeout",
+      "Zero disables the retry time limit."
+    ],
+    "attempts": [
+      "curl/retry",
+      "L5",
+      "no retries (which is the default)",
+      "curl makes no retries by default."
+    ],
+    "transient": [
+      "curl/retry",
+      "L5",
+      "HTTP 408, 429",
+      "HTTP 429 qualifies as a transient error for a configured curl retry."
+    ],
+    "backoff": [
+      "curl/retry",
+      "L7",
+      "10 minutes",
+      "curl initially waits one second and doubles the delay up to ten minutes."
+    ],
+    "retryafter": [
+      "curl/retry",
+      "L9",
+      "Retry-After",
+      "curl respects Retry-After when deciding when to retry."
+    ],
+    "delayzero": [
+      "curl/retry-delay",
+      "L5",
+      "delay to zero",
+      "A zero --retry-delay restores the default backoff algorithm."
+    ],
+    "delay": [
+      "curl/retry-delay",
+      "L5",
+      "if --retry is also used",
+      "--retry-delay sets a fixed wait between retries and requires --retry to be useful."
+    ],
+    "follow": [
+      "curl/location",
+      "L5",
+      "redo the request",
+      "--location follows a Location header on a 3xx response."
+    ],
+    "redirectlimit": [
+      "curl/max-redirs",
+      "L5",
+      "50 redirects",
+      "With --location the default redirect cap is 50."
+    ],
+    "unlimited": [
+      "curl/max-redirs",
+      "L5",
+      "-1",
+      "--max-redirs -1 removes the redirect count limit."
+    ],
+    "post": [
+      "curl/location",
+      "L11",
+      "301, 302, or 303",
+      "With --location, curl normally changes POST to GET for 301, 302 or 303."
+    ],
+    "preserve": [
+      "curl/location",
+      "L11",
+      "same unmodified method",
+      "For a 307 redirect curl normally repeats the original HTTP method."
+    ],
+    "wild": [
+      "curl/noproxy",
+      "L5",
+      "matches all hosts",
+      "A single asterisk in --noproxy exempts every host from proxy use."
+    ],
+    "domain": [
+      "curl/noproxy",
+      "L5",
+      "but not",
+      "local.com matches its subdomains but does not match www.notlocal.com."
+    ],
+    "cidr": [
+      "curl/noproxy",
+      "L9",
+      "CIDR notation",
+      "--noproxy accepts CIDR notation for IP network exclusions."
+    ],
+    "inactivity": [
+      "httpx/timeouts",
+      "L5",
+      "5 seconds of network inactivity",
+      "By default five seconds of network inactivity raises TimeoutException."
+    ],
+    "oneoff": [
+      "httpx/timeouts",
+      "L24",
+      "timeout=None",
+      "Set timeout=None on that individual HTTPX request."
+    ],
+    "clienttime": [
+      "httpx/timeouts",
+      "L33",
+      "default for requests",
+      "A client-level timeout becomes the default for requests made by that client."
+    ],
+    "poolwait": [
+      "httpx/timeouts",
+      "L54",
+      "PoolTimeout",
+      "Waiting too long for a connection from the pool raises PoolTimeout."
+    ],
+    "readwait": [
+      "httpx/timeouts",
+      "L50",
+      "ReadTimeout",
+      "If the next chunk of the response body is not received in time HTTPX raises ReadTimeout."
+    ],
+    "connecterr": [
+      "httpx/timeouts",
+      "L48",
+      "ConnectTimeout",
+      "Failing to establish the socket connection in time raises ConnectTimeout."
+    ],
+    "clientlimit": [
+      "httpx/resource-limits",
+      "L3",
+      "limits",
+      "Configure the pool through the client's limits argument with an httpx.Limits instance."
+    ],
+    "expiry": [
+      "httpx/resource-limits",
+      "L9",
+      "Default 5",
+      "Idle keep-alive connections expire after five seconds by default."
+    ],
+    "openlimit": [
+      "httpx/resource-limits",
+      "L8",
+      "Default 100",
+      "The default maximum number of connections is 100."
+    ],
+    "keep": [
+      "httpx/resource-limits",
+      "L6",
+      "Defaults 20",
+      "The default maximum number of keep-alive connections is 20."
+    ],
+    "env": [
+      "httpx/environment_variables",
+      "L5",
+      "trust_env",
+      "HTTPX reads environment variables by default; trust_env=False ignores them."
+    ],
+    "noproxy": [
+      "httpx/environment_variables",
+      "L42",
+      "disables the proxy",
+      "HTTPX uses NO_PROXY to bypass the proxy for specific URLs."
+    ],
+    "allproxy": [
+      "httpx/environment_variables",
+      "L25",
+      "all requests",
+      "ALL_PROXY supplies the proxy for all requests."
+    ],
+    "defaultredirect": [
+      "httpx/compatibility",
+      "L11",
+      "not follow redirects",
+      "HTTPX does not follow redirects by default."
+    ],
+    "enable": [
+      "httpx/compatibility",
+      "L24",
+      "follow_redirects=True",
+      "Create httpx.Client(follow_redirects=True) to follow redirects by default on that client."
+    ],
+    "next": [
+      "httpx/compatibility",
+      "L59",
+      "response.next_request",
+      "Use response.next_request to obtain the next redirect request."
+    ],
+    "filemode": [
+      "httpx/compatibility",
+      "L91",
+      "binary mode",
+      "Open upload files in binary mode."
+    ],
+    "urlobj": [
+      "httpx/compatibility",
+      "L45",
+      "str(response.url)",
+      "Use str(response.url) to obtain a string."
+    ]
+  },
+  "cases": [
+    {
+      "id": "release-01",
+      "kind": "single",
+      "actor": "employee",
+      "question": "For curl's connection deadline, which steps have to finish before the connection counts as established?",
+      "facts": [
+        "handshake"
+      ]
+    },
+    {
+      "id": "release-02",
+      "kind": "single",
+      "actor": "employee",
+      "question": "If retries are enabled, how does curl ordinarily space repeated attempts when the server gives no timing instructions?",
+      "facts": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "release-03",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Which response header tells a retrying curl client when to try again?",
+      "facts": [
+        "retryafter"
+      ]
+    },
+    {
+      "id": "release-04",
+      "kind": "single",
+      "actor": "employee",
+      "question": "How many redirects can a curl transfer follow by default once location following is enabled?",
+      "facts": [
+        "redirectlimit"
+      ]
+    },
+    {
+      "id": "release-05",
+      "kind": "single",
+      "actor": "employee",
+      "question": "How do I express a whole IP subnet as a curl no-proxy entry?",
+      "facts": [
+        "cidr"
+      ]
+    },
+    {
+      "id": "release-06",
+      "kind": "single",
+      "actor": "employee",
+      "question": "How can I bypass the curl proxy for every hostname with one --noproxy value?",
+      "facts": [
+        "wild"
+      ]
+    },
+    {
+      "id": "release-07",
+      "kind": "single",
+      "actor": "hr",
+      "question": "What inactivity interval does HTTPX enforce by default, and what exception does it raise?",
+      "facts": [
+        "inactivity"
+      ]
+    },
+    {
+      "id": "release-08",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which HTTPX exception should a worker expect when it waits too long to borrow a pooled connection?",
+      "facts": [
+        "poolwait"
+      ]
+    },
+    {
+      "id": "release-09",
+      "kind": "single",
+      "actor": "hr",
+      "question": "How long does HTTPX retain an idle keep-alive connection by default?",
+      "facts": [
+        "expiry"
+      ]
+    },
+    {
+      "id": "release-10",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which HTTPX response attribute gives me the next request in a redirect chain?",
+      "facts": [
+        "next"
+      ]
+    },
+    {
+      "id": "release-11",
+      "kind": "single",
+      "actor": "hr",
+      "question": "In what mode should our Python worker open a file before uploading it with HTTPX?",
+      "facts": [
+        "filemode"
+      ]
+    },
+    {
+      "id": "release-12",
+      "kind": "single",
+      "actor": "hr",
+      "question": "How do I get a plain string from the URL attached to an HTTPX response?",
+      "facts": [
+        "urlobj"
+      ]
+    },
+    {
+      "id": "release-13",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For a curl job, does a connection deadline end a transfer that has already connected, and which option caps the whole transfer?",
+      "facts": [
+        "connect",
+        "each"
+      ]
+    },
+    {
+      "id": "release-14",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "Our curl transfer retries near its time limit. Does its per-transfer timer restart, and can an attempt that began before the retry deadline finish after it?",
+      "facts": [
+        "reset",
+        "retrytimer"
+      ]
+    },
+    {
+      "id": "release-15",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "What is curl's ordinary retry backoff schedule, and how do we return to that schedule after configuring a fixed delay?",
+      "facts": [
+        "backoff",
+        "delayzero"
+      ]
+    },
+    {
+      "id": "release-16",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "Does curl retry at all with default settings, and when does specifying a fixed retry delay take effect?",
+      "facts": [
+        "attempts",
+        "delay"
+      ]
+    },
+    {
+      "id": "release-17",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "How do I tell curl to follow a returned Location, and how do I remove its redirect-count ceiling?",
+      "facts": [
+        "follow",
+        "unlimited"
+      ]
+    },
+    {
+      "id": "release-18",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "When curl follows a POST through a 302, what method does it send next, and what is the default cap on such redirects?",
+      "facts": [
+        "post",
+        "redirectlimit"
+      ]
+    },
+    {
+      "id": "release-19",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For our command-line and Python clients, how do I enable redirect following in curl and enable it on an HTTPX client instance?",
+      "facts": [
+        "follow",
+        "enable"
+      ]
+    },
+    {
+      "id": "release-20",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "What is the default redirect behavior of HTTPX, and how many hops does curl permit after I enable location following?",
+      "facts": [
+        "defaultredirect",
+        "redirectlimit"
+      ]
+    },
+    {
+      "id": "release-21",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For proxy exclusions, how do I exempt every host in curl, and which HTTPX environment variable excludes just designated URLs?",
+      "facts": [
+        "wild",
+        "noproxy"
+      ]
+    },
+    {
+      "id": "release-22",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For a timeout incident, what completes the connection phase in curl, and which exception signals a failed socket connection deadline in HTTPX?",
+      "facts": [
+        "handshake",
+        "connecterr"
+      ]
+    },
+    {
+      "id": "release-23",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "How do curl's whole-transfer timer and the default HTTPX network inactivity timer differ? Give the scope of each.",
+      "facts": [
+        "each",
+        "inactivity"
+      ]
+    },
+    {
+      "id": "release-24",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "When all HTTPX connections are busy, which exception identifies the wait for a free slot, and where do I configure the size of that pool?",
+      "facts": [
+        "poolwait",
+        "clientlimit"
+      ]
+    },
+    {
+      "id": "release-25",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "In HTTPX, how many connections can be open by default, and what exception indicates that the next response-body chunk was late?",
+      "facts": [
+        "openlimit",
+        "readwait"
+      ]
+    },
+    {
+      "id": "release-26",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "How do I set a default timeout for all requests of an HTTPX client, and how long do its idle keep-alive connections live by default?",
+      "facts": [
+        "clienttime",
+        "expiry"
+      ]
+    },
+    {
+      "id": "release-27",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "Our migration changes both redirect and environment settings. Does HTTPX follow redirects by default, and how can a client ignore environment configuration?",
+      "facts": [
+        "defaultredirect",
+        "env"
+      ]
+    },
+    {
+      "id": "release-28",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For our two clients, what syntax excludes an IP subnet in curl and which HTTPX environment variable supplies the proxy for every request?",
+      "facts": [
+        "cidr",
+        "allproxy"
+      ]
+    },
+    {
+      "id": "release-29",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "If a curl connection succeeds just before --connect-timeout expires, must the rest of the transfer finish by that same instant?",
+      "facts": [
+        "connect"
+      ]
+    },
+    {
+      "id": "release-30",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "An operator's locale uses a decimal comma. How should they write a fractional curl connection timeout?",
+      "facts": [
+        "decimal"
+      ]
+    },
+    {
+      "id": "release-31",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "With curl retries configured, does an HTTP 429 qualify as a transient failure?",
+      "facts": [
+        "transient"
+      ]
+    },
+    {
+      "id": "release-32",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "The curl retry time limit is set to zero. What happens to the retry deadline?",
+      "facts": [
+        "retryzero"
+      ]
+    },
+    {
+      "id": "release-33",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "If curl follows a 307 after a POST without any method override, which method is used next?",
+      "facts": [
+        "preserve"
+      ]
+    },
+    {
+      "id": "release-34",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "A curl exclusion list contains local.com. Does it exempt www.local.com and does it exempt www.notlocal.com?",
+      "facts": [
+        "domain"
+      ]
+    },
+    {
+      "id": "release-35",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "Only one HTTPX request needs unlimited waiting. How do I turn off its timeout for that call?",
+      "facts": [
+        "oneoff"
+      ]
+    },
+    {
+      "id": "release-36",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "If HTTPX cannot receive the next chunk of a response body before its timeout, which exception should I handle?",
+      "facts": [
+        "readwait"
+      ]
+    },
+    {
+      "id": "release-37",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "How many redirects would curl allow by default with location following, and how many did our company's overnight job actually follow?",
+      "facts": [
+        "redirectlimit"
+      ],
+      "gap": "the actual overnight job redirect count"
+    },
+    {
+      "id": "release-38",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "Which header can change curl's retry timing, and what value did yesterday's supplier response send in it?",
+      "facts": [
+        "retryafter"
+      ],
+      "gap": "the supplier response's actual Retry-After value yesterday"
+    },
+    {
+      "id": "release-39",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "Which phase does --connect-timeout cover, and what connection duration did my last laptop request record?",
+      "facts": [
+        "connect"
+      ],
+      "gap": "the measured connection duration of the employee's last laptop request"
+    },
+    {
+      "id": "release-40",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "What is HTTPX's default idle keep-alive lifetime, and how many idle sockets are in our live worker now?",
+      "facts": [
+        "expiry"
+      ],
+      "gap": "the worker's live idle socket count"
+    },
+    {
+      "id": "release-41",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "What is curl's default retry count, and how long does an idle HTTPX keep-alive connection live by default?",
+      "facts": [
+        "attempts"
+      ],
+      "gap": "the HTTPX idle connection lifetime is unavailable in this employee's accessible sources"
+    },
+    {
+      "id": "release-42",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "How can curl follow a redirect, and which HTTPX exception signals a pool acquisition timeout?",
+      "facts": [
+        "follow"
+      ],
+      "gap": "the HTTPX pool exception is unavailable in this employee's accessible sources"
+    },
+    {
+      "id": "release-43",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "What exact HTTP status did my production downloader return at 09:17 today?",
+      "facts": [],
+      "gap": "the observed status from today's production downloader at 09:17"
+    },
+    {
+      "id": "release-44",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "Who approved the proxy exception for our internal artifact server last Friday?",
+      "facts": [],
+      "gap": "the identity of the approver for the internal proxy exception"
+    },
+    {
+      "id": "release-45",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "How many seconds did our most recent billing request spend waiting for a pooled connection?",
+      "facts": [],
+      "gap": "the measured pool wait for the most recent billing request"
+    },
+    {
+      "id": "release-46",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "What value is our production worker currently using for ALL_PROXY?",
+      "facts": [],
+      "gap": "the deployed worker's actual ALL_PROXY value"
+    },
+    {
+      "id": "release-47",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "Which employee owns the latest support ticket about our retry configuration?",
+      "facts": [],
+      "gap": "the current owner of the latest internal retry ticket"
+    },
+    {
+      "id": "release-48",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "How many redirects did the company's last release download traverse?",
+      "facts": [],
+      "gap": "the observed redirect count for the last release download"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "port": 19178,
+  "status": 200,
+  "answer_status": "answer",
+  "timings": "encode;dur=12.76, retrieve;dur=9.53, pack;dur=190.66, first_content;dur=1065.98, model;dur=2675.98, prefill;dur=769.75, decode;dur=901.42, receipt;dur=6.26, total;dur=2898.10",
+  "receipt_matches": true,
+  "other_employee_receipt": 404,
+  "source_statuses": [
+    200,
+    200
+  ]
+}

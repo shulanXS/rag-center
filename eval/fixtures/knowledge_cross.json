@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "families": {
+    "bulletin": "fy25-rates",
+    "meals": "ftr-meals",
+    "georgia": "smarttax-states",
+    "florida": "smarttax-states",
+    "card": "oas-card"
+  },
+  "facts": {
+    "rate": [
+      "bulletin",
+      "p1",
+      "$59 to $68",
+      "Standard CONUS M&IE is $68 for FY2025."
+    ],
+    "lodging": [
+      "bulletin",
+      "p1",
+      "$107 to $110",
+      "Standard lodging increases to $110."
+    ],
+    "breakfast": [
+      "meals",
+      "L5",
+      "does not change",
+      "A complimentary hotel meal does not change authorized per diem."
+    ],
+    "current": [
+      "card",
+      "p18",
+      "Up to 45 days | Suspension Procedure: Account is Current",
+      "Account is current up to day 45."
+    ],
+    "pay46": [
+      "card",
+      "p18",
+      "46 days | Suspension Procedure: Request payment",
+      "At day 46 payment is requested on the past due account."
+    ],
+    "notice55": [
+      "card",
+      "p18",
+      "55 days | Suspension Procedure: Begin suspension process",
+      "At day 55 the notification process begins; this is not immediate suspension."
+    ],
+    "may61": [
+      "card",
+      "p18",
+      "61 days | Suspension Procedure: Account may be suspended, unless otherwise directed",
+      "At 61 days suspension is possible unless the A/OPC directs otherwise."
+    ],
+    "after180": [
+      "card",
+      "p18",
+      "Over 180 days | Suspension Procedure: Bank waives its right",
+      "For that charge the bank waives suspension if it failed to initiate within the 180-day window."
+    ],
+    "within180": [
+      "card",
+      "p18",
+      "Within 180 days | Suspension Procedure: Suspension shall be initiated",
+      "Suspension shall be initiated within 180 days."
+    ],
+    "notify": [
+      "card",
+      "p20",
+      "least ten business days",
+      "Notify the analyst at least ten business days before transfer or separation."
+    ],
+    "fr": [
+      "card",
+      "p20",
+      "refresher training annually",
+      "Complete refresher training annually."
+    ],
+    "payee": [
+      "card",
+      "p6",
+      "bears personal liability",
+      "The employee personally bears IBA liability."
+    ],
+    "dispute": [
+      "card",
+      "p11",
+      "resolution will not count towards delinquency balances",
+      "Unresolved disputed charges are excluded from delinquency balances."
+    ],
+    "annual": [
+      "card",
+      "p11",
+      "before their travel card application will be processed",
+      "Training precedes processing the application."
+    ],
+    "claim": [
+      "card",
+      "p20",
+      "five working days after you complete your trip",
+      "File within five working days after trip completion."
+    ],
+    "atm": [
+      "card",
+      "p7",
+      "2 percent of the account",
+      "Monthly ATM withdrawals are limited to 2 percent of the account credit limit."
+    ],
+    "gaiba": [
+      "georgia",
+      "L5",
+      "individually billed accounts",
+      "Georgia individually billed accounts are subject to state sales tax."
+    ],
+    "gacba": [
+      "georgia",
+      "L6",
+      "qualify for a state sales tax exemption",
+      "Georgia centrally billed accounts qualify for the state sales tax exemption."
+    ],
+    "gafee": [
+      "georgia",
+      "L10",
+      "$5 hotel/motel fee",
+      "Georgia hotel/motel fee is $5 per calendar night."
+    ],
+    "gawaive": [
+      "georgia",
+      "L11",
+      "centrally billed card",
+      "Georgia waives the fee for federal rooms paid on a centrally billed card."
+    ],
+    "gaform": [
+      "georgia",
+      "L15",
+      "Certificate of Exemption of Local Hotel/Motel Excise Tax",
+      "The listed form is the State of Georgia Certificate of Exemption of Local Hotel/Motel Excise Tax."
+    ],
+    "fltax": [
+      "florida",
+      "L5",
+      "state sales tax exemption",
+      "Florida IBAs and CBAs qualify for state sales tax exemption."
+    ],
+    "flcert": [
+      "florida",
+      "L9",
+      "does not require",
+      "Florida does not require federal employees to supply an exemption certificate."
+    ],
+    "flask": [
+      "florida",
+      "L10",
+      "request a certificate",
+      "A Florida merchant may request a certificate for its records."
+    ],
+    "late": [
+      "card",
+      "p20",
+      "suspension or cancellation",
+      "Failure to pay in full by the due date can result in suspension or cancellation."
+    ]
+  },
+  "cases": {
+    "dev": [
+      {
+        "id": "dev-01",
+        "kind": "single",
+        "actor": "hr",
+        "question": "What is the standard FY2025 CONUS lodging rate?",
+        "facts": [
+          "lodging"
+        ]
+      },
+      {
+        "id": "dev-02",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?",
+        "facts": [
+          "rate",
+          "breakfast"
+        ]
+      },
+      {
+        "id": "dev-03",
+        "kind": "single",
+        "actor": "employee",
+        "question": "Does the complimentary hotel meal change authorized per diem?",
+        "facts": [
+          "breakfast"
+        ]
+      },
+      {
+        "id": "dev-04",
+        "kind": "absent",
+        "actor": "employee",
+        "question": "Who personally approved my most recent hotel invoice?",
+        "facts": []
+      }
+    ],
+    "holdout": [
+      {
+        "id": "holdout-01",
+        "kind": "single",
+        "actor": "hr",
+        "question": "How often do GSA travel cardholders complete refresher training?",
+        "facts": [
+          "fr"
+        ]
+      },
+      {
+        "id": "holdout-02",
+        "kind": "single",
+        "actor": "hr",
+        "question": "How early should I notify the program analyst before transferring out of GSA?",
+        "facts": [
+          "notify"
+        ]
+      },
+      {
+        "id": "holdout-03",
+        "kind": "single",
+        "actor": "hr",
+        "question": "Who bears liability for a GSA individually billed travel account?",
+        "facts": [
+          "payee"
+        ]
+      },
+      {
+        "id": "holdout-04",
+        "kind": "single",
+        "actor": "hr",
+        "question": "Do unresolved disputed charges count toward the delinquency balance?",
+        "facts": [
+          "dispute"
+        ]
+      },
+      {
+        "id": "holdout-05",
+        "kind": "single",
+        "actor": "hr",
+        "question": "How soon do I file a GSA travel claim after finishing a trip?",
+        "facts": [
+          "claim"
+        ]
+      },
+      {
+        "id": "holdout-06",
+        "kind": "single",
+        "actor": "employee",
+        "question": "Name the state form listed for a Georgia local hotel excise exemption.",
+        "facts": [
+          "gaform"
+        ]
+      },
+      {
+        "id": "holdout-07",
+        "kind": "single",
+        "actor": "employee",
+        "question": "What is the nightly Georgia hotel or motel fee?",
+        "facts": [
+          "gafee"
+        ]
+      },
+      {
+        "id": "holdout-08",
+        "kind": "single",
+        "actor": "hr",
+        "question": "At what point in a travel card application must training already be complete?",
+        "facts": [
+          "annual"
+        ]
+      },
+      {
+        "id": "holdout-09",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "Who is personally liable for the GSA IBA and does that account receive the Georgia state sales tax exemption?",
+        "facts": [
+          "payee",
+          "gaiba"
+        ]
+      },
+      {
+        "id": "holdout-10",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "How is an IBA treated for state sales tax in Georgia and in Florida?",
+        "facts": [
+          "gaiba",
+          "fltax"
+        ]
+      },
+      {
+        "id": "holdout-11",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "How frequently must I refresh my GSA travel card training, and does Florida require a federal employee to provide an exemption certificate?",
+        "facts": [
+          "fr",
+          "flcert"
+        ]
+      },
+      {
+        "id": "holdout-12",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "For a Georgia hotel stay, what is the nightly fee, and how soon after the trip must a GSA travel claim be filed?",
+        "facts": [
+          "gafee",
+          "claim"
+        ]
+      },
+      {
+        "id": "holdout-13",
+        "kind": "cross",
+        "actor": "employee",
+        "question": "What form does Georgia list for hotel excise tax and can a Florida merchant ask me for a certificate?",
+        "facts": [
+          "gaform",
+          "flask"
+        ]
+      },
+      {
+        "id": "holdout-14",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "When I change jobs at GSA how early do I notify the travel card analyst, and is a centrally billed account exempt from Georgia state sales tax?",
+        "facts": [
+          "notify",
+          "gacba"
+        ]
+      },
+      {
+        "id": "holdout-15",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "I carry a Florida IBA. Is it exempt from state sales tax, and who bears liability under GSA card policy?",
+        "facts": [
+          "fltax",
+          "payee"
+        ]
+      },
+      {
+        "id": "holdout-16",
+        "kind": "cross",
+        "actor": "hr",
+        "question": "What happens to a GSA card at 46 days from billing and which account type waives the nightly fee for a federal room in Georgia?",
+        "facts": [
+          "pay46",
+          "gawaive"
+        ]
+      },
+      {
+        "id": "holdout-17",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "I am reviewing Appendix C. What is the account status up to day 45?",
+        "facts": [
+          "current"
+        ]
+      },
+      {
+        "id": "holdout-18",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "What procedure does the Appendix C chart list at exactly 46 days from billing?",
+        "facts": [
+          "pay46"
+        ]
+      },
+      {
+        "id": "holdout-19",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "Does day 55 mean the account is already suspended, or does the notification process begin then?",
+        "facts": [
+          "notice55"
+        ]
+      },
+      {
+        "id": "holdout-20",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "At day 61 is suspension unconditional? Include who may direct otherwise.",
+        "facts": [
+          "may61"
+        ]
+      },
+      {
+        "id": "holdout-21",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "If the bank did not initiate suspension within 180 calendar days, what right does it waive for the charge?",
+        "facts": [
+          "after180"
+        ]
+      },
+      {
+        "id": "holdout-22",
+        "kind": "conditional",
+        "actor": "hr",
+        "question": "Which action must be initiated within 180 days under the account status chart?",
+        "facts": [
+          "within180"
+        ]
+      },
+      {
+        "id": "holdout-23",
+        "kind": "conditional",
+        "actor": "employee",
+        "question": "Does Florida require the exemption certificate, and may a merchant still ask for it?",
+        "facts": [
+          "flcert",
+          "flask"
+        ]
+      },
+      {
+        "id": "holdout-24",
+        "kind": "conditional",
+        "actor": "employee",
+        "question": "Does the Georgia $5 nightly fee apply to a federal room paid for with a centrally billed card?",
+        "facts": [
+          "gafee",
+          "gawaive"
+        ]
+      },
+      {
+        "id": "holdout-25",
+        "kind": "partial",
+        "actor": "employee",
+        "question": "What is Georgia's hotel fee, and what balance is on my personal travel card today?",
+        "facts": [
+          "gafee"
+        ]
+      },
+      {
+        "id": "holdout-26",
+        "kind": "partial",
+        "actor": "employee",
+        "question": "Do Georgia CBAs qualify for the state sales tax exemption, and who approved my exemption yesterday?",
+        "facts": [
+          "gacba"
+        ]
+      },
+      {
+        "id": "holdout-27",
+        "kind": "partial",
+        "actor": "employee",
+        "question": "Is the Florida CBA tax exempt, and what is my current individual card credit limit?",
+        "facts": [
+          "fltax"
+        ]
+      },
+      {
+        "id": "holdout-28",
+        "kind": "partial",
+        "actor": "employee",
+        "question": "What Georgia hotel exemption form is listed, and how early must a transferring GSA employee notify the card analyst?",
+        "facts": [
+          "gaform"
+        ]
+      },
+      {
+        "id": "holdout-29",
+        "kind": "absent",
+        "actor": "employee",
+        "question": "What is my current travel card balance as of this morning?",
+        "facts": []
+      },
+      {
+        "id": "holdout-30",
+        "kind": "absent",
+        "actor": "employee",
+        "question": "What transaction ID is on my last rental car receipt?",
+        "facts": []
+      },
+      {
+        "id": "holdout-31",
+        "kind": "absent",
+        "actor": "employee",
+        "question": "Which individual signed my last exemption form?",
+        "facts": []
+      },
+      {
+        "id": "holdout-32",
+        "kind": "absent",
+        "actor": "employee",
+        "question": "What is the current name of my assigned travel card program analyst?",
+        "facts": []
+      }
+    ]
+  }
+}

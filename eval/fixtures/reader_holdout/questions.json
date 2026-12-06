@@ -1,0 +1,464 @@
+{
+  "facts": {
+    "cad": [
+      "python/0602",
+      "L5",
+      "every twelve months",
+      "Annual feature release in October."
+    ],
+    "beta": [
+      "python/0602",
+      "L17",
+      "no new features",
+      "During beta, bug fixes are allowed and new features are frozen."
+    ],
+    "rc": [
+      "python/0602",
+      "L19",
+      "or more, if necessary",
+      "At least two release candidates; additional candidates are allowed if needed."
+    ],
+    "support312": [
+      "python/0602",
+      "L31",
+      "3½",
+      "For 3.12, 1½ years full support and 3½ years security fixes."
+    ],
+    "sec": [
+      "python/0602",
+      "L27",
+      "as-needed basis",
+      "Security-only releases are source-only and as needed."
+    ],
+    "start": [
+      "python/0602",
+      "L35",
+      "Beta 1",
+      "Next feature development starts at the previous version’s Beta 1."
+    ],
+    "span": [
+      "python/0602",
+      "L11",
+      "17 months",
+      "Around 17 months to develop one feature release."
+    ],
+    "min": [
+      "python/0387",
+      "L51",
+      "at least two years",
+      "General deprecation minimum is two years."
+    ],
+    "exception": [
+      "python/0387",
+      "L57",
+      "grant exceptions",
+      "Steering council can shorten the period in extreme situations."
+    ],
+    "warn": [
+      "python/0387",
+      "L65",
+      "does not issue a warning",
+      "Soft deprecation is documented and does not issue a runtime warning."
+    ],
+    "removal": [
+      "python/0387",
+      "L63",
+      "does not imply",
+      "Soft deprecation does not schedule removal."
+    ],
+    "private": [
+      "python/0387",
+      "L37",
+      "not automatically",
+      "Undocumented does not automatically mean private."
+    ],
+    "soft": [
+      "python/0387",
+      "L61",
+      "remains documented and tested",
+      "Soft-deprecated API stays documented and tested without further enhancement."
+    ],
+    "consult": [
+      "python/0387",
+      "L55",
+      "consult with the steering council",
+      "Consult the steering council if a change cannot raise a deprecation warning."
+    ],
+    "before": [
+      "nist/writing",
+      "p1",
+      "series of 20 prefix",
+      "The 2021 guide listed twenty prefixes."
+    ],
+    "after": [
+      "nist/prefix",
+      "L3",
+      "expanded from 20 to 24",
+      "The 2022 expansion brought the total to 24."
+    ],
+    "added": [
+      "nist/prefix",
+      "L3",
+      "addition of ronna",
+      "The four additions are ronna, ronto, quetta and quecto."
+    ],
+    "small": [
+      "nist/prefix",
+      "L89",
+      "submultiples: ronto and quecto",
+      "The two new submultiple prefixes are ronto and quecto."
+    ],
+    "multiples": [
+      "nist/prefix",
+      "L93",
+      "these three exceptions",
+      "Lowercase exceptions for multiples are kilo (k), hecto (h), deka (da)."
+    ],
+    "compound": [
+      "nist/writing",
+      "p1",
+      "Compound prefix names or symbols are not permitted",
+      "Stacking SI prefixes is prohibited."
+    ],
+    "join": [
+      "nist/writing",
+      "p1",
+      "written without any space",
+      "No space between a prefix symbol and its unit symbol."
+    ],
+    "liter": [
+      "nist/writing",
+      "p2",
+      "numeral 1",
+      "Use uppercase L to distinguish lowercase l from numeral 1."
+    ],
+    "lead": [
+      "nist/writing",
+      "p2",
+      "Best Practice: 0.1 g",
+      "Use 0.1 g with the leading zero."
+    ],
+    "percent": [
+      "nist/writing",
+      "p2",
+      "Best Practice: 0.25 %",
+      "Use 0.25 % with a space."
+    ],
+    "range": [
+      "nist/writing",
+      "p2",
+      "Best Practice: 20 °C to 30 °C",
+      "Use 20 °C to 30 °C or (20 to 30) °C."
+    ],
+    "group": [
+      "nist/writing",
+      "p2",
+      "Best Practice: 12 345.678 91",
+      "Use the spaced digit grouping 12 345.678 91."
+    ],
+    "why": [
+      "nist/prefix",
+      "L3",
+      "in excess of yotta",
+      "A reason for expansion was the need to express digital quantities beyond yotta."
+    ]
+  },
+  "cases": [
+    {
+      "id": "fresh-01",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which month should our release calendar reserve for the annual Python feature release?",
+      "facts": [
+        "cad"
+      ]
+    },
+    {
+      "id": "fresh-02",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Has a Python API already been scheduled for removal just because it is marked soft deprecated?",
+      "facts": [
+        "removal"
+      ]
+    },
+    {
+      "id": "fresh-03",
+      "kind": "single",
+      "actor": "hr",
+      "question": "If a compatibility change cannot raise a deprecation warning, whom should our maintainer consult?",
+      "facts": [
+        "consult"
+      ]
+    },
+    {
+      "id": "fresh-04",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Why does the SI writing guide use uppercase L for liter?",
+      "facts": [
+        "liter"
+      ]
+    },
+    {
+      "id": "fresh-05",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Which two newly adopted SI prefixes denote submultiples?",
+      "facts": [
+        "small"
+      ]
+    },
+    {
+      "id": "fresh-06",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which milestone in the previous Python release starts work on the next feature release?",
+      "facts": [
+        "start"
+      ]
+    },
+    {
+      "id": "fresh-07",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Our calibration report stacks two SI prefixes on one unit. Is that permitted?",
+      "facts": [
+        "compound"
+      ]
+    },
+    {
+      "id": "fresh-08",
+      "kind": "single",
+      "actor": "hr",
+      "question": "How many months are budgeted to develop one Python feature version from start to release?",
+      "facts": [
+        "span"
+      ]
+    },
+    {
+      "id": "fresh-09",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For a Python upgrade advisory, what month do annual feature releases land, and what is the usual minimum deprecation period for an incompatible API change?",
+      "facts": [
+        "cad",
+        "min"
+      ]
+    },
+    {
+      "id": "fresh-10",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "When preparing Python beta builds can we still add new features or fix bugs, and does soft deprecation itself produce a runtime warning?",
+      "facts": [
+        "beta",
+        "warn"
+      ]
+    },
+    {
+      "id": "fresh-11",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "Our migration checklist has two entries. How many release candidates does Python plan for, and does a soft-deprecated API already have a scheduled removal?",
+      "facts": [
+        "rc",
+        "removal"
+      ]
+    },
+    {
+      "id": "fresh-12",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For a Python 3.12 maintenance handoff, give its full-support and security-only durations and say who may shorten an API deprecation period in an extreme case.",
+      "facts": [
+        "support312",
+        "exception"
+      ]
+    },
+    {
+      "id": "fresh-13",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "Reconcile the SI prefix count in the 2021 writing guide with the total after the November 2022 expansion. Give the count from each publication.",
+      "facts": [
+        "before",
+        "after"
+      ]
+    },
+    {
+      "id": "fresh-14",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For a metric style-sheet revision, name the four newly added SI prefixes and say whether a prefix symbol is separated from the unit symbol by a space.",
+      "facts": [
+        "added",
+        "join"
+      ]
+    },
+    {
+      "id": "fresh-15",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For our lab style guide, which multiple prefixes are exceptions to uppercase symbols, and how should the 0.25 percent example be typeset?",
+      "facts": [
+        "multiples",
+        "percent"
+      ]
+    },
+    {
+      "id": "fresh-16",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "Our training slide needs two checks. Why did data science need a wider SI prefix range, and may a writer stack two prefixes to make a new one?",
+      "facts": [
+        "why",
+        "compound"
+      ]
+    },
+    {
+      "id": "fresh-17",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "In the SI table's Leading Zero row, which form belongs in the final proof, .1 g or 0.1 g?",
+      "facts": [
+        "lead"
+      ]
+    },
+    {
+      "id": "fresh-18",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "Copy the best-practice version of 12345.67891 from the SI numerical grouping table.",
+      "facts": [
+        "group"
+      ]
+    },
+    {
+      "id": "fresh-19",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "An editor wrote 20 °C - 30 °C. How should this range appear under the SI table's best-practice column?",
+      "facts": [
+        "range"
+      ]
+    },
+    {
+      "id": "fresh-20",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "Which is the accepted form in the spacing row of the SI table: 0.25% or 0.25 %?",
+      "facts": [
+        "percent"
+      ]
+    },
+    {
+      "id": "fresh-21",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "We shipped two Python release candidates and found a blocker. Does the release schedule allow a third?",
+      "facts": [
+        "rc"
+      ]
+    },
+    {
+      "id": "fresh-22",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "If a Python interface has no documentation, is that fact alone enough to classify it as private?",
+      "facts": [
+        "private"
+      ]
+    },
+    {
+      "id": "fresh-23",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "For Python 3.13, do source-only updates during the security-only phase have a fixed cadence?",
+      "facts": [
+        "sec"
+      ]
+    },
+    {
+      "id": "fresh-24",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "A maintainer wants to enhance a soft-deprecated API. What happens to enhancements, documentation and tests under the policy?",
+      "facts": [
+        "soft"
+      ]
+    },
+    {
+      "id": "fresh-25",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "What are the Python beta rules for features and fixes, and which of our internal tickets currently blocks our next beta?",
+      "facts": [
+        "beta"
+      ],
+      "gap": "identity of our current internal blocker ticket"
+    },
+    {
+      "id": "fresh-26",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "Which SI prefixes were added in 2022, and who in our company approved the revised label on my instrument?",
+      "facts": [
+        "added"
+      ],
+      "gap": "identity of internal approver of the instrument label"
+    },
+    {
+      "id": "fresh-27",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "How should I typeset .1 g in our lab report, and on what date did our lab last calibrate balance B-17?",
+      "facts": [
+        "lead"
+      ],
+      "gap": "last calibration date of balance B-17"
+    },
+    {
+      "id": "fresh-28",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "For two onboarding notes, why does the SI guide use uppercase L, and which milestone starts development of the next Python feature release?",
+      "facts": [
+        "liter"
+      ],
+      "gap": "Python feature-development start milestone is outside this employee’s visible sources; do not reveal it"
+    },
+    {
+      "id": "fresh-29",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "What serial number is on the balance used for yesterday's calibration of my sample?",
+      "facts": [],
+      "gap": "serial number of the balance used for my sample"
+    },
+    {
+      "id": "fresh-30",
+      "kind": "absent",
+      "actor": "hr",
+      "question": "Who signed off our company's last production Python interpreter rollout?",
+      "facts": [],
+      "gap": "identity of signatory for the last internal production rollout"
+    },
+    {
+      "id": "fresh-31",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "Which technician entered the latest measurement into my lab notebook?",
+      "facts": [],
+      "gap": "identity of the technician who made the latest notebook entry"
+    },
+    {
+      "id": "fresh-32",
+      "kind": "absent",
+      "actor": "hr",
+      "question": "What is the commit hash of the interpreter build actually deployed in our payroll service today?",
+      "facts": [],
+      "gap": "deployed payroll interpreter commit hash"
+    }
+  ]
+}

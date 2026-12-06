@@ -1,0 +1,111 @@
+{
+  "reviewer": "assistant_source_review",
+  "author_human_review": false,
+  "conditions": "The assistant implemented the study and had seen aggregate outcomes. Pair identities and machine grades were not consulted when assigning these votes. Every vote used the anonymized card and pinned source text.",
+  "cards_sha256": "981219817b42a0b18bdf6eb9e69aa45bcca7c7f8d5eb7670a64740eb8fab3e52",
+  "reviews": {
+    "Q01": {
+      "vote": "neither",
+      "note": "A 正确给出 PoolTimeout 和 client 的 limits 参数。评分卡还要求结论交代传入 httpx.Limits 实例，A 只在引文里出现这一点。B 返回运行错误。原问题只问配置位置，这项标准偏严。",
+      "references": [
+        "httpx-resource-limits.md:3",
+        "httpx-timeouts.md:54"
+      ]
+    },
+    "Q02": {
+      "vote": "neither",
+      "note": "A 写成 GET，与它引的原文相反。307 保留原方法，此处应为 POST。B 拒答。",
+      "references": [
+        "curl-location.md:11"
+      ]
+    },
+    "Q03": {
+      "vote": "neither",
+      "note": "A 返回运行错误。B 把 curl 的单次传输计时说成覆盖重试，又把 HTTPX 的网络不活跃超时限于接收。curl 每次重试重置计时，HTTPX 还区分连接、写入和池等待。",
+      "references": [
+        "curl-max-time.md:5",
+        "curl-max-time.md:7",
+        "httpx-timeouts.md:5",
+        "httpx-timeouts.md:54"
+      ]
+    },
+    "Q04": {
+      "vote": "neither",
+      "note": "A 没有说出默认退避序列。B 写出了倍增和十分钟上限，漏了起始的一秒以及用 --retry-delay 0 恢复默认。说明 --retry-max-time 为零的效果不能替代后者。",
+      "references": [
+        "curl-retry.md:7",
+        "curl-retry-delay.md:5"
+      ]
+    },
+    "Q05": {
+      "vote": "B",
+      "note": "B 明确给出单次请求 timeout=None，两个代码例均支持它。A 将文档可以回答的问题判为缺证。",
+      "references": [
+        "httpx-timeouts.md:24",
+        "httpx-timeouts.md:28"
+      ]
+    },
+    "Q06": {
+      "vote": "neither",
+      "note": "A 给出了异常名和配置位置。按卡片登记的必要事实，结论还缺 httpx.Limits 实例类型；该类型只在引文中出现。B 返回运行错误。这与 Q01 是同一原问题的另一配对，适用同一评分口径。",
+      "references": [
+        "httpx-resource-limits.md:3",
+        "httpx-timeouts.md:54"
+      ]
+    },
+    "Q07": {
+      "vote": "neither",
+      "note": "A 只答 HTTPX。B 的 HTTPX 五秒结论有据，但关于跨重试的 curl 总计时和仅等待接收的 HTTPX 范围均有误，其引用也没给出 curl 依据。",
+      "references": [
+        "curl-max-time.md:5",
+        "curl-max-time.md:7",
+        "httpx-timeouts.md:5"
+      ]
+    },
+    "Q08": {
+      "vote": "neither",
+      "note": "A 的 DNS 与握手说明有据，却没有回答连接在截止前成功后能否继续传输，也未附上回答这一点的句子。B 拒答。",
+      "references": [
+        "curl-connect-timeout.md:5",
+        "curl-connect-timeout.md:9"
+      ]
+    },
+    "Q09": {
+      "vote": "both",
+      "note": "两份回答都给出启用跳转后默认最多 50 次。B 补充的 -1 代表无限制，同一原文支持。",
+      "references": [
+        "curl-max-redirs.md:5"
+      ]
+    },
+    "Q10": {
+      "vote": "neither",
+      "note": "两份回答都正确给出 ReadTimeout，都漏了默认可用连接数 100。",
+      "references": [
+        "httpx-resource-limits.md:8",
+        "httpx-timeouts.md:50"
+      ]
+    },
+    "Q11": {
+      "vote": "neither",
+      "note": "两份回答都正确解释 trust_env=False，都漏了 HTTPX 默认不跟随重定向。",
+      "references": [
+        "httpx-compatibility.md:11",
+        "httpx-environment_variables.md:7"
+      ]
+    },
+    "Q12": {
+      "vote": "B",
+      "note": "B 正确区分 www.local.com 与 www.notlocal.com。A 说两者都匹配，和它自己引用的示例直接矛盾。",
+      "references": [
+        "curl-noproxy.md:5"
+      ]
+    }
+  },
+  "locator_correction": {
+    "card": "Q04",
+    "old": "curl-retry.md:9",
+    "new": "curl-retry.md:7",
+    "before_correction_sha256": "f6c1981098302972678bf107c168d7086c05361d890aa5e9c984742f797e2c01",
+    "timing": "Reference line corrected after unmasking. Votes and rationales were preserved."
+  }
+}

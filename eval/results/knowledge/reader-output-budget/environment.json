@@ -1,0 +1,18 @@
+{
+  "model": "qwen2.5:latest",
+  "model_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "matches_frozen_model": true,
+  "reader_tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "catalog_sha256": "861069307d20a44859d0cd20fa0f2ed7f1bab46319c21fbf34214632c3e57d29",
+  "documents": 35,
+  "chunks": 397,
+  "environment": "../evidence-release/environment.json",
+  "profile": {
+    "retrieval": "dense",
+    "evidence": "ranked",
+    "supplement": false,
+    "window": 4096,
+    "primary_output_tokens": 360,
+    "recovery_output_ceiling": 1536
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "candidate": "dense",
+  "arms": {
+    "baseline": {
+      "n": 48,
+      "strict": 35,
+      "calls_with_usage": 48,
+      "attempted_reader_calls": 48,
+      "errors": 1,
+      "cross_all_in_first": 13,
+      "cross_n": 16,
+      "at20": 58,
+      "first": 55,
+      "packed": 55,
+      "cited": 45
+    },
+    "dense": {
+      "n": 48,
+      "strict": 29,
+      "calls_with_usage": 48,
+      "attempted_reader_calls": 48,
+      "errors": 4,
+      "cross_all_in_first": 16,
+      "cross_n": 16,
+      "at20": 58,
+      "first": 57,
+      "packed": 57,
+      "cited": 38
+    },
+    "reselect": {
+      "n": 48,
+      "strict": 36,
+      "calls_with_usage": 48,
+      "attempted_reader_calls": 48,
+      "errors": 2,
+      "cross_all_in_first": 15,
+      "cross_n": 16,
+      "at20": 58,
+      "first": 55,
+      "packed": 55,
+      "cited": 46
+    },
+    "search": {
+      "n": 48,
+      "strict": 36,
+      "calls_with_usage": 48,
+      "attempted_reader_calls": 48,
+      "errors": 2,
+      "cross_all_in_first": 15,
+      "cross_n": 16,
+      "at20": 58,
+      "first": 55,
+      "packed": 55,
+      "cited": 46
+    },
+    "stop": {
+      "n": 48,
+      "strict": 36,
+      "calls_with_usage": 48,
+      "attempted_reader_calls": 48,
+      "errors": 2,
+      "cross_all_in_first": 15,
+      "cross_n": 16,
+      "at20": 58,
+      "first": 55,
+      "packed": 55,
+      "cited": 46
+    }
+  }
+}

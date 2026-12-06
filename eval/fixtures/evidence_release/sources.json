@@ -1,0 +1,134 @@
+[
+  {
+    "document_id": "curl/connect-timeout",
+    "path": "curl connect timeout",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/connect-timeout.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-connect-timeout.md",
+    "sha256": "8d49b24229e4f2ca503dff5ca682c4196cc51aca879a95856bdbaf164c7b837a",
+    "upstream_sha256": "f0dc4d7cbb253bf57aee6f980b4e3ffa11b7f606acd1e07e9187ddb6732ee05d"
+  },
+  {
+    "document_id": "curl/max-time",
+    "path": "curl max time",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/max-time.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-max-time.md",
+    "sha256": "fdb5dec3cb1a6a8e81fb5fe400216c4e4bc4a8cac130f76449923ab586dde224",
+    "upstream_sha256": "36ffc3a4f0b6615359c480f9bc1bb5e5f22d5a59cfbcd6439e0a363d4b8b948b"
+  },
+  {
+    "document_id": "curl/retry",
+    "path": "curl retry",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/retry.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-retry.md",
+    "sha256": "453b1e824fa8869a3c841019cb583072aeec50871c45e7db5f7db1fdb7ee53cb",
+    "upstream_sha256": "d164104079fbac52eefc1147bfb1eb152bfbb1d883e6c0f963df25a4e7a505e2"
+  },
+  {
+    "document_id": "curl/retry-delay",
+    "path": "curl retry delay",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/retry-delay.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-retry-delay.md",
+    "sha256": "2a9e36ceae045e29f040fadc480bfa234cb4daee2dc6fb436d1d2c775966951d",
+    "upstream_sha256": "1a595221622a10d316d7e6f2d6d39dcd451c1230cc6fe5bd56022ade2f82f822"
+  },
+  {
+    "document_id": "curl/retry-max-time",
+    "path": "curl retry max time",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/retry-max-time.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-retry-max-time.md",
+    "sha256": "db6c70819aadbbc557ee39e6f4425c4e084ffe5c01df0cc8baf798179165ba4f",
+    "upstream_sha256": "9505140824bf47fe04d4c8b929c16b3371e02399301c153b9f1071718ae53f33"
+  },
+  {
+    "document_id": "curl/location",
+    "path": "curl location",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/location.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-location.md",
+    "sha256": "6ba97fbdb7b23075aa8f3915fde5edfdbc7f944cf0544666ae4a4044b5f54606",
+    "upstream_sha256": "21b339d73fdacffaff513f0e32eb51b24edd8d8b341735998dd52c99a8b19cd1"
+  },
+  {
+    "document_id": "curl/max-redirs",
+    "path": "curl max redirs",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/max-redirs.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-max-redirs.md",
+    "sha256": "1ec0f7e7f9d3953dadd8860a54f10d8f1fd9515517e231a69ad738c6f1267a7c",
+    "upstream_sha256": "b85b10ff9c08c458736bff490666fe1229ed83e4eafb4f99b0c40557ff992d24"
+  },
+  {
+    "document_id": "curl/noproxy",
+    "path": "curl noproxy",
+    "library": "support",
+    "uri": "https://github.com/curl/curl/blob/57495c64871d18905a0941db9196ef90bafe9a29/docs/cmdline-opts/noproxy.md",
+    "revision": "57495c64871d18905a0941db9196ef90bafe9a29",
+    "format": "markdown",
+    "local": "curl-noproxy.md",
+    "sha256": "9bdb4ea3c8f459da9a51522e0eaa083f424355a6a48a62853cc4dbcf0f5f7270",
+    "upstream_sha256": "26340294c6c50d8bb495564e2b081793011904dcafd94738f5fb7697dfc6e463"
+  },
+  {
+    "document_id": "httpx/timeouts",
+    "path": "httpx timeouts",
+    "library": "engineering",
+    "uri": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/docs/advanced/timeouts.md",
+    "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "format": "markdown",
+    "local": "httpx-timeouts.md",
+    "sha256": "4d298af757a5de0a56eef0ce0507922c72a7da6c3aade0c00aad299f9d9f9a2d",
+    "upstream_sha256": "48959a587ecc6430f9051ab1b1c76fcebc3f3e95ec01199281aab813a2dcfaa1"
+  },
+  {
+    "document_id": "httpx/resource-limits",
+    "path": "httpx resource limits",
+    "library": "engineering",
+    "uri": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/docs/advanced/resource-limits.md",
+    "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "format": "markdown",
+    "local": "httpx-resource-limits.md",
+    "sha256": "904ab90ecf36f8b8aca2ccb5cb02ea5d8dc9d7f8914eb781d3f74fcf1bc07186",
+    "upstream_sha256": "48463dfbcc09e28b174cf07695a937119da537436dc534421b64dcca7a024559"
+  },
+  {
+    "document_id": "httpx/environment_variables",
+    "path": "httpx environment_variables",
+    "library": "engineering",
+    "uri": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/docs/environment_variables.md",
+    "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "format": "markdown",
+    "local": "httpx-environment_variables.md",
+    "sha256": "4ea4b9a0876862fc133bb28f30fc6b9d07151b5b2afa0adf7e7b2d8f5689d2f2",
+    "upstream_sha256": "d0cdf4d740dc3ed8b21c4ee45735551e05d4e57d0fda05a2f18c4684197a27eb"
+  },
+  {
+    "document_id": "httpx/compatibility",
+    "path": "httpx compatibility",
+    "library": "engineering",
+    "uri": "https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/docs/compatibility.md",
+    "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "format": "markdown",
+    "local": "httpx-compatibility.md",
+    "sha256": "2dfd77800e9cf8bbedfaa2cc25cb84c412079adfcd6bf174edb856085490fb73",
+    "upstream_sha256": "e30d0a254fc89e5a891739607e289432b48930ac68be285810dd4e540f304776"
+  }
+]

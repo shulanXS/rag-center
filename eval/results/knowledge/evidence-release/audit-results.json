@@ -1,0 +1,13 @@
+{
+  "generation": "465a09f5e1b2583ea8865bf6c420b1cf61b3821ff7e393cf6955dfe0ae65107b",
+  "checked": {
+    "ranks": 4800,
+    "follow_ranks": 0,
+    "inputs": 1968,
+    "packed_spans": 6594,
+    "returned_citations": 572,
+    "answers": 240
+  },
+  "unauthorized_inputs": 0,
+  "citation_mismatches": 0
+}

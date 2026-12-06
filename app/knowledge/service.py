@@ -14,14 +14,17 @@ from tokenizers import Tokenizer
 
 from app.knowledge.storage import one, rows, transaction
 
+from . import timing
 from .index import encode, projection_url
 
 Mode = Literal["bm25", "dense", "rrf"]
 VISIBLE = """ FROM knowledge.chunk c JOIN knowledge.state s ON c.generation=s.active
  JOIN knowledge.access a ON a.library=c.library AND a.subject=%s
  JOIN policy.employee e ON e.subject=a.subject AND e.active
- WHERE NOT EXISTS (SELECT 1 FROM knowledge.withdrawn w WHERE w.document=c.document)"""
-FIELDS = "c.id,c.library,c.document,c.revision,c.uri,c.heading,c.first_line,c.last_line,c.first_col,c.body,c.context"
+ LEFT JOIN knowledge.document_acl acl ON acl.library=c.library AND acl.document=c.document
+ WHERE (acl.readers IS NULL OR e.subject=ANY(acl.readers))
+ AND NOT EXISTS (SELECT 1 FROM knowledge.withdrawn w WHERE w.document=c.document)"""
+FIELDS = "c.id,c.library,c.document,c.revision,c.uri,c.heading,c.first_line,c.last_line,c.first_col,c.body,c.context,c.locator"
 
 
 async def allowed(db, subject, ids):
@@ -58,62 +61,70 @@ def reciprocal_rank_fusion(dense, lexical, limit):
 
 
 async def ranked(subject, query, mode, client, *, connection=None):
-    vector = (
-        (
-            await encode(
-                client, ["Represent this sentence for searching relevant passages: " + query]
-            )
-        )[0]
-        if mode != "bm25"
-        else None
-    )
-    async with transaction() if connection is None else nullcontext(connection) as db:
-        await db.execute("SELECT 1 FROM knowledge.state FOR SHARE")
-        scope = await rows(
-            db, "SELECT DISTINCT c.document,c.library,c.generation" + VISIBLE, (subject,)
+    with timing.stage("encode"):
+        vector = (
+            (
+                await encode(
+                    client, ["Represent this sentence for searching relevant passages: " + query]
+                )
+            )[0]
+            if mode != "bm25"
+            else None
         )
-        if not scope:
-            return []
-        dense, lexical = [], []
-        if vector is not None:
-            dense = await rows(
-                db,
-                "SELECT c.id,c.library"
-                + VISIBLE
-                + """ ORDER BY (SELECT v.embedding FROM knowledge.vector_cache v WHERE v.key=c.vector_key)
-                     <=> %s::vector,c.id LIMIT 20""",
-                (subject, str(vector)),
-            )
-        if mode != "dense":
-            resp = await client.post(
-                projection_url(scope[0]["generation"]) + "/_search",
-                json={
-                    "size": 20,
-                    "sort": [{"_score": "desc"}, {"chunk": "asc"}],
-                    "_source": ["chunk", "library"],
-                    "query": {
-                        "bool": {
-                            "filter": [
-                                {"term": {"generation": scope[0]["generation"]}},
-                                {"terms": {"library": sorted({r["library"] for r in scope})}},
-                                {"terms": {"doc": sorted({r["document"] for r in scope})}},
-                            ],
-                            "must": [{"match": {"body": query}}],
-                        }
+    with timing.stage("retrieve"):
+        async with transaction() if connection is None else nullcontext(connection) as db:
+            await db.execute("SELECT 1 FROM knowledge.state FOR SHARE")
+            dense, lexical = [], []
+            if vector is not None:
+                dense = await rows(
+                    db,
+                    "SELECT c.id,c.library"
+                    + VISIBLE
+                    + """ ORDER BY (SELECT v.embedding FROM knowledge.vector_cache v WHERE v.key=c.vector_key)
+                         <=> %s::vector,c.id LIMIT 20""",
+                    (subject, str(vector)),
+                )
+            if mode != "dense":
+                scope = await rows(
+                    db, "SELECT DISTINCT c.document,c.library,c.generation" + VISIBLE, (subject,)
+                )
+                if not scope:
+                    return []
+                libraries = {}
+                for item in scope:
+                    libraries.setdefault(item["library"], []).append(item["document"])
+                permitted = [
+                    {"bool": {"filter": [{"term": {"library": lib}}, {"terms": {"doc": docs}}]}}
+                    for lib, docs in libraries.items()
+                ]
+                resp = await client.post(
+                    projection_url(scope[0]["generation"]) + "/_search",
+                    json={
+                        "size": 20,
+                        "sort": [{"_score": "desc"}, {"chunk": "asc"}],
+                        "_source": ["chunk", "library"],
+                        "query": {
+                            "bool": {
+                                "filter": [
+                                    {"term": {"generation": scope[0]["generation"]}},
+                                    {"bool": {"should": permitted, "minimum_should_match": 1}},
+                                ],
+                                "must": [{"match": {"body": query}}],
+                            }
+                        },
                     },
-                },
-            )
-            resp.raise_for_status()
-            lexical = [
-                {"id": h["_source"]["chunk"], "library": h["_source"]["library"]}
-                for h in resp.json()["hits"]["hits"]
-            ]
-        if mode == "rrf":
-            order = reciprocal_rank_fusion(dense, lexical, limit=20)
-        else:
-            order = [r["id"] for r in (lexical if mode == "bm25" else dense)]
-        canonical = {r["id"]: r for r in await allowed(db, subject, order)}
-        return [canonical[cid] for cid in order if cid in canonical]
+                )
+                resp.raise_for_status()
+                lexical = [
+                    {"id": h["_source"]["chunk"], "library": h["_source"]["library"]}
+                    for h in resp.json()["hits"]["hits"]
+                ]
+            if mode == "rrf":
+                order = reciprocal_rank_fusion(dense, lexical, limit=20)
+            else:
+                order = [r["id"] for r in (lexical if mode == "bm25" else dense)]
+            canonical = {r["id"]: r for r in await allowed(db, subject, order)}
+            return [canonical[cid] for cid in order if cid in canonical]
 
 
 @lru_cache
@@ -124,21 +135,33 @@ def tokenizer():
     return t
 
 
-def evidence_lines(items, budget=2000):
+def evidence_lines(items, budget=2000, *, exclude=()):
     """Pack complete raw line spans; a large or repeated line does not discard later lines."""
     entries, used, seen = [], 2, set()
     tok = tokenizer()
     for r in items:
-        spans = [(c["line"], 0, c["text"]) for c in r.get("context", [])]
-        spans.extend(
-            (r["first_line"] + i, r["first_col"] if i == 0 else 0, line)
-            for i, line in enumerate(r["body"].splitlines())
-        )
+        loc = r.get("locator")
+        pdf = loc is not None and loc["kind"] == "pdf"
+        if pdf:
+            spans = [(None, i, s["text"]) for i, s in enumerate(loc["spans"])]
+        else:
+            spans = [(c["line"], 0, c["text"]) for c in r.get("context", [])]
+            spans.extend(
+                (r["first_line"] + i, r["first_col"] if i == 0 else 0, line)
+                for i, line in enumerate(r["body"].splitlines())
+            )
         for line_no, start, line in spans:
             if not line.strip():
                 continue
-            anchor = (r["document"], r["revision"], line_no, start)
-            if anchor in seen:
+            anchor = (
+                r.get("library"),
+                r["document"],
+                r["revision"],
+                r["id"] if pdf else line_no,
+                start,
+            )
+            evidence_id = f"{r['id']}:{line_no}:{start}"
+            if anchor in seen or anchor in exclude or evidence_id in exclude:
                 continue
             record = {"id": len(entries) + 1, "heading": r["heading"], "text": line}
             cost = (
@@ -161,6 +184,28 @@ def evidence_lines(items, budget=2000):
                         "start": start,
                         "end": start + len(line),
                         "quote": line,
+                        "evidence_id": evidence_id,
+                        "locator": (
+                            {
+                                "kind": "pdf",
+                                "page": loc["page"],
+                                "bbox": loc["spans"][start]["bbox"],
+                                "size": loc["size"],
+                                "region": start,
+                                **(
+                                    {"table": loc["spans"][start]["table"]}
+                                    if "table" in loc["spans"][start]
+                                    else {}
+                                ),
+                            }
+                            if pdf
+                            else {
+                                "kind": "markdown",
+                                "line": line_no,
+                                "start": start,
+                                "end": start + len(line),
+                            }
+                        ),
                         "url": "/api/sources/" + r["id"],
                     },
                 )
@@ -222,6 +267,47 @@ current on-call person's name. For partial supply a concise search query for the
 For clarify supply the question to ask the employee. For answer and insufficient leave missing empty."""
 
 
+async def infer(subject, client, dependencies, body):
+    with timing.stage("model"):
+        async with AsyncExitStack() as stack:
+            async with transaction() as db:
+                await guard(db, subject, dependencies)
+                stream = await stack.enter_async_context(
+                    client.stream(
+                        "POST",
+                        os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+                        + "/api/chat",
+                        json=body,
+                    )
+                )
+                stream.raise_for_status()
+                lines = stream.aiter_lines()
+                first = await anext(
+                    lines
+                )  # Model has accepted input before a waiting withdrawal commits.
+            packet = json.loads(first)
+            parts = [packet.get("message", {}).get("content", "")]
+            first_seen = bool(parts[0])
+            if first_seen:
+                timing.first_content()
+            async for line in lines:
+                packet = json.loads(line)
+                if packet.get("error"):
+                    raise RuntimeError("Reader failed")
+                content = packet.get("message", {}).get("content", "")
+                if content and not first_seen:
+                    timing.first_content()
+                    first_seen = True
+                parts.append(content)
+            if not packet.get("done"):
+                raise RuntimeError("Reader stream ended early")
+    timing.model_stats(packet)
+    counts = {
+        k: packet[k] for k in ("prompt_eval_count", "eval_count", "done_reason") if k in packet
+    }
+    return "".join(parts), counts
+
+
 async def read(subject, query, entries, client, dependencies):
     if not entries:
         return Selection(status="insufficient", ids=[], missing=""), {}
@@ -252,34 +338,9 @@ async def read(subject, query, entries, client, dependencies):
             "num_predict": 260 if len(parts) == 2 else 180,
         },
     }
-    async with AsyncExitStack() as stack:
-        async with transaction() as db:
-            await guard(db, subject, dependencies)
-            stream = await stack.enter_async_context(
-                client.stream(
-                    "POST",
-                    os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-                    + "/api/chat",
-                    json=body,
-                )
-            )
-            stream.raise_for_status()
-            lines = stream.aiter_lines()
-            first = await anext(
-                lines
-            )  # Model has accepted input before a waiting withdrawal commits.
-        packet = json.loads(first)
-        parts = [packet.get("message", {}).get("content", "")]
-        async for line in lines:
-            packet = json.loads(line)
-            if packet.get("error"):
-                raise RuntimeError("Reader failed")
-            parts.append(packet.get("message", {}).get("content", ""))
-        if not packet.get("done"):
-            raise RuntimeError("Reader stream ended early")
-    counts = {k: packet[k] for k in ("prompt_eval_count", "eval_count") if k in packet}
+    output, counts = await infer(subject, client, dependencies, body)
     try:
-        choice = schema.model_validate_json("".join(parts))
+        choice = schema.model_validate_json(output)
         if isinstance(choice, TwoPartSelection):
             choice = combine([choice.first, choice.second], question_parts(query))
     except ValidationError:

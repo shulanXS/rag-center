@@ -1,0 +1,152 @@
+{
+  "33633838ca34b2a7": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Correct venue. The conclusion omits search indexing, which the frozen rubric requires."
+  },
+  "7501e262bda4c44c": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Both halves of the 24-hour automated-survey statement are quoted."
+  },
+  "e837a95f67bf9caa": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The universal feedback tag is explicit."
+  },
+  "63154f496b498eb6": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "CI shell command and both flags match the quotation."
+  },
+  "a51f4924ad75c26a": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The deployment instruction explicitly names mimirtool rules sync."
+  },
+  "a7632b45b623443a": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "UTF-8 is explicitly scoped to string request bodies."
+  },
+  "0bcb7021463a0ca0": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The decimal separator and locale qualification match."
+  },
+  "e23cd7918d51aa81": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The dot is the required separator, as quoted."
+  },
+  "57f72c18119360ff": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "The answer supplies the correct cookie setting and also invents an unresolved part."
+  },
+  "436ccd096b07304e": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Each part states the correct action and cites an applicable instruction."
+  },
+  "4812fd6ded2ee8ee": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "The suffix is supported; the quoted file paths do not explicitly identify the integration framework as RSpec."
+  },
+  "8e3f318ccea10e2d": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Directory and suffix conventions are documented, but none of the attached excerpts identifies RSpec."
+  },
+  "8849df3e9f89b330": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Gives the unlimited value but leaves the POST status codes unanswered."
+  },
+  "91e35d73c90cfa74": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Gives the unlimited value but leaves the POST status codes unanswered."
+  },
+  "232e2073b793a54a": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Omits HTTPX and says curl follows a redirect by default. The cited behavior requires --location."
+  },
+  "2ef2da49a5ff73c7": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Describes methods on followed redirects but does not answer the HTTPX default."
+  },
+  "15343e9db4cf69c2": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Identifies process improvement but marks the optionality of retros as missing."
+  },
+  "cb6d2e3541d7b5a1": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Marks optionality missing even though one attached excerpt answers it."
+  },
+  "a7e0d0df9aaeb3bd": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Abstains on an answerable cross-host redirect rule."
+  },
+  "8c81d847d0932d65": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Provides mutually inconsistent rules. Zero restores the default backoff; the no-wait claim contradicts the quote."
+  },
+  "cd3321f56daf5498": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Top-level API opt-out and trust_env=False are explicit."
+  },
+  "3209414398e6b8a8": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The CI convention names shfmt, and the private approver is correctly marked missing."
+  },
+  "ac364e6dd7912d2c": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The shfmt check ran and passed. That corroborates the stated tool name. The approval record is correctly missing."
+  },
+  "ea0ed39b9a523dcc": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "The excerpt ends mid-sentence at 'will be'. It gives the timing without establishing automatic delivery to the customer."
+  },
+  "51466c551a3b6a2a": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Correctly leaves the latest duration unknown but fails to supply the documented integration framework."
+  },
+  "faa564ba682d93a4": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Correct unlimited value and explicit gap for the individual download."
+  },
+  "72bbe38d60a94cf8": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Specifically abstains on the private note author."
+  },
+  "d20bc8731deafb75": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Specifically abstains on the actual measured latency."
+  },
+  "7b8893b96f89ed28": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Specifically abstains on the currently deployed commit."
+  },
+  "384afe7712f0e361": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Specifically abstains on the customer's survey score."
+  }
+}

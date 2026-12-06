@@ -1,0 +1,96 @@
+{
+  "handoff_passed": 8,
+  "handoff_requests": 8,
+  "historical_handoff_502": 8,
+  "windows": [
+    {
+      "round": 1,
+      "passed": true,
+      "completed": 31,
+      "failed": 0,
+      "dropped": 0,
+      "per_question": {
+        "0": 6,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5
+      },
+      "p95_ms": 11654.5,
+      "ordinary_p95_ms": 11740.45,
+      "compound_p95_ms": 4132.5
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "completed": 30,
+      "failed": 0,
+      "dropped": 0,
+      "per_question": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5
+      },
+      "p95_ms": 11704.6,
+      "ordinary_p95_ms": 11766.25,
+      "compound_p95_ms": 4107.85
+    },
+    {
+      "round": 3,
+      "passed": true,
+      "completed": 30,
+      "failed": 0,
+      "dropped": 0,
+      "per_question": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5
+      },
+      "p95_ms": 12005.5,
+      "ordinary_p95_ms": 12147.45,
+      "compound_p95_ms": 4386.25
+    }
+  ],
+  "median_window_p95_ms": 11704.6,
+  "total_completed": 91,
+  "recovery_calls_in_load": 0,
+  "quality_passed": true,
+  "long_form_quality_passed": true,
+  "passed": true,
+  "historical_success_latency_median_of_window_p95_ms": {
+    "single_question_ms": 3774.4,
+    "multi_question_ms": 5120.25,
+    "final_response_ms": 5082
+  },
+  "success_latency_median_of_window_p95_ms": {
+    "single_question_ms": 11766.25,
+    "multi_question_ms": 4132.5,
+    "final_response_ms": 11704.6
+  },
+  "historical_completed": 75,
+  "historical_failed": 15,
+  "successful_latency_ratio_to_historical": {
+    "single_question_ms": 3.117,
+    "multi_question_ms": 0.807,
+    "final_response_ms": 2.303
+  },
+  "earlier_latency_budget_met": false,
+  "measured_handoffs": 15,
+  "load_primary_completed_at_360": 15,
+  "workload_answers_by_status": {
+    "answer": 76,
+    "insufficient": 15
+  },
+  "active_windows_elapsed_seconds": [
+    302.78,
+    299.27,
+    299.13
+  ]
+}

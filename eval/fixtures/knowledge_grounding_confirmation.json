@@ -1,0 +1,196 @@
+{
+  "reference": "Assistant-curated, fixed before running the NLI candidate. Six groups from other source documents than the 33-item developmental benchmark. Independent source text; counterfactual claims share facts within a group. No independent human labels.",
+  "groups": [
+    {
+      "split": "test",
+      "case": "budget-01",
+      "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+      "topic": "Technical Support in the Community Forum",
+      "source_card": "33633838ca34b2a7",
+      "item": 0,
+      "quotes": [
+        "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+        "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+      ],
+      "claims": [
+        {
+          "id": "budget-01-h1",
+          "text": "Community users can find forum solutions via search engines.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-01-h2",
+          "text": "Search engines cannot index solutions shared in the community forum.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-01-h3",
+          "text": "The forum guarantees a reply within a day.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "case": "budget-13",
+      "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+      "topic": "team achievements in retrospectives",
+      "source_card": "0bcabfa4a7c6b962",
+      "item": 1,
+      "quotes": [
+        "- It is not necessary to conduct a retro on every emergency.",
+        "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements."
+      ],
+      "claims": [
+        {
+          "id": "budget-13-h1",
+          "text": "The team need not run a retrospective after every emergency.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-13-h2",
+          "text": "A retrospective is mandatory after every emergency.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-13-h3",
+          "text": "The retrospective must finish within 24 hours of the emergency.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "case": "long-02",
+      "question": "I need to schedule the right customer support call. Compare discovery, troubleshooting, reset and review, and upgrade assistance: give the purpose and usual duration of each.",
+      "topic": "Discovery calls / Purpose",
+      "source_card": "6d1f8b71075f2d72",
+      "item": 0,
+      "quotes": [
+        "A Discovery call is a short call with the sole purpose of learning",
+        "enough to start troubleshooting asynchronously again."
+      ],
+      "claims": [
+        {
+          "id": "long-02-h1",
+          "text": "Discovery calls aim to gather enough information to resume asynchronous troubleshooting.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-02-h2",
+          "text": "The sole purpose of discovery calls is to resolve the problem synchronously.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-02-h3",
+          "text": "Every discovery call lasts exactly half an hour.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "case": "long-04",
+      "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+      "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+      "source_card": "1a9dc64e2a68275d",
+      "item": 3,
+      "quotes": [
+        "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+        "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+      ],
+      "claims": [
+        {
+          "id": "long-04-h1",
+          "text": "PoolTimeout can occur when a connection cannot be acquired from the pool in time.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-04-h2",
+          "text": "PoolTimeout specifically measures the time to transmit a chunk of the request body, rather than waiting for a connection.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-04-h3",
+          "text": "The default maximum waiting time to acquire a pooled connection is one second.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "case": "budget-16",
+      "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+      "topic": "How to ignore environment variables for a single request using top-level API",
+      "source_card": "e853392efe660be3",
+      "item": 0,
+      "quotes": [
+        "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:",
+        "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+      ],
+      "claims": [
+        {
+          "id": "budget-16-h1",
+          "text": "Setting trust_env to False can disable use of the environment for a top-level HTTPX request.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-16-h2",
+          "text": "HTTPX always ignores environment variables by default.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-16-h3",
+          "text": "HTTPX ignores environment variables only on Linux.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "case": "load-lodging",
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "topic": "FY2025 standard per diem \u00b7 p. 1 - 2025 lodging rate for CONUS",
+      "source_card": "load-lodging",
+      "item": 0,
+      "quotes": [
+        "2025. The standard CONUS lodging rate is increasing from $107 to $110."
+      ],
+      "claims": [
+        {
+          "id": "load-lodging-h1",
+          "text": "The new standard CONUS lodging rate is $110.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "load-lodging-h2",
+          "text": "The standard CONUS lodging rate fell from $110 to $107.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "load-lodging-h3",
+          "text": "The new standard lodging rate includes all state taxes.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    }
+  ]
+}

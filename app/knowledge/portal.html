@@ -19,21 +19,82 @@ article a{color:#0b584f;overflow-wrap:anywhere}small{color:#4b6662}#message{min-
 <script>
 const byId=id=>document.getElementById(id);
 fetch('/api/me',{cache:'no-store'}).then(async r=>{if(r.ok){const user=await r.json();const name=document.createElement('span');name.textContent=user.name;byId('account').replaceWith(name);}});
-byId('ask').addEventListener('submit',async event=>{
- event.preventDefault(); const q=byId('q').value.trim();
- if(!q) return;
- byId('submit').disabled=true; byId('message').textContent='Checking your sources…'; byId('results').replaceChildren();
- try {
-  const r=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
-  if(r.status===401){byId('message').textContent='Sign in to search the knowledge base.';return;}
-  if(r.status===409){byId('message').textContent='The available sources changed. Submit your question again.';return;}
-  if(!r.ok) throw Error();
-  const a=await r.json();
-  byId('message').textContent={answer:'Answer from your sources',partial:'The sources answer part of your question.',clarify:a.clarification,insufficient:'Your available sources do not establish an answer.'}[a.status];
-  for(const c of a.citations){const box=document.createElement('article'),quote=document.createElement('blockquote'),link=document.createElement('a');
-   quote.textContent=c.quote; link.href='/sources/'+encodeURIComponent(c.chunk)+'#L'+c.line;
-   link.textContent=c.document.split('/').pop()+' · line '+c.line; box.append(quote,link);byId('results').append(box);}
- }catch{byId('message').textContent='The service could not complete the request. Try again.';}
- finally{byId('submit').disabled=false;}
+function showAnswer(answer) {
+  byId('message').textContent = {
+    answer: 'Answer from your sources',
+    partial: 'The sources answer part of your question.',
+    clarify: answer.clarification,
+    insufficient: 'Your available sources do not establish an answer.'
+  }[answer.status];
+  const followupErrors = {
+    timeout: 'The additional source check timed out.',
+    invalid_output: 'The additional source check returned an invalid answer.'
+  };
+  if (followupErrors[answer.supplement_error]) {
+    byId('message').textContent += ' ' + followupErrors[answer.supplement_error];
+  }
+  const items = answer.items || [{topic: 'Sources', conclusion: '', citations: answer.citations}];
+  for (const item of items) {
+    const box = document.createElement('article');
+    const title = document.createElement('h2');
+    const conclusion = document.createElement('p');
+    title.textContent = item.topic;
+    conclusion.textContent = item.conclusion || (item.status === 'missing'
+      ? 'Your available sources do not establish this detail.' : '');
+    box.append(title, conclusion);
+    for (const citation of item.citations) {
+      const quote = document.createElement('blockquote');
+      const link = document.createElement('a');
+      const pdf = citation.locator?.kind === 'pdf';
+      quote.textContent = citation.quote;
+      link.href = '/sources/' + encodeURIComponent(citation.chunk) + (pdf
+        ? '?region=' + citation.locator.region : '#L' + citation.line);
+      link.textContent = citation.document.split('/').pop() + (pdf
+        ? ' · page ' + citation.locator.page : ' · line ' + citation.line);
+      box.append(quote, link);
+    }
+    byId('results').append(box);
+  }
+  const receipt = document.createElement('a');
+  receipt.href = '?answer=' + encodeURIComponent(answer.id);
+  receipt.textContent = 'Reopen this private answer';
+  byId('results').append(receipt);
+}
+async function loadAnswer(url, options) {
+  byId('submit').disabled = true;
+  byId('message').textContent = 'Checking your sources…';
+  byId('results').replaceChildren();
+  try {
+    const response = await fetch(url, {...options, cache: 'no-store'});
+    const errors = {
+      401: 'Sign in to view your answer.',
+      404: 'This answer is unavailable.',
+      409: 'The available sources changed. Submit your question again.',
+      502: 'The answer failed its evidence check. Submit your question again.',
+      504: 'The request timed out. Submit your question again.'
+    };
+    if (errors[response.status]) {
+      byId('message').textContent = errors[response.status];
+      return;
+    }
+    if (!response.ok) throw new Error();
+    showAnswer(await response.json());
+  } catch {
+    byId('message').textContent = 'The service could not complete the request. Try again.';
+  } finally {
+    byId('submit').disabled = false;
+  }
+}
+byId('ask').addEventListener('submit', event => {
+  event.preventDefault();
+  const question = byId('q').value.trim();
+  if (question) {
+    history.replaceState(null, '', location.pathname);
+    loadAnswer('/api/answers', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question})
+    });
+  }
 });
+const receiptId = new URLSearchParams(location.search).get('answer');
+if (receiptId) loadAnswer('/api/answers/' + encodeURIComponent(receiptId));
 </script></body></html>

@@ -1,0 +1,394 @@
+{
+  "paired_format": [
+    {
+      "id": "dev-01",
+      "format": "pdf",
+      "expected": [
+        "lodging"
+      ],
+      "retrieved": [
+        "lodging"
+      ],
+      "packed": [
+        "lodging"
+      ],
+      "cited": [
+        "lodging"
+      ],
+      "items": [
+        {
+          "topic": "FY2025 standard per diem \u00b7 p. 1",
+          "status": "supported",
+          "conclusion": "The standard FY2025 CONUS lodging rate is $110.",
+          "citations": [
+            {
+              "chunk": "6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c",
+              "document": "gsa/bulletin",
+              "revision": "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b",
+              "line": null,
+              "start": 7,
+              "end": 77,
+              "quote": "2025. The standard CONUS lodging rate is increasing from $107 to $110.",
+              "evidence_id": "6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c:None:7",
+              "locator": {
+                "kind": "pdf",
+                "page": 1,
+                "bbox": [
+                  72.01,
+                  359.69,
+                  461.97,
+                  371.69
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 7
+              },
+              "url": "/api/sources/6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        {
+          "prompt_eval_count": 1910,
+          "eval_count": 50
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "format": "pdf",
+      "expected": [
+        "rate",
+        "breakfast"
+      ],
+      "retrieved": [
+        "rate",
+        "breakfast"
+      ],
+      "packed": [
+        "rate",
+        "breakfast"
+      ],
+      "cited": [
+        "rate",
+        "breakfast"
+      ],
+      "items": [
+        {
+          "topic": "FY2025 standard CONUS M&IE rate",
+          "status": "supported",
+          "conclusion": "$68",
+          "citations": [
+            {
+              "chunk": "6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c",
+              "document": "gsa/bulletin",
+              "revision": "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b",
+              "line": null,
+              "start": 8,
+              "end": 256,
+              "quote": "The meals and incidental expenses (M&IE) reimbursement rates are also being revised for FY 2025; they were last revised in FY 2022. The M&IE NSA tiers are increasing from $59-$79 to $68-$92, and the standard M&IE rate is increasing from $59 to $68.",
+              "evidence_id": "6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c:None:8",
+              "locator": {
+                "kind": "pdf",
+                "page": 1,
+                "bbox": [
+                  72.01,
+                  385.49,
+                  534.85,
+                  425.09
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 8
+              },
+              "url": "/api/sources/6b3e527bff36e4993b93f0132e1d8bf0a01d903401e709d103426071bfab4e4c"
+            }
+          ]
+        },
+        {
+          "topic": "Complimentary hotel meal and its effect on per diem",
+          "status": "supported",
+          "conclusion": "Does not affect per diem.",
+          "citations": [
+            {
+              "chunk": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d",
+              "document": "gsa/meals",
+              "revision": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+              "line": 3,
+              "start": 0,
+              "end": 34,
+              "quote": "## 41 CFR 301-11.17 (2024 edition)",
+              "evidence_id": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d:3:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 3,
+                "start": 0,
+                "end": 34
+              },
+              "url": "/api/sources/7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d"
+            },
+            {
+              "chunk": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d",
+              "document": "gsa/meals",
+              "revision": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+              "line": 5,
+              "start": 0,
+              "end": 129,
+              "quote": "A meal provided by a common carrier or a complimentary meal provided by a hotel or motel does not change the authorized per diem.",
+              "evidence_id": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d:5:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 5,
+                "start": 0,
+                "end": 129
+              },
+              "url": "/api/sources/7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        {
+          "prompt_eval_count": 1937,
+          "eval_count": 109
+        }
+      ]
+    },
+    {
+      "id": "dev-01",
+      "format": "markdown",
+      "expected": [
+        "lodging"
+      ],
+      "retrieved": [
+        "lodging"
+      ],
+      "packed": [
+        "lodging"
+      ],
+      "cited": [
+        "lodging"
+      ],
+      "items": [
+        {
+          "topic": "FY2025 standard per diem lodging rate",
+          "status": "supported",
+          "conclusion": "The FY2025 standard CONUS lodging rate is $110.",
+          "citations": [
+            {
+              "chunk": "0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747",
+              "document": "gsa/bulletin",
+              "revision": "17450c262c369c8f9794c008930ab107c5a118109ea869f15a06ab2ad1b4a2f9",
+              "line": 8,
+              "start": 0,
+              "end": 70,
+              "quote": "2025. The standard CONUS lodging rate is increasing from $107 to $110.",
+              "evidence_id": "0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747:8:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 8,
+                "start": 0,
+                "end": 70
+              },
+              "url": "/api/sources/0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        {
+          "prompt_eval_count": 1897,
+          "eval_count": 47
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "format": "markdown",
+      "expected": [
+        "rate",
+        "breakfast"
+      ],
+      "retrieved": [
+        "rate",
+        "breakfast"
+      ],
+      "packed": [
+        "rate",
+        "breakfast"
+      ],
+      "cited": [
+        "rate",
+        "breakfast"
+      ],
+      "items": [
+        {
+          "topic": "FY2025 standard CONUS M&IE rate",
+          "status": "supported",
+          "conclusion": "$68",
+          "citations": [
+            {
+              "chunk": "0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747",
+              "document": "gsa/bulletin",
+              "revision": "17450c262c369c8f9794c008930ab107c5a118109ea869f15a06ab2ad1b4a2f9",
+              "line": 9,
+              "start": 0,
+              "end": 248,
+              "quote": "The meals and incidental expenses (M&IE) reimbursement rates are also being revised for FY 2025; they were last revised in FY 2022. The M&IE NSA tiers are increasing from $59-$79 to $68-$92, and the standard M&IE rate is increasing from $59 to $68.",
+              "evidence_id": "0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747:9:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 9,
+                "start": 0,
+                "end": 248
+              },
+              "url": "/api/sources/0885d69b02cf1429b95db3e1682f18d888ed8e6b309e334387ed29e1e6540747"
+            }
+          ]
+        },
+        {
+          "topic": "Complimentary hotel meal and its effect on per diem",
+          "status": "supported",
+          "conclusion": "Does not affect per diem.",
+          "citations": [
+            {
+              "chunk": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d",
+              "document": "gsa/meals",
+              "revision": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+              "line": 5,
+              "start": 0,
+              "end": 129,
+              "quote": "A meal provided by a common carrier or a complimentary meal provided by a hotel or motel does not change the authorized per diem.",
+              "evidence_id": "7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d:5:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 5,
+                "start": 0,
+                "end": 129
+              },
+              "url": "/api/sources/7649b7b229c54f051006e56dcdb75f87a4661f3ada05fda5ba6f7e863865540d"
+            }
+          ]
+        }
+      ],
+      "usage": [
+        {
+          "prompt_eval_count": 1930,
+          "eval_count": 105
+        }
+      ]
+    }
+  ],
+  "reranking": [
+    {
+      "id": "dev-01",
+      "arm": "bm25",
+      "expected": [
+        "lodging"
+      ],
+      "facts_in_evidence_budget": [
+        "lodging"
+      ]
+    },
+    {
+      "id": "dev-01",
+      "arm": "bm25-ce",
+      "expected": [
+        "lodging"
+      ],
+      "facts_in_evidence_budget": [
+        "lodging"
+      ]
+    },
+    {
+      "id": "dev-02",
+      "arm": "bm25",
+      "expected": [
+        "rate",
+        "breakfast"
+      ],
+      "facts_in_evidence_budget": [
+        "rate",
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-02",
+      "arm": "bm25-ce",
+      "expected": [
+        "rate",
+        "breakfast"
+      ],
+      "facts_in_evidence_budget": [
+        "rate",
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-03",
+      "arm": "bm25",
+      "expected": [
+        "breakfast"
+      ],
+      "facts_in_evidence_budget": [
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-03",
+      "arm": "bm25-ce",
+      "expected": [
+        "breakfast"
+      ],
+      "facts_in_evidence_budget": [
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-04",
+      "arm": "bm25",
+      "expected": [],
+      "facts_in_evidence_budget": []
+    },
+    {
+      "id": "dev-04",
+      "arm": "bm25-ce",
+      "expected": [],
+      "facts_in_evidence_budget": []
+    }
+  ],
+  "extractive": [
+    {
+      "id": "dev-01",
+      "status": "answer",
+      "matched": [
+        "lodging"
+      ]
+    },
+    {
+      "id": "dev-02",
+      "status": "answer",
+      "matched": [
+        "rate",
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-03",
+      "status": "answer",
+      "matched": [
+        "breakfast"
+      ]
+    },
+    {
+      "id": "dev-04",
+      "status": "insufficient",
+      "matched": []
+    }
+  ]
+}

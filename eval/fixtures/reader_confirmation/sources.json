@@ -1,0 +1,46 @@
+[
+  {
+    "document_id": "k8s/probes",
+    "path": "Kubernetes container probes",
+    "library": "engineering",
+    "uri": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "local": "probes.md",
+    "format": "markdown",
+    "upstream_sha256": "09ec405aba5238a00619cbd062e0cdee8a94eb06a0aa55bff329384bc99987f7",
+    "sha256": "08abd6c52c41510c61a1df4369a974b60acf1048c72c43b982591c5cb51f4f90",
+    "revision": "08abd6c52c41510c61a1df4369a974b60acf1048c72c43b982591c5cb51f4f90"
+  },
+  {
+    "document_id": "k8s/init",
+    "path": "Kubernetes init containers",
+    "library": "engineering",
+    "uri": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+    "local": "init.md",
+    "format": "markdown",
+    "upstream_sha256": "15e55747f10d3362ab844a9aa6a238115c4f77f90f4c17e42de25c452a684c07",
+    "sha256": "d24caae670d303455807327b5e13dc6d85b56435d2419df2cec86b3dccc55ce5",
+    "revision": "d24caae670d303455807327b5e13dc6d85b56435d2419df2cec86b3dccc55ce5"
+  },
+  {
+    "document_id": "wai/writing",
+    "path": "W3C WAI Writing for Web Accessibility",
+    "library": "editorial",
+    "uri": "https://www.w3.org/WAI/tips/writing/",
+    "local": "writing.md",
+    "format": "markdown",
+    "upstream_sha256": "d7c134c1f7dc3a542a7ca343e7ebb566438817bd5f9dfc2d4c544ecb49c160d7",
+    "sha256": "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42",
+    "revision": "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42"
+  },
+  {
+    "document_id": "nara/top-ten",
+    "path": "NARA Top 10 Principles for Plain Language",
+    "library": "editorial",
+    "uri": "https://www.archives.gov/files/open/plain-writing/plain-language-top-ten.pdf",
+    "local": "ten.pdf",
+    "format": "pdf",
+    "upstream_sha256": "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52",
+    "sha256": "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52",
+    "revision": "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52"
+  }
+]

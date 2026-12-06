@@ -1,0 +1,31 @@
+{
+  "holdout-02": {
+    "pre_window": [],
+    "ranks": {
+      "notify": [
+        9
+      ]
+    }
+  },
+  "holdout-08": {
+    "pre_window": [],
+    "ranks": {
+      "annual": [
+        5
+      ]
+    }
+  },
+  "holdout-14": {
+    "pre_window": [
+      "gacba"
+    ],
+    "ranks": {
+      "notify": [
+        7
+      ],
+      "gacba": [
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "reason": "k6 elapsed time exceeded the configured window plus its 130-second grace and 5 seconds of tolerance. Retest the entire pair.",
+  "states": {
+    "single": "interrupted",
+    "targeted": "interrupted"
+  }
+}

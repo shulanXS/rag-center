@@ -1,0 +1,13 @@
+{
+  "primary": "Paired whole-question pass on 32 frozen cases. Exact intended status, every requested gold meaning supported by its own attached quotation(s), all conditions correct, no unsupported substantive addition or invented gap. Accept equivalent authorized quotations; anchor recall is a separately reported diagnostic.",
+  "gaps": "An absent or partial answer must identify the unavailable requested fact, or ask for that record without implying a hidden source. A bare unrelated title, a guessed value, or declining an already answered item fails. For these explicit record questions the expected fully absent status is insufficient.",
+  "design": "Independent second cohort after rejecting the first candidate. Four different gold documents from Kubernetes, W3C WAI and NARA, same 23 distractors. Same strata, rubric, decision and inference budgets. No output inspected before locking the revised candidate. Semantic assessor is the implementing AI; arm labels masked. For an absent record, the named requested field or an equivalent explicit request for that record is sufficient.",
+  "decision": "Adopt the candidate if more whole questions pass, no newly unsupported substantive claim or unauthorized disclosure on a previously passing case, and no extra inference calls. Record all regressions, not just net gains. Otherwise retain the historical reader as default.",
+  "slices": [
+    "single",
+    "cross",
+    "conditional",
+    "partial",
+    "absent"
+  ]
+}

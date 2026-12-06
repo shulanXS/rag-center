@@ -1,0 +1,578 @@
+{
+  "holdout-02": {
+    "ranks": {
+      "notify": [
+        9
+      ]
+    },
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "How early should I notify the program analyst before transferring out of GSA?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1999,
+          "eval_count": 29
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-04": {
+    "ranks": {
+      "dispute": [
+        2
+      ]
+    },
+    "pre_window": [
+      "dispute"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Do unresolved disputed charges count toward the delinquency balance?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1971,
+          "eval_count": 33
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "dispute"
+    ]
+  },
+  "holdout-08": {
+    "ranks": {
+      "annual": [
+        5
+      ]
+    },
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "At what point in a travel card application must training already be complete?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1922,
+          "eval_count": 35
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-14": {
+    "ranks": {
+      "notify": [
+        7
+      ],
+      "gacba": [
+        1
+      ]
+    },
+    "pre_window": [
+      "gacba"
+    ],
+    "answer": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "When I change jobs at GSA how early do I notify the travel card analyst",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "is a centrally billed account exempt from Georgia state sales tax",
+          "status": "supported",
+          "conclusion": "Yes, centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+          "citations": [
+            {
+              "chunk": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f",
+              "document": "gsa/georgia",
+              "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+              "line": 6,
+              "start": 0,
+              "end": 83,
+              "quote": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+              "evidence_id": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f:6:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 6,
+                "start": 0,
+                "end": 83
+              },
+              "url": "/api/sources/3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f"
+            }
+          ]
+        }
+      ],
+      "answer": "Yes, centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+      "citations": [
+        {
+          "chunk": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f",
+          "document": "gsa/georgia",
+          "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+          "line": 6,
+          "start": 0,
+          "end": 83,
+          "quote": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+          "evidence_id": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f:6:0",
+          "locator": {
+            "kind": "markdown",
+            "line": 6,
+            "start": 0,
+            "end": 83
+          },
+          "url": "/api/sources/3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1955,
+          "eval_count": 83
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "gacba"
+    ]
+  },
+  "holdout-16": {
+    "ranks": {
+      "pay46": [
+        4
+      ],
+      "gawaive": [
+        1
+      ]
+    },
+    "pre_window": [
+      "pay46",
+      "gawaive"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What happens to a GSA card at 46 days from billing",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "Which account type waives the nightly fee for a federal room in Georgia",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 2043,
+          "eval_count": 63
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "pay46",
+      "gawaive"
+    ]
+  },
+  "holdout-17": {
+    "ranks": {
+      "current": [
+        1
+      ]
+    },
+    "pre_window": [
+      "current"
+    ],
+    "answer": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "Account status up to day 45",
+          "status": "supported",
+          "conclusion": "The account is current and no suspension procedures are initiated.",
+          "citations": [
+            {
+              "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 4,
+              "end": 103,
+              "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+              "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+              "locator": {
+                "kind": "pdf",
+                "page": 18,
+                "bbox": [
+                  72.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 4,
+                "table": {
+                  "row": 1,
+                  "cells": [
+                    [
+                      72.5,
+                      262.5,
+                      311.5,
+                      289.5
+                    ],
+                    [
+                      311.5,
+                      262.5,
+                      550.5,
+                      289.5
+                    ]
+                  ],
+                  "notes": [],
+                  "headers": [
+                    "Number of Calendar Days from Billing Date",
+                    "Suspension Procedure"
+                  ],
+                  "header_bbox": [
+                    72.5,
+                    219.5,
+                    550.5,
+                    262.5
+                  ]
+                }
+              },
+              "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+            }
+          ]
+        }
+      ],
+      "answer": "The account is current and no suspension procedures are initiated.",
+      "citations": [
+        {
+          "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 4,
+          "end": 103,
+          "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+          "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+          "locator": {
+            "kind": "pdf",
+            "page": 18,
+            "bbox": [
+              72.5,
+              262.5,
+              550.5,
+              289.5
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 4,
+            "table": {
+              "row": 1,
+              "cells": [
+                [
+                  72.5,
+                  262.5,
+                  311.5,
+                  289.5
+                ],
+                [
+                  311.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ]
+              ],
+              "notes": [],
+              "headers": [
+                "Number of Calendar Days from Billing Date",
+                "Suspension Procedure"
+              ],
+              "header_bbox": [
+                72.5,
+                219.5,
+                550.5,
+                262.5
+              ]
+            }
+          },
+          "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 2005,
+          "eval_count": 45
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "current"
+    ]
+  },
+  "holdout-20": {
+    "ranks": {
+      "may61": [
+        1
+      ]
+    },
+    "pre_window": [
+      "may61"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "At day 61 is suspension unconditional?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "Who may direct otherwise?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1982,
+          "eval_count": 50
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "may61"
+    ]
+  },
+  "holdout-23": {
+    "ranks": {
+      "flcert": [
+        1
+      ],
+      "flask": [
+        1
+      ]
+    },
+    "pre_window": [
+      "flcert",
+      "flask"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Does Florida require the exemption certificate?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "May a merchant still ask for it?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 991,
+          "eval_count": 51
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "flcert",
+      "flask"
+    ]
+  },
+  "holdout-24": {
+    "ranks": {
+      "gafee": [
+        1
+      ],
+      "gawaive": [
+        1
+      ]
+    },
+    "pre_window": [
+      "gafee",
+      "gawaive"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Does the Georgia $5 nightly fee apply to a federal room paid for with a centrally billed card?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1594,
+          "eval_count": 42
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "gafee",
+      "gawaive"
+    ]
+  },
+  "holdout-30": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What transaction ID is on my last rental car receipt?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1895,
+          "eval_count": 28
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-31": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Which individual signed my last exemption form?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1456,
+          "eval_count": 29
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-32": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What is the current name of my assigned travel card program analyst?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1855,
+          "eval_count": 30
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  }
+}

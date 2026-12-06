@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "budget-02",
+    "budget-08",
+    "budget-09",
+    "budget-15",
+    "budget-20",
+    "budget-21",
+    "long-01",
+    "long-04"
+  ],
+  "rounds": 2,
+  "candidate_prompt_suffix": " Use compact JSON. Keep topics to short names. Answer each requested part once and omit repeated background. Retain required conditions, exceptions, and actionable steps.",
+  "alternative": "Interleaved, alternated order per case and round, same model, same index; warm both. Diagnostic concurrency one.",
+  "gate": "Screen only. Require at least 10% improvement in paired median wall latency, no baseline passing response lost, no additional unsupported answers or HTTP/receipt errors. A positive screen requires independent holdout and open-loop confirmation before deployment."
+}

@@ -1,5 +1,6 @@
 .env
 .venv/
+.rag-local/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -19,6 +20,11 @@ eval/results/*
 !eval/results/knowledge/
 eval/results/knowledge/*
 !eval/results/knowledge/release/
+!eval/results/knowledge/cross/
+!eval/results/knowledge/reader-audit/
+!eval/results/knowledge/evidence-release/
+!eval/results/knowledge/reader-output-budget/
+!eval/results/knowledge/grounding-profile/
 !eval/results/knowledge/cutover.json
 /build/
 /dist/

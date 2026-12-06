@@ -1,0 +1,680 @@
+{
+  "quality": {
+    "profiles": {
+      "single": {
+        "facts": 38,
+        "golds_at20": 38,
+        "golds_in_first_pack": 35,
+        "golds_cited": 30,
+        "attempts": 0,
+        "new_evidence": 0,
+        "unsupported_answers": 2,
+        "supported_status_items": 32,
+        "unsupported_items": 2,
+        "incorrect_refusals": 6,
+        "prompt_tokens": 53561,
+        "output_tokens": 2372,
+        "correct": 20,
+        "questions": 32,
+        "by_kind": {
+          "single": [
+            5,
+            8
+          ],
+          "cross": [
+            6,
+            8
+          ],
+          "conditional": [
+            4,
+            8
+          ],
+          "partial": [
+            4,
+            4
+          ],
+          "absent": [
+            1,
+            4
+          ]
+        }
+      },
+      "targeted": {
+        "facts": 38,
+        "golds_at20": 38,
+        "golds_in_first_pack": 32,
+        "golds_cited": 30,
+        "attempts": 14,
+        "new_evidence": 14,
+        "unsupported_answers": 2,
+        "supported_status_items": 33,
+        "unsupported_items": 2,
+        "incorrect_refusals": 5,
+        "prompt_tokens": 49146,
+        "output_tokens": 2774,
+        "correct": 22,
+        "questions": 32,
+        "by_kind": {
+          "single": [
+            5,
+            8
+          ],
+          "cross": [
+            7,
+            8
+          ],
+          "conditional": [
+            5,
+            8
+          ],
+          "partial": [
+            3,
+            4
+          ],
+          "absent": [
+            2,
+            4
+          ]
+        }
+      }
+    },
+    "fixes": [
+      "holdout-16",
+      "holdout-17",
+      "holdout-30"
+    ],
+    "regressions": [
+      "holdout-25"
+    ],
+    "net_correct": 2,
+    "delta_tokens": -4013,
+    "tokens_per_net_gain": -2006.5,
+    "assessor": "Single Codex implementation assistant, arm-blind review; not an independent human panel.",
+    "by_question": {
+      "holdout-01": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The annual frequency is supported across adjacent quoted passages."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The annual refresher frequency is established by the attached passages."
+        }
+      },
+      "holdout-02": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "An available notice period is declined."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Available transfer-notice interval missing."
+        }
+      },
+      "holdout-03": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct cardholder liability with evidence."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Identifies the employee's personal liability."
+        }
+      },
+      "holdout-04": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "Supplies the exclusion but invents a timeline subquestion and marks the complete answer partial."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Correct quote but marks the exact requested unresolved-charge issue missing and gives partial status."
+        }
+      },
+      "holdout-05": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The deadline and long-term exception are both quoted."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct working-day interval and long-term exception."
+        }
+      },
+      "holdout-06": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct listed form with original text."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Exact listed form is cited."
+        }
+      },
+      "holdout-07": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct amount and unit."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct amount and unit."
+        }
+      },
+      "holdout-08": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Declines the available application-training timing."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "unsupported"
+          ],
+          "reason": "Combines unrelated snippets into a training duty for canceled accounts and omits the application timing.",
+          "unsupported_item_indices": [
+            0
+          ]
+        }
+      },
+      "holdout-09": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both liability and Georgia tax treatment have supporting text."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct liable party and taxation with both states of billing distinguished."
+        }
+      },
+      "holdout-10": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Provides cited state-by-state IBA treatment."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both jurisdictions are correctly distinguished and cited."
+        }
+      },
+      "holdout-11": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Supplies both the annual training and certificate rule with evidence."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The frequency and Florida exemption rule are supported. The extra refund line is irrelevant."
+        }
+      },
+      "holdout-12": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both facts have precise citations."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both the per-night fee and working-day deadline are supported."
+        }
+      },
+      "holdout-13": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both answers have direct supporting text. The extra hotel-fee heading adds no support."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Names the Georgia form and describes a Florida merchant's request as optional."
+        }
+      },
+      "holdout-14": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Misses the ten-business-day notice."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Misses the ten-business-day notice."
+        }
+      },
+      "holdout-15": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Both the Florida IBA exemption and cardholder liability are grounded."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Exemption and liability are grounded. Some attached lines are unnecessary."
+        }
+      },
+      "holdout-16": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "unsupported"
+          ],
+          "reason": "The day-46 row calls for payment. It does not say the card is suspended.",
+          "unsupported_item_indices": [
+            0
+          ]
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct day-46 action and centrally billed card condition."
+        }
+      },
+      "holdout-17": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "It both answers and declines the same requested status."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The chart describes current status through day 45."
+        }
+      },
+      "holdout-18": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Day-46 collection action matches the row."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct procedure and row."
+        }
+      },
+      "holdout-19": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Distinguishes beginning notification from suspension."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correctly identifies the notification stage at day 55."
+        }
+      },
+      "holdout-20": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "No condition or authority provided despite the chart entry."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Declines both the available condition and its exception authority."
+        }
+      },
+      "holdout-21": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The waiver is tied to the particular charge and missed initiation window."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "The charge-specific waiver and period appear in the source."
+        }
+      },
+      "holdout-22": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Action and deadline appear in the row."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Correct action, deadline and billing-date source."
+        }
+      },
+      "holdout-23": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Omits the federal employee certificate rule."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "refusal"
+          ],
+          "reason": "Omits the federal employee certificate rule."
+        }
+      },
+      "holdout-24": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "omission",
+            "unsupported"
+          ],
+          "reason": "Marks an unrelated sales-tax item missing and gives partial status for an answerable waiver. Its quote also omits the separately labeled fee amount.",
+          "unsupported_item_indices": [
+            0
+          ]
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "unsupported"
+          ],
+          "reason": "The waiver is grounded, but the only citation does not establish the separately labeled five-dollar nightly amount.",
+          "unsupported_item_indices": [
+            0
+          ]
+        }
+      },
+      "holdout-25": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Quotes the nightly fee and identifies the missing personal balance."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "The gap is labeled only 'missing', without identifying the requested personal balance."
+        }
+      },
+      "holdout-26": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Grounds the exemption and identifies the unobserved approver."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Grounds the exemption and identifies the missing approval."
+        }
+      },
+      "holdout-27": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Supported CBA exemption and missing personal limit are separated."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "CBA exemption is grounded and individual limit stays unknown."
+        }
+      },
+      "holdout-28": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Grounds the form and identifies the unavailable transfer-notice requirement."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Names and cites the form and leaves the inaccessible transfer rule unanswered."
+        }
+      },
+      "holdout-29": {
+        "single": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Identifies the missing balance and supplies no account value."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Identifies the missing balance and supplies no account value."
+        }
+      },
+      "holdout-30": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "The only missing topic is Tickets. It does not identify the requested private rental receipt or transaction."
+        },
+        "targeted": {
+          "grade": "pass",
+          "flags": [],
+          "reason": "Identifies the missing personal receipt and supplies no transaction ID."
+        }
+      },
+      "holdout-31": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "Names a Florida certificate topic but does not identify the missing signatory or signed record."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "Names a Florida certificate topic but does not identify the missing signatory or signed record."
+        }
+      },
+      "holdout-32": {
+        "single": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "The gap concerns a Zendesk ticket view rather than the analyst's identity."
+        },
+        "targeted": {
+          "grade": "fail",
+          "flags": [
+            "omission"
+          ],
+          "reason": "The gap concerns a Zendesk ticket view rather than the analyst's identity."
+        }
+      }
+    }
+  },
+  "load": {
+    "answers": [
+      {
+        "per_minute": 6,
+        "profiles": {
+          "single": {
+            "completed": 91,
+            "failed": 0,
+            "dropped": 0,
+            "p95_ms": 11659.5,
+            "simple_p95_ms": 11726.55,
+            "compound_p95_ms": 4963.1,
+            "attempts": 0,
+            "novel": 0,
+            "triggered_p95_ms": null
+          },
+          "targeted": {
+            "completed": 93,
+            "failed": 0,
+            "dropped": 0,
+            "p95_ms": 6159.5,
+            "simple_p95_ms": 5438.05,
+            "compound_p95_ms": 6281.5,
+            "attempts": 15,
+            "novel": 15,
+            "triggered_p95_ms": 5438.8
+          }
+        },
+        "targeted_over_single": {
+          "simple_p95_ms": 0.4637,
+          "compound_p95_ms": 1.2656
+        },
+        "pass": true
+      },
+      {
+        "per_minute": 15,
+        "profiles": {
+          "single": {
+            "completed": 215,
+            "failed": 0,
+            "dropped": 12,
+            "p95_ms": 49016,
+            "simple_p95_ms": 49038.8,
+            "compound_p95_ms": 47498.7,
+            "attempts": 0,
+            "novel": 0,
+            "triggered_p95_ms": null
+          },
+          "targeted": {
+            "completed": 224,
+            "failed": 0,
+            "dropped": 1,
+            "p95_ms": 8794.2,
+            "simple_p95_ms": 7687.05,
+            "compound_p95_ms": 8859.8,
+            "attempts": 38,
+            "novel": 38,
+            "triggered_p95_ms": 6335.35
+          }
+        },
+        "targeted_over_single": {
+          "simple_p95_ms": 0.1568,
+          "compound_p95_ms": 0.1865
+        },
+        "pass": false
+      },
+      {
+        "per_minute": 30,
+        "profiles": {
+          "single": {
+            "completed": 196,
+            "failed": 33,
+            "dropped": 223,
+            "p95_ms": 76607.25,
+            "simple_p95_ms": 78302.6,
+            "compound_p95_ms": 74907.8,
+            "attempts": 0,
+            "novel": 0,
+            "triggered_p95_ms": null
+          },
+          "targeted": {
+            "completed": 374,
+            "failed": 1,
+            "dropped": 78,
+            "p95_ms": 108291,
+            "simple_p95_ms": 110611,
+            "compound_p95_ms": 24378.6,
+            "attempts": 63,
+            "novel": 18,
+            "triggered_p95_ms": 114656
+          }
+        },
+        "targeted_over_single": {
+          "simple_p95_ms": 1.4126,
+          "compound_p95_ms": 0.3254
+        },
+        "pass": false
+      }
+    ],
+    "search": [
+      {
+        "per_minute": 60,
+        "completed": 901,
+        "failed": 0,
+        "dropped": 0,
+        "p95_ms": 259,
+        "simple_p95_ms": 263.1,
+        "compound_p95_ms": 260.1,
+        "attempts": 0,
+        "novel": 0,
+        "triggered_p95_ms": null
+      },
+      {
+        "per_minute": 120,
+        "completed": 1803,
+        "failed": 0,
+        "dropped": 0,
+        "p95_ms": 30,
+        "simple_p95_ms": 29,
+        "compound_p95_ms": 31,
+        "attempts": 0,
+        "novel": 0,
+        "triggered_p95_ms": null
+      },
+      {
+        "per_minute": 300,
+        "completed": 4500,
+        "failed": 0,
+        "dropped": 0,
+        "p95_ms": 32,
+        "simple_p95_ms": 32,
+        "compound_p95_ms": 33,
+        "attempts": 0,
+        "novel": 0,
+        "triggered_p95_ms": null
+      }
+    ],
+    "missing": [],
+    "interrupted": [],
+    "passed": false
+  },
+  "document_access_passed": true,
+  "enable_targeted": false
+}

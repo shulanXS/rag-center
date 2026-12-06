@@ -1,0 +1,22 @@
+[
+  {
+    "account": "hr",
+    "question": "Do unresolved disputed charges count toward the delinquency balance?",
+    "status": "answer",
+    "reopened": true,
+    "items": 1,
+    "citations": 1,
+    "reader_calls": 1,
+    "supplement": false
+  },
+  {
+    "account": "employee",
+    "question": "What transaction ID is on my last rental car receipt?",
+    "status": "insufficient",
+    "reopened": true,
+    "items": 1,
+    "citations": 0,
+    "reader_calls": 1,
+    "supplement": false
+  }
+]

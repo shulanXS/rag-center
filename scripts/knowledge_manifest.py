@@ -46,6 +46,13 @@ def main():
             Path("scripts/bench/knowledge_arrivals.js"),
         ]
     )
+    if any(d.get("format") == "pdf" for d in catalog):
+        files.extend(sorted(Path("ops/knowledge/finance").glob("*")))
+        files.extend(sorted(Path("scripts").glob("knowledge_cross*.py")))
+        files.extend(sorted(Path("eval/fixtures").glob("knowledge_cross*")))
+        files.extend(
+            map(Path, ["scripts/knowledge_pdf.py", "uv.lock", "app/knowledge/portal.html"])
+        )
     with httpx.Client(trust_env=False) as client:
         tag = os.environ.get("KNOWLEDGE_READER", "qwen2.5:latest")
         reader = next(
@@ -95,7 +102,10 @@ def main():
         },
         "document_count": len(catalog),
         "chunks": sum(len(d["chunks"]) for d in catalog),
-        "public_source_revisions": {d["project"]: d["revision"] for d in catalog},
+        "public_source_revisions": {
+            (d.get("document_id") or d["project"]): d["revision"] for d in catalog
+        },
+        "base_commit": output("git", "rev-parse", "HEAD"),
         "generation": hashlib.sha256(
             (MODEL_REV + json.dumps(catalog, sort_keys=True)).encode()
         ).hexdigest(),

@@ -47,6 +47,9 @@ INSERT INTO knowledge.state(singleton,active) VALUES(true,NULL) ON CONFLICT DO N
 CREATE TABLE IF NOT EXISTS knowledge.access(subject text NOT NULL REFERENCES policy.employee,
  library text NOT NULL, PRIMARY KEY(subject,library));
 CREATE TABLE IF NOT EXISTS knowledge.withdrawn(document text PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS knowledge.document_acl(
+ library text NOT NULL, document text NOT NULL, readers text[] NOT NULL,
+ PRIMARY KEY(library,document));
 CREATE TABLE IF NOT EXISTS knowledge.vector_cache(key text PRIMARY KEY, embedding vector(384) NOT NULL);
 CREATE TABLE IF NOT EXISTS knowledge.chunk(generation text NOT NULL,id text NOT NULL,library text NOT NULL,
  document text NOT NULL, revision text NOT NULL, uri text NOT NULL,heading text NOT NULL,
@@ -55,6 +58,9 @@ CREATE TABLE IF NOT EXISTS knowledge.chunk(generation text NOT NULL,id text NOT 
  PRIMARY KEY(generation,id));
 CREATE TABLE IF NOT EXISTS knowledge.outbox(generation text PRIMARY KEY, delivered boolean NOT NULL DEFAULT false);
 ALTER TABLE knowledge.chunk ADD COLUMN IF NOT EXISTS context jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE knowledge.chunk ADD COLUMN IF NOT EXISTS locator jsonb;
+ALTER TABLE knowledge.chunk ALTER COLUMN first_line DROP NOT NULL;
+ALTER TABLE knowledge.chunk ALTER COLUMN last_line DROP NOT NULL;
 ALTER TABLE knowledge.state ADD COLUMN IF NOT EXISTS pending text;
 ALTER TABLE knowledge.outbox ADD COLUMN IF NOT EXISTS expected int;
 CREATE TABLE IF NOT EXISTS knowledge.answer(id uuid PRIMARY KEY,subject text NOT NULL,
@@ -97,8 +103,13 @@ async def publish(catalog):
         raise ValueError("An empty snapshot requires an explicit withdrawal")
     gen = digest(MODEL_REV + json.dumps(catalog, sort_keys=True))
     chunks, missing = [], {}
+    identities = set()
     for d in catalog:
-        document = d["project"] + "/" + d["path"]
+        document = d.get("document_id") or d["project"] + "/" + d["path"]
+        identity = (d["library"], document)
+        if identity in identities:
+            raise ValueError(f"Multiple revisions for one active document: {identity}")
+        identities.add(identity)
         for c in d["chunks"]:
             text = c["retrieval_text"]
             key = digest(MODEL_REV + "\0" + text)
@@ -113,6 +124,7 @@ async def publish(catalog):
                         c.get("first_col", 0),
                         c["text"],
                     ]
+                    + ([c["locator"]] if c.get("locator") else [])
                 )
             )
             chunks.append(
@@ -131,6 +143,7 @@ async def publish(catalog):
                     text,
                     key,
                     Jsonb(c.get("context", [])),
+                    Jsonb(c["locator"]) if c.get("locator") else None,
                 )
             )
             missing[key] = text
@@ -153,8 +166,9 @@ async def publish(catalog):
         async with transaction() as db:
             async with db.cursor() as cur:
                 await cur.executemany(
-                    """INSERT INTO knowledge.chunk VALUES(
-                    %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
+                    """INSERT INTO knowledge.chunk (generation,id,library,document,revision,uri,heading,
+                    first_line,last_line,first_col,body,retrieval,vector_key,context,locator) VALUES(
+                    %s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
                     chunks,
                 )
             await db.execute(
@@ -265,6 +279,14 @@ async def project(client, gen, count):
             ):
                 raise RuntimeError("Incomplete search index")
     async with transaction() as db:
+        from .permissions import carry_restrictions
+
+        state = await one(
+            db, "SELECT active FROM knowledge.state WHERE pending=%s FOR UPDATE", (gen,)
+        )
+        if state is None:
+            return
+        await carry_restrictions(db, state["active"], gen)
         await db.execute("UPDATE knowledge.outbox SET delivered=true WHERE generation=%s", (gen,))
         await db.execute(
             "UPDATE knowledge.state SET active=%s,pending=NULL WHERE pending=%s", (gen, gen)
@@ -286,10 +308,28 @@ async def main():
     p = argparse.ArgumentParser()
     p.add_argument(
         "action",
-        choices=["init", "import", "drain", "worker", "withdraw", "restore", "grant", "revoke"],
+        choices=[
+            "init",
+            "import",
+            "drain",
+            "worker",
+            "withdraw",
+            "restore",
+            "grant",
+            "revoke",
+            "restrict",
+            "inherit",
+        ],
     )
     p.add_argument("args", nargs="*")
     a = p.parse_args()
+    if a.action in ("restrict", "inherit"):
+        from .permissions import set_readers
+
+        library, document, *readers = a.args
+        if a.action == "inherit" and readers:
+            p.error("inherit takes only a library and document")
+        return await set_readers(library, document, readers if a.action == "restrict" else None)
     if a.action == "init":
         return await init()
     if a.action in ("import", "drain", "worker"):

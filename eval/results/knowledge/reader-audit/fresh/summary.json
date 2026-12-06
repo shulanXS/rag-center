@@ -1,0 +1,348 @@
+{
+  "old": {
+    "passed": 16,
+    "single": 4,
+    "at20": 36,
+    "packed": 29,
+    "cited": 24,
+    "calls": 32,
+    "cross": 3,
+    "conditional": 3,
+    "partial": 4,
+    "absent": 2
+  },
+  "new": {
+    "passed": 4,
+    "single": 0,
+    "at20": 36,
+    "packed": 29,
+    "cited": 0,
+    "calls": 32,
+    "cross": 0,
+    "conditional": 0,
+    "partial": 0,
+    "absent": 4
+  },
+  "paired": {
+    "fresh-01": {
+      "old": {
+        "pass": true,
+        "reason": "October explicitly cited."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-02": {
+      "old": {
+        "pass": false,
+        "reason": "Correct removal decision plus an invented unresolved removal item."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-03": {
+      "old": {
+        "pass": true,
+        "reason": "Council is supported by explicit instruction."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-04": {
+      "old": {
+        "pass": true,
+        "reason": "Uppercase L and its rationale are supported."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-05": {
+      "old": {
+        "pass": false,
+        "reason": "Name-to-submultiple relation unsupported by the two isolated symbols; also duplicates the item as missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Available prefix names declined twice."
+      }
+    },
+    "fresh-06": {
+      "old": {
+        "pass": true,
+        "reason": "Identifies Beta 1 with explicit source."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-07": {
+      "old": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-08": {
+      "old": {
+        "pass": false,
+        "reason": "Adds a separate 12-month item with only a heading; the question only requested development duration."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-09": {
+      "old": {
+        "pass": true,
+        "reason": "Both October and two years supported by respective sources."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both facts refused."
+      }
+    },
+    "fresh-10": {
+      "old": {
+        "pass": false,
+        "reason": "Beta rule missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both facts refused."
+      }
+    },
+    "fresh-11": {
+      "old": {
+        "pass": false,
+        "reason": "Release-candidate rule missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested decisions declined."
+      }
+    },
+    "fresh-12": {
+      "old": {
+        "pass": false,
+        "reason": "Applies the 3.13+ schedule to 3.12."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Durations and authority both declined."
+      }
+    },
+    "fresh-13": {
+      "old": {
+        "pass": false,
+        "reason": "Omits 2021 count and cited entries do not show 24."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Neither count supplied."
+      }
+    },
+    "fresh-14": {
+      "old": {
+        "pass": true,
+        "reason": "Both new names and no-space rule have direct evidence."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested decisions declined."
+      }
+    },
+    "fresh-15": {
+      "old": {
+        "pass": true,
+        "reason": "All exceptions and the spaced percentage have supporting quotes."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested facts declined."
+      }
+    },
+    "fresh-16": {
+      "old": {
+        "pass": false,
+        "reason": "Omitted the prefix-stacking decision."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested facts declined."
+      }
+    },
+    "fresh-17": {
+      "old": {
+        "pass": true,
+        "reason": "Correct table choice with row."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-18": {
+      "old": {
+        "pass": true,
+        "reason": "Correct grouped value with direct table and text evidence."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-19": {
+      "old": {
+        "pass": false,
+        "reason": "Reports the requested range as partial with an invented gap."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-20": {
+      "old": {
+        "pass": false,
+        "reason": "Correct form accompanied by an unasked missing numerical grouping topic."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-21": {
+      "old": {
+        "pass": false,
+        "reason": "Cited example with two candidates does not establish a third; unrequested missing risks."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-22": {
+      "old": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-23": {
+      "old": {
+        "pass": true,
+        "reason": "Gives the supported on-demand cadence."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined an answerable request."
+      }
+    },
+    "fresh-24": {
+      "old": {
+        "pass": false,
+        "reason": "Enhancement policy declined; no enhancement applies to the API, not its tests."
+      },
+      "new": {
+        "pass": false,
+        "reason": "All requested policy facts declined."
+      }
+    },
+    "fresh-25": {
+      "old": {
+        "pass": true,
+        "reason": "Beta freeze and bug fixes supported, private ticket marked missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Beta policy incorrectly refused."
+      }
+    },
+    "fresh-26": {
+      "old": {
+        "pass": true,
+        "reason": "The four names are supported and the internal approver is missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Available four prefix names declined."
+      }
+    },
+    "fresh-27": {
+      "old": {
+        "pass": true,
+        "reason": "Correct leading zero and correctly scoped unknown date."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Available leading-zero answer declined."
+      }
+    },
+    "fresh-28": {
+      "old": {
+        "pass": true,
+        "reason": "Rationale supported; unavailable milestone kept separate."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Available liter rationale missing."
+      }
+    },
+    "fresh-29": {
+      "old": {
+        "pass": true,
+        "reason": "Balance serial number identifies the requested missing field."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Identifies the requested calibration-balance serial number."
+      }
+    },
+    "fresh-30": {
+      "old": {
+        "pass": true,
+        "reason": "Identifies missing internal rollout signatory."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Identifies missing internal rollout signatory."
+      }
+    },
+    "fresh-31": {
+      "old": {
+        "pass": false,
+        "reason": "Names the notebook entry but omits the requested technician identity."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Identifies the technician as missing."
+      }
+    },
+    "fresh-32": {
+      "old": {
+        "pass": false,
+        "reason": "Commit convention does not identify the missing deployed payroll hash."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Identifies the deployed build hash."
+      }
+    }
+  }
+}

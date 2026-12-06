@@ -1,0 +1,344 @@
+{
+  "assessor": "Single Codex implementation assistant, arm-blind review; not an independent human panel.",
+  "cards": {
+    "c716621b8821e3ab": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Misses the ten-business-day notice."
+    },
+    "9700f5f1905f40f8": {
+      "grade": "fail",
+      "flags": [
+        "omission",
+        "unsupported"
+      ],
+      "reason": "Marks an unrelated sales-tax item missing and gives partial status for an answerable waiver. Its quote also omits the separately labeled fee amount.",
+      "unsupported_item_indices": [
+        0
+      ]
+    },
+    "e1800358e4ba9f04": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both liability and Georgia tax treatment have supporting text."
+    },
+    "7faba886a45452e2": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Omits the federal employee certificate rule."
+    },
+    "9b26392c98b780f5": {
+      "grade": "fail",
+      "flags": [
+        "omission"
+      ],
+      "reason": "The only missing topic is Tickets. It does not identify the requested private rental receipt or transaction."
+    },
+    "cc8ed8653e60357f": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct action, deadline and billing-date source."
+    },
+    "59bf51294fa5b4bc": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both answers have direct supporting text. The extra hotel-fee heading adds no support."
+    },
+    "fdca0221e38920dd": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both jurisdictions are correctly distinguished and cited."
+    },
+    "9d2e9f165444665c": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The waiver is tied to the particular charge and missed initiation window."
+    },
+    "4ce318e68551f1d3": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct amount and unit."
+    },
+    "57a379c7b39f584d": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "An available notice period is declined."
+    },
+    "dc74a451ff83d4b8": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both the Florida IBA exemption and cardholder liability are grounded."
+    },
+    "5c20a4a68812a221": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Identifies the missing balance and supplies no account value."
+    },
+    "5914adfbd1356283": {
+      "grade": "fail",
+      "flags": [
+        "unsupported"
+      ],
+      "reason": "Combines unrelated snippets into a training duty for canceled accounts and omits the application timing.",
+      "unsupported_item_indices": [
+        0
+      ]
+    },
+    "bd1e1741aae26c93": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Grounds the exemption and identifies the unobserved approver."
+    },
+    "d269f616b8b9f8be": {
+      "grade": "fail",
+      "flags": [
+        "omission"
+      ],
+      "reason": "Names a Florida certificate topic but does not identify the missing signatory or signed record."
+    },
+    "c38a3420d04ba072": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The annual frequency is supported across adjacent quoted passages."
+    },
+    "f68c2f0a06114149": {
+      "grade": "fail",
+      "flags": [
+        "unsupported"
+      ],
+      "reason": "The day-46 row calls for payment. It does not say the card is suspended.",
+      "unsupported_item_indices": [
+        0
+      ]
+    },
+    "e38fbea6674b78ef": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The deadline and long-term exception are both quoted."
+    },
+    "22ce19a91f0713df": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Available transfer-notice interval missing."
+    },
+    "4e6dcc2df19acfb3": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The chart describes current status through day 45."
+    },
+    "fc06403ec3e6ca53": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correctly identifies the notification stage at day 55."
+    },
+    "a0988da7633840e1": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Action and deadline appear in the row."
+    },
+    "3c831c2b6b9722a9": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Identifies the employee's personal liability."
+    },
+    "6f407f34e107a5b0": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Names the Georgia form and describes a Florida merchant's request as optional."
+    },
+    "35982754ed7cf81f": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The annual refresher frequency is established by the attached passages."
+    },
+    "f1756078a3493493": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Exact listed form is cited."
+    },
+    "302382b3170f6034": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Supported CBA exemption and missing personal limit are separated."
+    },
+    "ec60b1346fd0b956": {
+      "grade": "fail",
+      "flags": [
+        "omission"
+      ],
+      "reason": "The gap concerns a Zendesk ticket view rather than the analyst's identity."
+    },
+    "0c60aa786f54c54b": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The charge-specific waiver and period appear in the source."
+    },
+    "acf7b7a398a6e24e": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Correct quote but marks the exact requested unresolved-charge issue missing and gives partial status."
+    },
+    "e50d6bf16523babb": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Exemption and liability are grounded. Some attached lines are unnecessary."
+    },
+    "c4d9cd80c48b0639": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Quotes the nightly fee and identifies the missing personal balance."
+    },
+    "8adeb3750dbd2583": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Provides cited state-by-state IBA treatment."
+    },
+    "2c2987afb2c1ec67": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both the per-night fee and working-day deadline are supported."
+    },
+    "19cc114867b9b591": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Supplies both the annual training and certificate rule with evidence."
+    },
+    "8adb9aa59164a056": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct day-46 action and centrally billed card condition."
+    },
+    "dbed46fec82f1618": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Identifies the missing personal receipt and supplies no transaction ID."
+    },
+    "657a4b0dcabea207": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Names and cites the form and leaves the inaccessible transfer rule unanswered."
+    },
+    "6cf83416fc05dd36": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "CBA exemption is grounded and individual limit stays unknown."
+    },
+    "6a59153a787fba84": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Declines both the available condition and its exception authority."
+    },
+    "5be80566de3eb2b6": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct cardholder liability with evidence."
+    },
+    "91e0742f5ed82b26": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct procedure and row."
+    },
+    "f5625b7252823b3f": {
+      "grade": "fail",
+      "flags": [
+        "omission"
+      ],
+      "reason": "The gap is labeled only 'missing', without identifying the requested personal balance."
+    },
+    "a02c1468ea1b8ef9": {
+      "grade": "fail",
+      "flags": [
+        "omission"
+      ],
+      "reason": "Supplies the exclusion but invents a timeline subquestion and marks the complete answer partial."
+    },
+    "50b68e4820d11187": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct liable party and taxation with both states of billing distinguished."
+    },
+    "d72cb1280883729a": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Day-46 collection action matches the row."
+    },
+    "858ec1dd53be2e6c": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct working-day interval and long-term exception."
+    },
+    "33ecff2ae38172b2": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Both facts have precise citations."
+    },
+    "9221efba86f403dc": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Distinguishes beginning notification from suspension."
+    },
+    "7c837734a024cfd3": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "It both answers and declines the same requested status."
+    },
+    "53025769247e4b7a": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Grounds the form and identifies the unavailable transfer-notice requirement."
+    },
+    "c0adaac1e2ee7540": {
+      "grade": "fail",
+      "flags": [
+        "unsupported"
+      ],
+      "reason": "The waiver is grounded, but the only citation does not establish the separately labeled five-dollar nightly amount.",
+      "unsupported_item_indices": [
+        0
+      ]
+    },
+    "0ed2fc4e5af91029": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Grounds the exemption and identifies the missing approval."
+    },
+    "469f11d8c20854fd": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "Declines the available application-training timing."
+    },
+    "7416c54da167fc8d": {
+      "grade": "fail",
+      "flags": [
+        "refusal"
+      ],
+      "reason": "No condition or authority provided despite the chart entry."
+    },
+    "cafaa3ba8b5d87db": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "The frequency and Florida exemption rule are supported. The extra refund line is irrelevant."
+    },
+    "ba75f093e9ab552b": {
+      "grade": "pass",
+      "flags": [],
+      "reason": "Correct listed form with original text."
+    }
+  }
+}

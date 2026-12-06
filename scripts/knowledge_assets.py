@@ -26,6 +26,9 @@ def fetch(url, file, *, expected_sha256=None):
     tmp.replace(file)
 
 
+NLI_MODEL = "cross-encoder/nli-deberta-v3-small"
+NLI_SHA = "fa2804872c3b4bd748f38c0185cc85775361e735"
+NLI_WEIGHTS_SHA256 = "ebc79588dd73ccfb6a3f6078519cfbf512c5305384c5ea1845bc71cd32216e86"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 RERANK_SHA = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
 READER_SHA = "a09a35458c702b33eeacc393d103063234e8bc28"
@@ -57,9 +60,24 @@ def weights(root):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("asset", choices=["reranker", "reader", "encoder"])
+    p.add_argument("asset", choices=["reranker", "reader", "encoder", "nli"])
     p.add_argument("root", type=Path)
     a = p.parse_args()
+    if a.asset == "nli":
+        for name in (
+            "config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "special_tokens_map.json",
+            "added_tokens.json",
+            "model.safetensors",
+        ):
+            fetch(
+                f"https://huggingface.co/{NLI_MODEL}/resolve/{NLI_SHA}/{name}",
+                a.root / "nli" / name,
+                expected_sha256=NLI_WEIGHTS_SHA256 if name == "model.safetensors" else None,
+            )
+        return
     if a.asset == "encoder":
         weights(a.root)
         return

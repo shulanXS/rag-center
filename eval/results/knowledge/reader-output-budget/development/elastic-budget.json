@@ -1,0 +1,2406 @@
+[
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "Support arranges an out-of-office ticket handoff by reviewing and assigning unassigned tickets, updating the Zendesk field `Handover Status`, and scheduling a knowledge transfer session if needed.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 73,
+            "start": 0,
+            "end": 177,
+            "quote": "1. Assign the ticket by clicking `take it`. It is important that you also perform an update (such as adding an internal note or sending a customer update) to document your work.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:73:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 73,
+              "start": 0,
+              "end": 177
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 74,
+            "start": 0,
+            "end": 67,
+            "quote": "1. Set the Zendesk field `Handover Status` to `Handover Completed`.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:74:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 74,
+              "start": 0,
+              "end": 67
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave uses the OOO Ticket Summary macro to document their tickets and add themselves to the ticket's CC list. This is recommended for high-priority tickets or when taking three or more days of PTO.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 11,
+            "start": 0,
+            "end": 38,
+            "quote": "### Using the OOO Ticket Summary macro",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:11:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 11,
+              "start": 0,
+              "end": 38
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          },
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "Upon returning from PTO, Support Engineers apply the `General::Return from OOO` macro to their active tickets and review the status before resuming work. This ensures that automatic unassignment behavior is turned off.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 82,
+            "start": 0,
+            "end": 243,
+            "quote": "Tip: you can use the [Zendesk bulk edit functionality](https://support.zendesk.com/hc/en-us/articles/4408886890906-Managing-tickets-in-bulk) to apply the macro to multiple tickets at once. Please exercise caution when using this functionality.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:82:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 82,
+              "start": 0,
+              "end": 243
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      },
+      {
+        "topic": "Before Going on PTO",
+        "status": "supported",
+        "conclusion": "Support Engineers can choose to document their tickets by making a list or taking screenshots for reference and understand the automation rules regarding ticket unassignment. For solved tickets and Severity 2 and above tickets, specific macros are applied.",
+        "citations": [
+          {
+            "chunk": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 19,
+            "start": 0,
+            "end": 180,
+            "quote": "- Optional: You may choose to document your tickets by making a list or taking a screenshot, including the description and ID numbers. This can serve as a helpful backup reference.",
+            "evidence_id": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6:19:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 19,
+              "start": 0,
+              "end": 180
+            },
+            "url": "/api/sources/7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6"
+          },
+          {
+            "chunk": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 20,
+            "start": 0,
+            "end": 237,
+            "quote": "- Understand Automation: A ticket will automatically be unassigned and placed onto the Global Queue when the assignee has used the OOO macros and is marked as unavailable in the Out of Office app, and the customer responds to the ticket.",
+            "evidence_id": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6:20:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 20,
+              "start": 0,
+              "end": 237
+            },
+            "url": "/api/sources/7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 44,
+            "start": 0,
+            "end": 23,
+            "quote": "#### For solved tickets",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:44:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 44,
+              "start": 0,
+              "end": 23
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 46,
+            "start": 0,
+            "end": 98,
+            "quote": "Solved tickets can reopen if the customer replies. We need to apply the OOO macro to them as well.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:46:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 46,
+              "start": 0,
+              "end": 98
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 48,
+            "start": 0,
+            "end": 81,
+            "quote": "1. In Zendesk click on your profile icon on the top right and then \"View profile\"",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:48:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 48,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 49,
+            "start": 0,
+            "end": 65,
+            "quote": "2. Under \"status: solved\" select the tickets by adding a checkbox",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:49:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 49,
+              "start": 0,
+              "end": 65
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 50,
+            "start": 0,
+            "end": 64,
+            "quote": "3. Click on the black \"Edit X ticket(s)\" button on the top right",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:50:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 50,
+              "start": 0,
+              "end": 64
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 51,
+            "start": 0,
+            "end": 27,
+            "quote": "4. Apply \"OOO Solved\" macro",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:51:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 51,
+              "start": 0,
+              "end": 27
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 53,
+            "start": 0,
+            "end": 119,
+            "quote": "This ensures those tickets are properly unassigned and returned to the queue if a customer responds while you are away.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:53:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 53,
+              "start": 0,
+              "end": 119
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 22,
+            "start": 0,
+            "end": 37,
+            "quote": "#### For Severity 2 and Above Tickets",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:22:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 22,
+              "start": 0,
+              "end": 37
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 24,
+            "start": 0,
+            "end": 59,
+            "quote": "When planning PTO with high-priority tickets in your queue:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:24:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 24,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 26,
+            "start": 0,
+            "end": 66,
+            "quote": "1. Find an appropriate assignee through the following progression:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:26:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 26,
+              "start": 0,
+              "end": 66
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          }
+        ]
+      },
+      {
+        "topic": "Handling Solved Tickets",
+        "status": "supported",
+        "conclusion": "Solved tickets can reopen if the customer replies. The OOO macro needs to be applied to these tickets as well.",
+        "citations": [
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 44,
+            "start": 0,
+            "end": 23,
+            "quote": "#### For solved tickets",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:44:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 44,
+              "start": 0,
+              "end": 23
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 46,
+            "start": 0,
+            "end": 98,
+            "quote": "Solved tickets can reopen if the customer replies. We need to apply the OOO macro to them as well.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:46:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 46,
+              "start": 0,
+              "end": 98
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 48,
+            "start": 0,
+            "end": 81,
+            "quote": "1. In Zendesk click on your profile icon on the top right and then \"View profile\"",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:48:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 48,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 49,
+            "start": 0,
+            "end": 65,
+            "quote": "2. Under \"status: solved\" select the tickets by adding a checkbox",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:49:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 49,
+              "start": 0,
+              "end": 65
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 50,
+            "start": 0,
+            "end": 64,
+            "quote": "3. Click on the black \"Edit X ticket(s)\" button on the top right",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:50:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 50,
+              "start": 0,
+              "end": 64
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 51,
+            "start": 0,
+            "end": 27,
+            "quote": "4. Apply \"OOO Solved\" macro",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:51:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 51,
+              "start": 0,
+              "end": 27
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 53,
+            "start": 0,
+            "end": 119,
+            "quote": "This ensures those tickets are properly unassigned and returned to the queue if a customer responds while you are away.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:53:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 53,
+              "start": 0,
+              "end": 119
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          }
+        ]
+      },
+      {
+        "topic": "Handing Over Severity 2 and Above Tickets",
+        "status": "supported",
+        "conclusion": "For high-priority tickets (Severity 2 and above), Support Engineers should find an appropriate assignee through a specific progression and conduct a warm handover with the new assignee.",
+        "citations": [
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 24,
+            "start": 0,
+            "end": 59,
+            "quote": "When planning PTO with high-priority tickets in your queue:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:24:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 24,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 26,
+            "start": 0,
+            "end": 66,
+            "quote": "1. Find an appropriate assignee through the following progression:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:26:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 26,
+              "start": 0,
+              "end": 66
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 27,
+            "start": 0,
+            "end": 44,
+            "quote": "   - Check for colleagues on the same shift.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:27:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 27,
+              "start": 0,
+              "end": 44
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 28,
+            "start": 0,
+            "end": 74,
+            "quote": "   - Check regional support channels if no one is available on your shift.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:28:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 28,
+              "start": 0,
+              "end": 74
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 29,
+            "start": 0,
+            "end": 59,
+            "quote": "   - If no assignee can be found, escalate to your manager.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:29:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 29,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 30,
+            "start": 0,
+            "end": 49,
+            "quote": "1. Conduct a warm handover with the new assignee:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:30:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 30,
+              "start": 0,
+              "end": 49
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 31,
+            "start": 0,
+            "end": 68,
+            "quote": "   - Schedule a pairing session or have a detailed Slack discussion.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:31:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 31,
+              "start": 0,
+              "end": 68
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 32,
+            "start": 0,
+            "end": 75,
+            "quote": "   - Walk through the ticket details, customer context, and current status.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:32:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 32,
+              "start": 0,
+              "end": 75
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 33,
+            "start": 0,
+            "end": 87,
+            "quote": "   - Apply the `General::OOO Ticket Summary` macro using the below Flow Chart Workflow.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:33:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 33,
+              "start": 0,
+              "end": 87
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 34,
+            "start": 0,
+            "end": 53,
+            "quote": "   - The new Assignee takes assignment of the ticket.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:34:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 34,
+              "start": 0,
+              "end": 53
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 463,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "Support arranges an out-of-office ticket handoff by reviewing and assigning unassigned tickets, updating the Zendesk field `Handover Status`, and scheduling a knowledge transfer session if needed.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 73,
+            "start": 0,
+            "end": 177,
+            "quote": "1. Assign the ticket by clicking `take it`. It is important that you also perform an update (such as adding an internal note or sending a customer update) to document your work.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:73:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 73,
+              "start": 0,
+              "end": 177
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 74,
+            "start": 0,
+            "end": 67,
+            "quote": "1. Set the Zendesk field `Handover Status` to `Handover Completed`.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:74:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 74,
+              "start": 0,
+              "end": 67
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave uses the OOO Ticket Summary macro to document their tickets and add themselves to the ticket's CC list. This is recommended for high-priority tickets or when taking three or more days of PTO.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 11,
+            "start": 0,
+            "end": 38,
+            "quote": "### Using the OOO Ticket Summary macro",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:11:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 11,
+              "start": 0,
+              "end": 38
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          },
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "Upon returning from PTO, Support Engineers apply the `General::Return from OOO` macro to their active tickets and review the status before resuming work. This ensures that automatic unassignment behavior is turned off.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 82,
+            "start": 0,
+            "end": 243,
+            "quote": "Tip: you can use the [Zendesk bulk edit functionality](https://support.zendesk.com/hc/en-us/articles/4408886890906-Managing-tickets-in-bulk) to apply the macro to multiple tickets at once. Please exercise caution when using this functionality.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:82:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 82,
+              "start": 0,
+              "end": 243
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      },
+      {
+        "topic": "Before Going on PTO",
+        "status": "supported",
+        "conclusion": "Support Engineers can choose to document their tickets by making a list or taking screenshots for reference and understand the automation rules regarding ticket unassignment. For solved tickets and Severity 2 and above tickets, specific macros are applied.",
+        "citations": [
+          {
+            "chunk": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 19,
+            "start": 0,
+            "end": 180,
+            "quote": "- Optional: You may choose to document your tickets by making a list or taking a screenshot, including the description and ID numbers. This can serve as a helpful backup reference.",
+            "evidence_id": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6:19:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 19,
+              "start": 0,
+              "end": 180
+            },
+            "url": "/api/sources/7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6"
+          },
+          {
+            "chunk": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 20,
+            "start": 0,
+            "end": 237,
+            "quote": "- Understand Automation: A ticket will automatically be unassigned and placed onto the Global Queue when the assignee has used the OOO macros and is marked as unavailable in the Out of Office app, and the customer responds to the ticket.",
+            "evidence_id": "7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6:20:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 20,
+              "start": 0,
+              "end": 237
+            },
+            "url": "/api/sources/7e1d8d1b339488879c78cbafc4d02ff1ab36455da2376cbd15194ff4209caca6"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 44,
+            "start": 0,
+            "end": 23,
+            "quote": "#### For solved tickets",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:44:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 44,
+              "start": 0,
+              "end": 23
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 46,
+            "start": 0,
+            "end": 98,
+            "quote": "Solved tickets can reopen if the customer replies. We need to apply the OOO macro to them as well.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:46:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 46,
+              "start": 0,
+              "end": 98
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 48,
+            "start": 0,
+            "end": 81,
+            "quote": "1. In Zendesk click on your profile icon on the top right and then \"View profile\"",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:48:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 48,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 49,
+            "start": 0,
+            "end": 65,
+            "quote": "2. Under \"status: solved\" select the tickets by adding a checkbox",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:49:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 49,
+              "start": 0,
+              "end": 65
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 50,
+            "start": 0,
+            "end": 64,
+            "quote": "3. Click on the black \"Edit X ticket(s)\" button on the top right",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:50:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 50,
+              "start": 0,
+              "end": 64
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 51,
+            "start": 0,
+            "end": 27,
+            "quote": "4. Apply \"OOO Solved\" macro",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:51:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 51,
+              "start": 0,
+              "end": 27
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 53,
+            "start": 0,
+            "end": 119,
+            "quote": "This ensures those tickets are properly unassigned and returned to the queue if a customer responds while you are away.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:53:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 53,
+              "start": 0,
+              "end": 119
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 22,
+            "start": 0,
+            "end": 37,
+            "quote": "#### For Severity 2 and Above Tickets",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:22:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 22,
+              "start": 0,
+              "end": 37
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 24,
+            "start": 0,
+            "end": 59,
+            "quote": "When planning PTO with high-priority tickets in your queue:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:24:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 24,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 26,
+            "start": 0,
+            "end": 66,
+            "quote": "1. Find an appropriate assignee through the following progression:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:26:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 26,
+              "start": 0,
+              "end": 66
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          }
+        ]
+      },
+      {
+        "topic": "Handling Solved Tickets",
+        "status": "supported",
+        "conclusion": "Solved tickets can reopen if the customer replies. The OOO macro needs to be applied to these tickets as well.",
+        "citations": [
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 44,
+            "start": 0,
+            "end": 23,
+            "quote": "#### For solved tickets",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:44:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 44,
+              "start": 0,
+              "end": 23
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 46,
+            "start": 0,
+            "end": 98,
+            "quote": "Solved tickets can reopen if the customer replies. We need to apply the OOO macro to them as well.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:46:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 46,
+              "start": 0,
+              "end": 98
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 48,
+            "start": 0,
+            "end": 81,
+            "quote": "1. In Zendesk click on your profile icon on the top right and then \"View profile\"",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:48:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 48,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 49,
+            "start": 0,
+            "end": 65,
+            "quote": "2. Under \"status: solved\" select the tickets by adding a checkbox",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:49:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 49,
+              "start": 0,
+              "end": 65
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 50,
+            "start": 0,
+            "end": 64,
+            "quote": "3. Click on the black \"Edit X ticket(s)\" button on the top right",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:50:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 50,
+              "start": 0,
+              "end": 64
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 51,
+            "start": 0,
+            "end": 27,
+            "quote": "4. Apply \"OOO Solved\" macro",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:51:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 51,
+              "start": 0,
+              "end": 27
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          },
+          {
+            "chunk": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 53,
+            "start": 0,
+            "end": 119,
+            "quote": "This ensures those tickets are properly unassigned and returned to the queue if a customer responds while you are away.",
+            "evidence_id": "5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e:53:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 53,
+              "start": 0,
+              "end": 119
+            },
+            "url": "/api/sources/5c0b950145b363724cfaace04a33bd6c931e9fdd5ec5774992fa4cad277e198e"
+          }
+        ]
+      },
+      {
+        "topic": "Handing Over Severity 2 and Above Tickets",
+        "status": "supported",
+        "conclusion": "For high-priority tickets (Severity 2 and above), Support Engineers should find an appropriate assignee through a specific progression and conduct a warm handover with the new assignee.",
+        "citations": [
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 24,
+            "start": 0,
+            "end": 59,
+            "quote": "When planning PTO with high-priority tickets in your queue:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:24:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 24,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 26,
+            "start": 0,
+            "end": 66,
+            "quote": "1. Find an appropriate assignee through the following progression:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:26:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 26,
+              "start": 0,
+              "end": 66
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 27,
+            "start": 0,
+            "end": 44,
+            "quote": "   - Check for colleagues on the same shift.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:27:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 27,
+              "start": 0,
+              "end": 44
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 28,
+            "start": 0,
+            "end": 74,
+            "quote": "   - Check regional support channels if no one is available on your shift.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:28:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 28,
+              "start": 0,
+              "end": 74
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 29,
+            "start": 0,
+            "end": 59,
+            "quote": "   - If no assignee can be found, escalate to your manager.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:29:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 29,
+              "start": 0,
+              "end": 59
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 30,
+            "start": 0,
+            "end": 49,
+            "quote": "1. Conduct a warm handover with the new assignee:",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:30:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 30,
+              "start": 0,
+              "end": 49
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 31,
+            "start": 0,
+            "end": 68,
+            "quote": "   - Schedule a pairing session or have a detailed Slack discussion.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:31:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 31,
+              "start": 0,
+              "end": 68
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 32,
+            "start": 0,
+            "end": 75,
+            "quote": "   - Walk through the ticket details, customer context, and current status.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:32:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 32,
+              "start": 0,
+              "end": 75
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 33,
+            "start": 0,
+            "end": 87,
+            "quote": "   - Apply the `General::OOO Ticket Summary` macro using the below Flow Chart Workflow.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:33:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 33,
+              "start": 0,
+              "end": 87
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          },
+          {
+            "chunk": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 34,
+            "start": 0,
+            "end": 53,
+            "quote": "   - The new Assignee takes assignment of the ticket.",
+            "evidence_id": "b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de:34:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 34,
+              "start": 0,
+              "end": 53
+            },
+            "url": "/api/sources/b3d7d4626eb85848288c8ba4bcf27873aaf74f992eb19f6dce470330993f44de"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 463,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  },
+  {
+    "detail": null,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Ticket Handover Process",
+        "status": "supported",
+        "conclusion": "When taking over a ticket from a colleague who is on PTO, the Support Engineer should follow these steps: 1. Review unassigned tickets for your region from the Global Support Ticket View. 2. Assign the ticket by clicking `take it`. It's important to perform an update (such as adding an internal note or sending a customer update) to document work. 3. Set the Zendesk field `Handover Status` to `Handover Completed`. 4. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+        "citations": [
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 68,
+            "start": 0,
+            "end": 28,
+            "quote": "#### Ticket Handover Process",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:68:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 68,
+              "start": 0,
+              "end": 28
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 70,
+            "start": 0,
+            "end": 57,
+            "quote": "When taking over a ticket from a colleague who is on PTO:",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:70:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 70,
+              "start": 0,
+              "end": 57
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 72,
+            "start": 0,
+            "end": 81,
+            "quote": "1. Review unassigned tickets for your region from the Global Support Ticket View.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:72:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 72,
+              "start": 0,
+              "end": 81
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          },
+          {
+            "chunk": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 75,
+            "start": 0,
+            "end": 193,
+            "quote": "1. After the return date specified in the macro, you can liaise with the original engineer to hand the ticket back. If needed, schedule a knowledge transfer session with the returning engineer.",
+            "evidence_id": "633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3:75:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 75,
+              "start": 0,
+              "end": 193
+            },
+            "url": "/api/sources/633f148a44e573900f9383e80bc1760b3708c52f4ec34107db1bf0e228d643e3"
+          }
+        ]
+      },
+      {
+        "topic": "Using the OOO Ticket Summary macro",
+        "status": "supported",
+        "conclusion": "The Support Engineer going on leave will use the `General::OOO` macro to leave notes on currently Open, Pending and On-Hold tickets. This is recommended for all high-priority tickets or when taking three or more days of PTO. For pending tickets, they do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+        "citations": [
+          {
+            "chunk": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 13,
+            "start": 0,
+            "end": 481,
+            "quote": "As part of this workflow, the Support Engineer going on leave will leave notes on currently Open, Pending and On-Hold tickets with a macro. This macro will provide a summary of the ticket and add the Support Engineer to the ticket's CC list. It is recommended to follow this workflow for all high-priority tickets or when taking three or more days of PTO. Pending tickets do not need to be manually unassigned as the OOO macros enable automatic unassignment when customers respond.",
+            "evidence_id": "fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda:13:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 13,
+              "start": 0,
+              "end": 481
+            },
+            "url": "/api/sources/fd4f352626ddba3b167b9b6762c0bb65da91e0c8f3b83abfbb537e78e5d14bda"
+          }
+        ]
+      },
+      {
+        "topic": "Returning from PTO Process",
+        "status": "supported",
+        "conclusion": "When returning from PTO, the Support Engineer should: 1. Review the status of the tickets assigned to you before your PTO and coordinate with the new owner if it makes sense to reclaim ownership. 2. Apply the `General::Return from OOO` macro on all active tickets to ensure automatic unassignment behavior is turned off now that they are back.",
+        "citations": [
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 79,
+            "start": 0,
+            "end": 357,
+            "quote": "1. Optional: Review the status of the tickets assigned to you before your PTO. You can coordinate with the new owner if it makes sense to reclaim ownership. This could be beneficial if you have an established rapport with the customer, possess strong technical expertise on the issue, or had previously agreed to continue the investigation upon your return.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:79:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 79,
+              "start": 0,
+              "end": 357
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          },
+          {
+            "chunk": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8",
+            "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+            "revision": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+            "line": 80,
+            "start": 0,
+            "end": 178,
+            "quote": "1. Apply the `General::Return from OOO` macro on all of your active tickets. This is important to ensure the automatic unassignment behaviour is turned off now that you are back.",
+            "evidence_id": "afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8:80:0",
+            "locator": {
+              "kind": "markdown",
+              "line": 80,
+              "start": 0,
+              "end": 178
+            },
+            "url": "/api/sources/afa78eb0c99949c35a2d09c8cd2026099350baead904449e83fd6530b2c22ba8"
+          }
+        ]
+      }
+    ],
+    "model_usage": [
+      {
+        "prompt_eval_count": 1843,
+        "eval_count": 367,
+        "done_reason": "stop"
+      }
+    ],
+    "http": 200,
+    "receipt": true
+  }
+]

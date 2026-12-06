@@ -1,0 +1,49 @@
+[
+  {
+    "library": "finance",
+    "document_id": "gsa/bulletin",
+    "path": "FY2025 standard per diem",
+    "uri": "https://www.gsa.gov/system/files/FY25PerDiemBulletin.pdf",
+    "revision": "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b",
+    "sha256": "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b",
+    "url": "https://www.gsa.gov/system/files/FY25PerDiemBulletin.pdf",
+    "format": "pdf"
+  },
+  {
+    "library": "finance",
+    "document_id": "gsa/card",
+    "path": "Government travel charge card program",
+    "uri": "https://www.gsa.gov/directives/files/?file=2026-06%2FCC046840_final+directive_OAS+5740.1+CHGE+2%2C+Government+Travel+Charge+Card+Program.pdf",
+    "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+    "sha256": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+    "url": "https://www.gsa.gov/directives/files/?file=2026-06%2FCC046840_final+directive_OAS+5740.1+CHGE+2%2C+Government+Travel+Charge+Card+Program.pdf",
+    "format": "pdf"
+  },
+  {
+    "library": "finance",
+    "document_id": "gsa/meals",
+    "path": "Complimentary meals 41 CFR 301-11.17",
+    "uri": "https://www.govinfo.gov/content/pkg/CFR-2024-title41-vol4/xml/CFR-2024-title41-vol4-sec301-11-17.xml",
+    "revision": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+    "sha256": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+    "local": "meals.md"
+  },
+  {
+    "library": "finance",
+    "document_id": "gsa/georgia",
+    "path": "Georgia state travel taxes",
+    "uri": "https://smartpay.gsa.gov/smarttax/tax-information-by-state/georgia/",
+    "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+    "sha256": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+    "local": "georgia.md"
+  },
+  {
+    "library": "finance",
+    "document_id": "gsa/florida",
+    "path": "Florida state travel taxes",
+    "uri": "https://smartpay.gsa.gov/smarttax/tax-information-by-state/florida/",
+    "revision": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46",
+    "sha256": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46",
+    "local": "florida.md"
+  }
+]

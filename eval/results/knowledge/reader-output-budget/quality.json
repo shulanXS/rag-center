@@ -1,0 +1,19 @@
+{
+  "cases": 24,
+  "unique_cards": 32,
+  "before": {
+    "passed": 14,
+    "unsupported": 4,
+    "status_errors": 6,
+    "http_or_receipt_errors": 0
+  },
+  "after": {
+    "passed": 14,
+    "unsupported": 4,
+    "status_errors": 6,
+    "http_or_receipt_errors": 0
+  },
+  "passed_only_after": [],
+  "passed_only_before": [],
+  "quality_gate": true
+}

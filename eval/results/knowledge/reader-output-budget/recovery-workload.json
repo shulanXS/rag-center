@@ -1,0 +1,28 @@
+[
+  {
+    "kind": "compound",
+    "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?"
+  },
+  {
+    "kind": "compound",
+    "id": "long-01",
+    "question": "Walk me through a customer emergency retrospective from proposal to follow-up. How do we request it, choose a facilitator, prepare, run the discussion, and assign open actions with a deadline?"
+  },
+  {
+    "kind": "single",
+    "question": "Who personally approved my most recent hotel invoice?"
+  },
+  {
+    "kind": "compound",
+    "id": "long-04",
+    "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else."
+  },
+  {
+    "kind": "single",
+    "question": "How does Support arrange an out-of-office ticket handoff?"
+  },
+  {
+    "kind": "single",
+    "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?"
+  }
+]

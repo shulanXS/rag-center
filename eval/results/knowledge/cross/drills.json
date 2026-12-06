@@ -1,0 +1,103 @@
+{
+  "reader": "deterministic Ollama stream fixture; real API, PG, ES, encoder and PDF renderer",
+  "publication": {
+    "identical_import_bm25_scores_stable": true,
+    "identical_import_new_vectors": 0,
+    "new_generation_preserves_previous_bm25_scores": true,
+    "previous_visible_during_outage": true,
+    "recovered_from_outbox": true,
+    "delivery_ms": 285.7,
+    "modified_chunk_new_vectors": 1,
+    "delete_publish_ms": 103.5,
+    "old_revision_and_deleted_source_hidden": true
+  },
+  "three_identities": {
+    "dense/employee": {
+      "candidates": 20,
+      "input_chunks": 8,
+      "finance_inputs": [
+        "gsa/bulletin",
+        "gsa/florida",
+        "gsa/georgia"
+      ]
+    },
+    "dense/reviewer": {
+      "candidates": 20,
+      "input_chunks": 8,
+      "finance_inputs": [
+        "gsa/card",
+        "gsa/florida",
+        "gsa/georgia"
+      ]
+    },
+    "dense/no_finance": {
+      "candidates": 20,
+      "input_chunks": 7,
+      "finance_inputs": []
+    },
+    "bm25/employee": {
+      "candidates": 12,
+      "input_chunks": 8,
+      "finance_inputs": [
+        "gsa/florida",
+        "gsa/georgia",
+        "gsa/meals"
+      ]
+    },
+    "bm25/reviewer": {
+      "candidates": 20,
+      "input_chunks": 7,
+      "finance_inputs": [
+        "gsa/card",
+        "gsa/florida",
+        "gsa/georgia"
+      ]
+    },
+    "bm25/no_finance": {
+      "candidates": 5,
+      "input_chunks": 5,
+      "finance_inputs": []
+    },
+    "rrf/employee": {
+      "candidates": 20,
+      "input_chunks": 8,
+      "finance_inputs": [
+        "gsa/florida",
+        "gsa/georgia",
+        "gsa/meals"
+      ]
+    },
+    "rrf/reviewer": {
+      "candidates": 20,
+      "input_chunks": 7,
+      "finance_inputs": [
+        "gsa/card",
+        "gsa/florida",
+        "gsa/georgia"
+      ]
+    },
+    "rrf/no_finance": {
+      "candidates": 20,
+      "input_chunks": 7,
+      "finance_inputs": []
+    }
+  },
+  "legacy_receipt_reauthorized": true,
+  "uncited_document": "gsa/card",
+  "receipt_after_restrict": 409,
+  "forbidden_source_routes": 4,
+  "unauthorized_inputs": 0,
+  "reader_calls": 9,
+  "table_page": 18,
+  "table_region": 4,
+  "document_acl_survives_revision_and_rename": true,
+  "library_move_intersects_old_and_destination_acl": true,
+  "reintroduction_after_deletion_preserves_restriction": true,
+  "revoke_wait_ms_with_50ms_injected_hold": 56.1,
+  "model_calls_after_prior_revoke": 0,
+  "revoke_second_round_only_input": {
+    "model_calls": 2,
+    "status": 409,
+    "receipt_created": false
+  }
+}

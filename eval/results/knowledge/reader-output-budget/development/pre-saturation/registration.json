@@ -1,0 +1,9 @@
+{
+  "app/knowledge/reader.py": "830cffa3d586f94478d2e71f9d53f1d312b9698a5aa3ba2057c46b1511660bea",
+  "app/knowledge/service.py": "9dee3a798f4f7fcd9c8d3546da580d2aac18f555fc1bb32003b761a1b39fa003",
+  "eval/fixtures/knowledge_reader_budget.json": "c8520c2394b11eb03f9a253e31b33861420bc7bfdca95e27e846b832d35756e8",
+  "eval/fixtures/knowledge_cross_load.json": "0ec83c3ed1998d36e63a6aa5df8181d225ae19a034c78e6609664ba8767ff57a",
+  "eval/results/knowledge/evidence-release/evaluated-code.zip": "4f0333273d9f203551d5f0bcce4cdbc4d4af6992fc5a047f5ceca40160d8b340",
+  "scripts/bench/knowledge_arrivals.js": "d97158c436e2cb669cea65db32440af93f2b29f285ee2bdf34a2d761959afbbb",
+  "scripts/knowledge_reader_budget.py": "b665b59a78b097e7f565d89531de7b39110f06c1befda212289d1674e30563c6"
+}

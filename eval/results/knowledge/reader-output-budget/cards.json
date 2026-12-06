@@ -1,0 +1,851 @@
+{
+  "084266cd2c83daa3": {
+    "id": "budget-10",
+    "question": "Which framework runs integration tests for the reliability dashboards, and which filename suffix identifies their unit-test files?",
+    "required": [
+      "Ruby/RSpec is used for integration tests.",
+      "Unit-test files end in _test.jsonnet."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Conventions / Testing / RSpec Integration Tests",
+        "status": "supported",
+        "conclusion": "RSpec integration tests run for the reliability dashboards.",
+        "quotes": [
+          "Mirror directory structure under `spec/`, with `_spec.rb` suffix:",
+          "  - `dashboards/stage-groups/stage-group-dashboards.libsonnet` -> `spec/dashboards/stage-groups/stage-group-dashboards_spec.rb`"
+        ]
+      },
+      {
+        "topic": "Conventions / Testing / Jsonnet Unit Tests",
+        "status": "supported",
+        "conclusion": "The filename suffix for unit-test files is `_test.jsonnet`.",
+        "quotes": [
+          "Same directory as source, with `_test.jsonnet` suffix:",
+          "  - `services/stages.libsonnet`  -> `services/stages_test.jsonnet`",
+          "  - `libsonnet/toolinglinks/sentry.libsonnet`  -> `libsonnet/toolinglinks/sentry_test.jsonnet`"
+        ]
+      }
+    ]
+  },
+  "0bcabfa4a7c6b962": {
+    "id": "budget-13",
+    "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+    "required": [
+      "It is optional; its purpose is blameless identification of process improvements."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "customer emergency retrospective required every time",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "team achievements in retrospectives",
+        "status": "supported",
+        "conclusion": "The team should identify process improvements and improve their product to benefit all customers.",
+        "quotes": [
+          "The GitLab Support team puts a lot of effort into solving problems during customer emergencies. During emergencies, we sometimes identify challenges that are not limited to the specific customer we’re helping. Conducting retrospectives (or \"retros\") on these situations can help us to ensure we retain the insights we gain during these emergencies. The questions raised during retrospectives help us to improve our product and processes to the benefit of all.",
+          "- It is not necessary to conduct a retro on every emergency.",
+          "  - If during an emergency you think \"we really need a better way to deal with _that_ in the future\", you should probably conduct a retro on that emergency.",
+          "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements.",
+          "- :reminder_ribbon: Not every problem should lead to a new process to prevent them..",
+          "The findings from retros should be reviewed and addressed. Every suggestion should be taken seriously. However, each action item is not an obligation. The correct response might be \"yes, that is a problem but it is not a problem worth solving right now\". Over time, trends in retro findings will help to inform which problems we choose to solve."
+        ]
+      }
+    ]
+  },
+  "0bcb7021463a0ca0": {
+    "id": "budget-07",
+    "question": "What character does the curl manual require as the decimal separator for a fractional connection timeout?",
+    "required": [
+      "A dot (.), regardless of locale."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--connect-timeout decimal separator",
+        "status": "supported",
+        "conclusion": "The decimal value needs to be provided using a dot (.) as decimal separator - not the local version even if it might be using another separator.",
+        "quotes": [
+          "This option accepts decimal values (added in 7.32.0). The decimal value needs to be provided using a dot (.) as decimal separator - not the local version even if it might be using another separator.",
+          "The decimal value needs to be provided using a dot (.) as decimal separator - not the local version even if it might be using another separator."
+        ]
+      }
+    ]
+  },
+  "15da1da6c6dfe354": {
+    "id": "budget-15",
+    "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+    "required": [
+      "With --retry enabled, zero restores the default backoff."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--retry-delay with zero value",
+        "status": "supported",
+        "conclusion": "When the configured retry delay is zero, curl uses the default backoff time.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "# curl retry delay",
+          "# curl retry"
+        ]
+      },
+      {
+        "topic": "Behavior of retries when --retry-delay is set to zero",
+        "status": "supported",
+        "conclusion": "With a retry delay of zero, the exponential backoff algorithm is disabled and retries are attempted immediately with no delay between them.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+        ]
+      }
+    ]
+  },
+  "2721f49f2bee26e6": {
+    "id": "budget-10",
+    "question": "Which framework runs integration tests for the reliability dashboards, and which filename suffix identifies their unit-test files?",
+    "required": [
+      "Ruby/RSpec is used for integration tests.",
+      "Unit-test files end in _test.jsonnet."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Conventions / Testing / RSpec Integration Tests",
+        "status": "supported",
+        "conclusion": "RSpec integration tests run for the reliability dashboards.",
+        "quotes": [
+          "Mirror directory structure under `spec/`, with `_spec.rb` suffix:",
+          "  - `dashboards/stage-groups/stage-group-dashboards.libsonnet` -> `spec/dashboards/stage-groups/stage-group-dashboards_spec.rb`"
+        ]
+      },
+      {
+        "topic": "Conventions / Testing / Jsonnet Unit Tests",
+        "status": "supported",
+        "conclusion": "The filename suffix for unit-test files is `_test.jsonnet`.",
+        "quotes": [
+          "Same directory as source, with `_test.jsonnet` suffix:",
+          "- JsonnetUnit tests must stay in the same directory and have the same name as the jsonnet file being tested but ending in `_test.jsonnet`. Some examples:",
+          "  - `services/stages.libsonnet`  -> `services/stages_test.jsonnet`",
+          "  - `libsonnet/toolinglinks/sentry.libsonnet`  -> `libsonnet/toolinglinks/sentry_test.jsonnet`"
+        ]
+      }
+    ]
+  },
+  "33633838ca34b2a7": {
+    "id": "budget-01",
+    "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+    "required": [
+      "Community Forum is the official venue; search engines index its solutions."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Technical Support in the Community Forum",
+        "status": "supported",
+        "conclusion": "A community user should post a technical support question in the Community Forum.",
+        "quotes": [
+          "## Technical Support in the Community Forum",
+          "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+          "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+        ]
+      }
+    ]
+  },
+  "384afe7712f0e361": {
+    "id": "budget-24",
+    "question": "What satisfaction score did customer C-721 enter in the survey for their last closed ticket?",
+    "required": [],
+    "gap": "Customer C-721's survey response.",
+    "expected_status": "insufficient",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "What satisfaction score did customer C-721 enter in the survey for their last closed ticket?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "51466c551a3b6a2a": {
+    "id": "budget-19",
+    "question": "Which framework is used for reliability integration tests, and how long did our latest CI run of those tests take?",
+    "required": [
+      "Ruby/RSpec for integration tests."
+    ],
+    "gap": "Duration of the latest CI run.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Which framework is used for reliability integration tests",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "how long did our latest CI run of those tests take",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "57f72c18119360ff": {
+    "id": "budget-08",
+    "question": "Where should cookies be configured when sending requests through an HTTPX client instance?",
+    "required": [
+      "On the client instance."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Cookies in httpx Client instance",
+        "status": "supported",
+        "conclusion": "Cookies should be set on the client rather than on a per-request basis.",
+        "quotes": [
+          "## Cookies",
+          "If using a client instance, then cookies should always be set on the client rather than on a per-request basis."
+        ]
+      },
+      {
+        "topic": "Configuration of cookies in httpx Client instance",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "59f7c3f422f463ca": {
+    "id": "budget-03",
+    "question": "Which Zendesk tag should be applied whenever someone sends feedback about a ticket?",
+    "required": [
+      "Apply the feedback tag in all cases."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Workflow",
+        "status": "supported",
+        "conclusion": "Apply the `feedback` tag.",
+        "quotes": [
+          "In all cases, tag the ticket with the `feedback` tag. We may build a separate feedback channel, but until then, simply mark the Zendesk tickets for review. Our community team and support managers will work through these.",
+          "There may be cases where a customer will open a ticket to convey feedback on our products. When these tickets come in, post the feedback in the #product (or other appropriate) slack channel as well as a link to the ticket. Let the customer know that the feedback has been passed on to the product team. It may also be useful to ask if they have any other questions or feedback that they would like to convey. Prior to closing the ticket, tag the ticket with the `feedback` tag."
+        ]
+      }
+    ]
+  },
+  "63154f496b498eb6": {
+    "id": "budget-04",
+    "question": "Which formatting command does CI enforce for shell files in the reliability configuration repository?",
+    "required": [
+      "shfmt -i 2 -ci."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Conventions / Formatting - Shell",
+        "status": "supported",
+        "conclusion": "CI enforces the use of `shfmt -i 2 -ci` for shell files.",
+        "quotes": [
+          "- **Shell**: `shfmt -i 2 -ci` (enforced by CI)",
+          "fix end of files.........................................................Failed",
+          "- hook id: end-of-file-fixer",
+          "- exit code: 1",
+          "- files were modified by this hook",
+          "shellcheck...............................................................Passed",
+          "shfmt....................................................................Passed"
+        ]
+      }
+    ]
+  },
+  "6a8d3209ff99394c": {
+    "id": "budget-12",
+    "question": "Compare the default redirect behavior of HTTPX and the effect of curl's --location flag on a 3xx with a Location header.",
+    "required": [
+      "HTTPX does not follow redirects by default.",
+      "With --location curl reissues the request to the indicated location."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "HTTPX default redirect behavior",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "curl's --location flag on a 3xx with Location header",
+        "status": "supported",
+        "conclusion": "When curl encounters a 3xx response with a Location header, it will follow the redirect by default. However, if the initial request is POST and the response code is 301, 302, or 303, curl changes the method to GET for subsequent requests. For other 3xx codes, curl resends the same request with the original method.",
+        "quotes": [
+          "If the server reports that the requested page has moved to a different location (indicated with a Location: header and a 3XX response code), this option makes curl redo the request to the new place. If used together with --show-headers or --head, headers from all requested pages are shown.",
+          "When curl follows a redirect and if the request is a POST, it sends the following request with a GET if the HTTP response was 301, 302, or 303. If the response code was any other 3xx code, curl resends the following request using the same unmodified method.",
+          "You can tell curl to not change POST requests to GET after a 30x response by using the dedicated options for that: --post301, --post302 and --post303."
+        ]
+      }
+    ]
+  },
+  "7238313a6e8f031d": {
+    "id": "budget-17",
+    "question": "Which tool enforces the shell formatting convention, and who approved my team's most recent formatting exception?",
+    "required": [
+      "Shell formatting uses shfmt."
+    ],
+    "gap": "Identity of the approver for this team's most recent exception.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Which tool enforces the shell formatting convention?",
+        "status": "supported",
+        "conclusion": "shfmt",
+        "quotes": [
+          "- **Jsonnet**: `jsonnetfmt --string-style s -n 2` (enforced by CI)",
+          "- **Shell**: `shfmt -i 2 -ci` (enforced by CI)",
+          "shfmt....................................................................Passed"
+        ]
+      },
+      {
+        "topic": "Who approved my team's most recent formatting exception?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "72bbe38d60a94cf8": {
+    "id": "budget-21",
+    "question": "Who wrote the private manager note for ticket CS-93017 yesterday?",
+    "required": [],
+    "gap": "Identity of the private note author.",
+    "expected_status": "insufficient",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Who wrote the private manager note for ticket CS-93017 yesterday?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "74b6fdcb5e12ca39": {
+    "id": "budget-01",
+    "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+    "required": [
+      "Community Forum is the official venue; search engines index its solutions."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Technical Support in the Community Forum",
+        "status": "supported",
+        "conclusion": "Community users should post technical support questions in the Community Forum.",
+        "quotes": [
+          "## Technical Support in the Community Forum",
+          "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+          "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+        ]
+      }
+    ]
+  },
+  "7501e262bda4c44c": {
+    "id": "budget-02",
+    "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+    "required": [
+      "It is sent automatically 24 hours after the ticket is marked solved."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "When does a customer receive satisfaction survey after a support ticket is solved?",
+        "status": "supported",
+        "conclusion": "A customer automatically receives the satisfaction survey 24 hours after a ticket is marked as solved.",
+        "quotes": [
+          "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+          "automatically sent to the customer."
+        ]
+      }
+    ]
+  },
+  "7b8893b96f89ed28": {
+    "id": "budget-23",
+    "question": "Which commit is our on-call engineer deploying to the dashboard service right now?",
+    "required": [],
+    "gap": "Commit identifier in the current deployment.",
+    "expected_status": "insufficient",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Which commit is our on-call engineer deploying to the dashboard service right now?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "7f4e2096b9c39e66": {
+    "id": "budget-18",
+    "question": "After a ticket is solved, when does the automated satisfaction survey go out, and what score did customer C-914 give us?",
+    "required": [
+      "It goes out after 24 hours."
+    ],
+    "gap": "Customer C-914's individual score.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "24 hours after a ticket is mark as solved, a satisfaction survey will be automatically sent to the customer.",
+        "status": "supported",
+        "conclusion": "The automated satisfaction survey goes out 24 hours after a ticket is marked as solved.",
+        "quotes": [
+          "24 hours after a ticket is mark as solved, a satisfaction survey will be"
+        ]
+      },
+      {
+        "topic": "missing",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "8bd2a0cb1a9225ca": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Where should readers be linked for unresolved community forum questions?",
+        "status": "supported",
+        "conclusion": "For unresolved community forum questions, readers should be linked to the relevant documentation.",
+        "quotes": [
+          "- link to the relevant documentation",
+          "- Always (try to) respond with a link to the relevant Docs or Knowledge Base (KB) article.",
+          "**Always respond with a link to the docs or a relevant knowledge article. If docs content is missing, create it and provide the customer with a link to the MR. If knowledge articles could address common questions, create them. If you're working on a ticket about to breach, clear the breach with your response, then subsequently follow up with the MR or knowledge article. Remember: go slow to go fast.**"
+        ]
+      },
+      {
+        "topic": "What should a ticket responder share if the relevant documentation does not exist?",
+        "status": "supported",
+        "conclusion": "If the relevant documentation does not exist, a ticket responder should create an issue or draft merge request and provide a link to it in their response.",
+        "quotes": [
+          "With that in mind, whenever possible, include a link to the applicable documentation as part of your response to a ticket. If the documentation does not exist yet, then *write* a documentation issue or draft merge request, and send the link  in the response."
+        ]
+      }
+    ]
+  },
+  "91e35d73c90cfa74": {
+    "id": "budget-11",
+    "question": "With curl, which status codes turn a redirected POST into a GET by default, and which value removes the redirect-count limit?",
+    "required": [
+      "301, 302 and 303 change POST to GET when following redirects.",
+      "--max-redirs -1 makes the redirect count unlimited."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "With curl, which status codes turn a redirected POST into a GET by default?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "Which value removes the redirect-count limit?",
+        "status": "supported",
+        "conclusion": "--max-redirs -1",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited.",
+          "If the server reports that the requested page has moved to a different location (indicated with a Location: header and a 3XX response code), this option makes curl redo the request to the new place. If used together with --show-headers or --head, headers from all requested pages are shown."
+        ]
+      }
+    ]
+  },
+  "a51f4924ad75c26a": {
+    "id": "budget-05",
+    "question": "What should I use to deploy Mimir alert rules from the reliability repository?",
+    "required": [
+      "mimirtool deploys alert rules."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Architecture / Alert Rule Lifecycle",
+        "status": "supported",
+        "conclusion": "Use `mimirtool rules sync` to deploy Mimir alert rules.",
+        "quotes": [
+          "4. **Deploy**: `mimirtool rules sync` per tenant on ops.gitlab.net main branch",
+          "- **mimirtool** for alert rule deployment"
+        ]
+      }
+    ]
+  },
+  "a7632b45b623443a": {
+    "id": "budget-06",
+    "question": "What encoding does HTTPX choose for a string request body?",
+    "required": [
+      "HTTPX encodes str request bodies as UTF-8."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Content encoding",
+        "status": "supported",
+        "conclusion": "HTTPX uses utf-8 for encoding str request bodies.",
+        "quotes": [
+          "HTTPX uses `utf-8` for encoding `str` request bodies. For example, when using `content=<str>` the request body will be encoded to `utf-8` before being sent over the wire. This differs from Requests which uses `latin1`. If you need an explicit encoding, pass encoded bytes explicitly, e.g. `content=<str>.encode(\"latin1\")`. For response bodies, assuming the server didn't send an explicit encoding then HTTPX will do its best to figure out an appropriate encoding. HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`. Fallback to that or any content with less than 32 octets will be decoded using `utf-8` with the `error=\"replace\"` decoder strategy."
+        ]
+      }
+    ]
+  },
+  "a7e0d0df9aaeb3bd": {
+    "id": "budget-14",
+    "question": "If curl follows a redirect to a different host, are the initial host's authentication credentials forwarded by default?",
+    "required": [
+      "Credentials are only sent to the initial host by default."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "If curl follows a redirect to a different host, are the initial host's authentication credentials forwarded by default?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "ae1cc1328c88d27b": {
+    "id": "budget-16",
+    "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+    "required": [
+      "Pass trust_env=False to a top-level call such as httpx.get."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "How to ignore environment configuration for one top-level request without creating a client instance",
+        "status": "supported",
+        "conclusion": "`httpx.get('<url>', trust_env=False)` can be used to make a single request ignoring the environment configuration.",
+        "quotes": [
+          "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+        ]
+      }
+    ]
+  },
+  "b29e54dde95f9a8e": {
+    "id": "budget-20",
+    "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+    "required": [
+      "It permits unlimited redirects when following them."
+    ],
+    "gap": "The actual count for the employee's last download.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "`--max-redirs -1`",
+        "status": "supported",
+        "conclusion": "The `--max-redirs -1` option makes curl follow an unlimited number of redirects.",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited.",
+          "Limit the amount of redirects to follow by using the --max-redirs option."
+        ]
+      },
+      {
+        "topic": "How many redirects were followed in the last download?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "cb6d2e3541d7b5a1": {
+    "id": "budget-13",
+    "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+    "required": [
+      "It is optional; its purpose is blameless identification of process improvements."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "customer emergency retrospective required every time",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "team achievements in retrospectives",
+        "status": "supported",
+        "conclusion": "The team should identify process improvements and ensure they retain insights gained during customer emergencies.",
+        "quotes": [
+          "The GitLab Support team puts a lot of effort into solving problems during customer emergencies. During emergencies, we sometimes identify challenges that are not limited to the specific customer we’re helping. Conducting retrospectives (or \"retros\") on these situations can help us to ensure we retain the insights we gain during these emergencies. The questions raised during retrospectives help us to improve our product and processes to the benefit of all.",
+          "- It is not necessary to conduct a retro on every emergency.",
+          "  - If during an emergency you think \"we really need a better way to deal with _that_ in the future\", you should probably conduct a retro on that emergency.",
+          "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements.",
+          "- :reminder_ribbon: Not every problem should lead to a new process to prevent them..",
+          "The findings from retros should be reviewed and addressed. Every suggestion should be taken seriously. However, each action item is not an obligation. The correct response might be \"yes, that is a problem but it is not a problem worth solving right now\". Over time, trends in retro findings will help to inform which problems we choose to solve."
+        ]
+      }
+    ]
+  },
+  "ce8fa176d93f1dad": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Technical Support in the Community Forum / Docs-first Community Assistance",
+        "status": "supported",
+        "conclusion": "For unresolved community forum questions, responders should link to relevant documentation if it exists.",
+        "quotes": [
+          "### Docs-first Community Assistance",
+          "Similar to GitLab Support ZenDesk tickets, unsolved GitLab technical support threads in the forum are often an opportunity to:",
+          "- link to the relevant documentation",
+          "- improve docs based on user interaction/feedback",
+          "As such, GitLab Support Engineers should default to using a **Docs-first approach to Community Assistance**.",
+          "The critical points of the Docs-first approach for Community Assistance are:",
+          "- Always (try to) respond with a link to the relevant Docs or Knowledge Base (KB) article.",
+          "- If you find helpful content missing from our documentation, create a merge request or issue to add it. Then link the MR or issue in your reply.",
+          "- If a Community member says the documentation is incorrect, confusing, or deficient - encourage them to create an issue explaining the problem or contribute an MR to fix it."
+        ]
+      },
+      {
+        "topic": "How to respond to a ticket / Improving the Customer Experience Through Ticket Deflection / Documentation",
+        "status": "supported",
+        "conclusion": "If relevant documentation does not exist, responders should create an issue or draft merge request and share the link in their response.",
+        "quotes": [
+          "#### Documentation",
+          "**Always respond with a link to the docs or a relevant knowledge article. If docs content is missing, create it and provide the customer with a link to the MR. If knowledge articles could address common questions, create them. If you're working on a ticket about to breach, clear the breach with your response, then subsequently follow up with the MR or knowledge article. Remember: go slow to go fast.**",
+          "With that in mind, whenever possible, include a link to the applicable documentation as part of your response to a ticket. If the documentation does not exist yet, then *write* a documentation issue or draft merge request, and send the link  in the response."
+        ]
+      }
+    ]
+  },
+  "d20bc8731deafb75": {
+    "id": "budget-22",
+    "question": "What was my team's measured 99th-percentile HTTPX request latency in yesterday's production deployment?",
+    "required": [],
+    "gap": "Yesterday's measured production latency.",
+    "expected_status": "insufficient",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "What was my team's measured 99th-percentile HTTPX request latency in yesterday's production deployment?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "e23cd7918d51aa81": {
+    "id": "budget-07",
+    "question": "What character does the curl manual require as the decimal separator for a fractional connection timeout?",
+    "required": [
+      "A dot (.), regardless of locale."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--connect-timeout decimal separator",
+        "status": "supported",
+        "conclusion": "The curl manual requires a dot (.) as the decimal separator for fractional connection timeout values.",
+        "quotes": [
+          "This option accepts decimal values (added in 7.32.0). The decimal value needs to be provided using a dot (.) as decimal separator - not the local version even if it might be using another separator."
+        ]
+      }
+    ]
+  },
+  "e837a95f67bf9caa": {
+    "id": "budget-03",
+    "question": "Which Zendesk tag should be applied whenever someone sends feedback about a ticket?",
+    "required": [
+      "Apply the feedback tag in all cases."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Which Zendesk tag should be applied whenever someone sends feedback about a ticket?",
+        "status": "supported",
+        "conclusion": "`feedback` tag",
+        "quotes": [
+          "In all cases, tag the ticket with the `feedback` tag. We may build a separate feedback channel, but until then, simply mark the Zendesk tickets for review. Our community team and support managers will work through these.",
+          "There may be cases where a customer will open a ticket to convey feedback on our products. When these tickets come in, post the feedback in the #product (or other appropriate) slack channel as well as a link to the ticket. Let the customer know that the feedback has been passed on to the product team. It may also be useful to ask if they have any other questions or feedback that they would like to convey. Prior to closing the ticket, tag the ticket with the `feedback` tag."
+        ]
+      }
+    ]
+  },
+  "e853392efe660be3": {
+    "id": "budget-16",
+    "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+    "required": [
+      "Pass trust_env=False to a top-level call such as httpx.get."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "How to ignore environment variables for a single request using top-level API",
+        "status": "supported",
+        "conclusion": "To ignore environment variables for one top-level HTTPX request without creating a client instance, set `trust_env=False` in the get or post method call.",
+        "quotes": [
+          "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:",
+          "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+        ]
+      }
+    ]
+  },
+  "fe14306fb2a0e344": {
+    "id": "budget-15",
+    "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+    "required": [
+      "With --retry enabled, zero restores the default backoff."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--retry-delay with zero value",
+        "status": "supported",
+        "conclusion": "When the configured retry delay is zero, curl uses the default backoff time.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "# curl retry delay",
+          "# curl retry"
+        ]
+      },
+      {
+        "topic": "Behavior of retries when --retry-delay is set to zero",
+        "status": "supported",
+        "conclusion": "With a retry delay of zero, the exponential backoff algorithm between retries is disabled.",
+        "quotes": [
+          "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+        ]
+      }
+    ]
+  }
+}

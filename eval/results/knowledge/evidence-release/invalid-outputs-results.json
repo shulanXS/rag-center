@@ -1,0 +1,29 @@
+[
+  {
+    "arm": "baseline",
+    "question": "How does Support arrange an out-of-office ticket handoff?",
+    "attempts": [
+      {
+        "reproduced": true,
+        "validation_error": "Invalid answer schema",
+        "usage": {
+          "prompt_eval_count": 1843,
+          "eval_count": 360
+        },
+        "fields": [
+          {
+            "location": [],
+            "type": "json_invalid",
+            "message": "Invalid JSON: EOF while parsing a list at line 1 column 1481"
+          }
+        ]
+      },
+      {
+        "reproduced": false
+      },
+      {
+        "reproduced": false
+      }
+    ]
+  }
+]

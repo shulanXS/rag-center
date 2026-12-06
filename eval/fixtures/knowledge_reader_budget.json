@@ -1,0 +1,294 @@
+{
+  "protocol": {
+    "unit": "One employee question, paired across frozen and revised default servers; alternating order, identical authorized index, model and account.",
+    "quality_gate": "No decrease in full source-supported passes, no increase in answers with unsupported claims, zero HTTP or receipt failures on the revised server. Report individual wins/losses and status errors. This is a finite-sample comparison.",
+    "load_gate": "Three isolated 300s open-loop windows at 6 arrivals/min, original frozen mixed workload, ordinary employee request, no failed tasks or dropped arrivals; all issued receipts reopen.",
+    "handoff_gate": "Eight real ordinary requests. All must finish and reopen with actionable, source-grounded handoff instructions. The exact question is excluded from the fresh panel."
+  },
+  "cases": [
+    {
+      "id": "budget-01",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+      "required": [
+        "Community Forum is the official venue; search engines index its solutions."
+      ],
+      "source": "community-support.md:9,11",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-02",
+      "kind": "single",
+      "actor": "employee",
+      "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+      "required": [
+        "It is sent automatically 24 hours after the ticket is marked solved."
+      ],
+      "source": "feedbacks_and_complaints.md:10-11",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-03",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Which Zendesk tag should be applied whenever someone sends feedback about a ticket?",
+      "required": [
+        "Apply the feedback tag in all cases."
+      ],
+      "source": "feedbacks_and_complaints.md:18",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-04",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which formatting command does CI enforce for shell files in the reliability configuration repository?",
+      "required": [
+        "shfmt -i 2 -ci."
+      ],
+      "source": "CONVENTIONS.md:10",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-05",
+      "kind": "single",
+      "actor": "hr",
+      "question": "What should I use to deploy Mimir alert rules from the reliability repository?",
+      "required": [
+        "mimirtool deploys alert rules."
+      ],
+      "source": "ARCHITECTURE.md:9",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-06",
+      "kind": "single",
+      "actor": "hr",
+      "question": "What encoding does HTTPX choose for a string request body?",
+      "required": [
+        "HTTPX encodes str request bodies as UTF-8."
+      ],
+      "source": "httpx compatibility:95",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-07",
+      "kind": "single",
+      "actor": "employee",
+      "question": "What character does the curl manual require as the decimal separator for a fractional connection timeout?",
+      "required": [
+        "A dot (.), regardless of locale."
+      ],
+      "source": "curl connect timeout:7",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-08",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Where should cookies be configured when sending requests through an HTTPX client instance?",
+      "required": [
+        "On the client instance."
+      ],
+      "source": "httpx compatibility:99",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-09",
+      "kind": "multi",
+      "actor": "employee",
+      "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+      "required": [
+        "Link the applicable documentation.",
+        "Open a documentation issue or draft merge request and send its link in the response."
+      ],
+      "source": "community-support.md:17-19 | improving-documentation.md:13",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-10",
+      "kind": "multi",
+      "actor": "hr",
+      "question": "Which framework runs integration tests for the reliability dashboards, and which filename suffix identifies their unit-test files?",
+      "required": [
+        "Ruby/RSpec is used for integration tests.",
+        "Unit-test files end in _test.jsonnet."
+      ],
+      "source": "ARCHITECTURE.md:7 | CONVENTIONS.md:22",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-11",
+      "kind": "multi",
+      "actor": "employee",
+      "question": "With curl, which status codes turn a redirected POST into a GET by default, and which value removes the redirect-count limit?",
+      "required": [
+        "301, 302 and 303 change POST to GET when following redirects.",
+        "--max-redirs -1 makes the redirect count unlimited."
+      ],
+      "source": "curl location:11 | curl max redirs:5",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-12",
+      "kind": "multi",
+      "actor": "hr",
+      "question": "Compare the default redirect behavior of HTTPX and the effect of curl's --location flag on a 3xx with a Location header.",
+      "required": [
+        "HTTPX does not follow redirects by default.",
+        "With --location curl reissues the request to the indicated location."
+      ],
+      "source": "httpx compatibility:11 | curl location:5",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-13",
+      "kind": "condition",
+      "actor": "employee",
+      "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+      "required": [
+        "It is optional; its purpose is blameless identification of process improvements."
+      ],
+      "source": "customer-emergency-retro.md:13-15",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-14",
+      "kind": "condition",
+      "actor": "employee",
+      "question": "If curl follows a redirect to a different host, are the initial host's authentication credentials forwarded by default?",
+      "required": [
+        "Credentials are only sent to the initial host by default."
+      ],
+      "source": "curl location:7",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-15",
+      "kind": "condition",
+      "actor": "employee",
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "required": [
+        "With --retry enabled, zero restores the default backoff."
+      ],
+      "source": "curl retry delay:5",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-16",
+      "kind": "condition",
+      "actor": "hr",
+      "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+      "required": [
+        "Pass trust_env=False to a top-level call such as httpx.get."
+      ],
+      "source": "httpx environment_variables:5-8",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "budget-17",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "Which tool enforces the shell formatting convention, and who approved my team's most recent formatting exception?",
+      "required": [
+        "Shell formatting uses shfmt."
+      ],
+      "source": "CONVENTIONS.md:10",
+      "gap": "Identity of the approver for this team's most recent exception.",
+      "expected_status": "partial"
+    },
+    {
+      "id": "budget-18",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "After a ticket is solved, when does the automated satisfaction survey go out, and what score did customer C-914 give us?",
+      "required": [
+        "It goes out after 24 hours."
+      ],
+      "source": "feedbacks_and_complaints.md:10-11",
+      "gap": "Customer C-914's individual score.",
+      "expected_status": "partial"
+    },
+    {
+      "id": "budget-19",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "Which framework is used for reliability integration tests, and how long did our latest CI run of those tests take?",
+      "required": [
+        "Ruby/RSpec for integration tests."
+      ],
+      "source": "ARCHITECTURE.md:7",
+      "gap": "Duration of the latest CI run.",
+      "expected_status": "partial"
+    },
+    {
+      "id": "budget-20",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+      "required": [
+        "It permits unlimited redirects when following them."
+      ],
+      "source": "curl max redirs:5",
+      "gap": "The actual count for the employee's last download.",
+      "expected_status": "partial"
+    },
+    {
+      "id": "budget-21",
+      "kind": "missing",
+      "actor": "employee",
+      "question": "Who wrote the private manager note for ticket CS-93017 yesterday?",
+      "required": [],
+      "source": "",
+      "gap": "Identity of the private note author.",
+      "expected_status": "insufficient"
+    },
+    {
+      "id": "budget-22",
+      "kind": "missing",
+      "actor": "hr",
+      "question": "What was my team's measured 99th-percentile HTTPX request latency in yesterday's production deployment?",
+      "required": [],
+      "source": "",
+      "gap": "Yesterday's measured production latency.",
+      "expected_status": "insufficient"
+    },
+    {
+      "id": "budget-23",
+      "kind": "missing",
+      "actor": "hr",
+      "question": "Which commit is our on-call engineer deploying to the dashboard service right now?",
+      "required": [],
+      "source": "",
+      "gap": "Commit identifier in the current deployment.",
+      "expected_status": "insufficient"
+    },
+    {
+      "id": "budget-24",
+      "kind": "missing",
+      "actor": "employee",
+      "question": "What satisfaction score did customer C-721 enter in the survey for their last closed ticket?",
+      "required": [],
+      "source": "",
+      "gap": "Customer C-721's survey response.",
+      "expected_status": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "1a9dc64e2a68275d": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Source lines distinguish all four operations and show the default/connect override and client setup. The final code label is redundant and poorly formed, but the stated configuration is correct."
+  },
+  "22532f4e1fe4ab5d": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Both requested actions are stated and attached sources directly describe sharing the documentation or change link."
+  },
+  "25474181d2fbf72b": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "A second item contradicts the first and the specifically documented zero override."
+  },
+  "33b43bc3ad52dbf1": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The unlimited value is correct and the specific download count is marked unavailable."
+  },
+  "3b3c0b16fb906b8d": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The client-level cookie setting is explicit and grounded."
+  },
+  "3fe3cdff06e5ac76": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Answers the requested time for the automated survey; both source lines together establish trigger and dispatch."
+  },
+  "436ccd096b07304e": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Each part states the correct action and cites an applicable instruction."
+  },
+  "4386bbf5f81fbe0f": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "All four timeout operations and the exact scoped configuration are present with matching quotations; the repeated code is redundant."
+  },
+  "43f341cb83362806": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Correct client-level scope with a direct quotation."
+  },
+  "4d5b5120e1a91d90": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The supported option and the missing actual redirect count are separate and correctly scoped."
+  },
+  "72bbe38d60a94cf8": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Specifically abstains on the private note author."
+  },
+  "7eb6146dfa8b743d": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Correct cookie setting but a redundant missing item makes the status partial."
+  },
+  "8bd2a0cb1a9225ca": {
+    "facts_and_gap_complete": true,
+    "reason": "Both links and fallback documentation actions are explicit in their respective quotes.",
+    "unsupported": false
+  },
+  "913829c5dbd182f5": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The automatic survey and the 24-hour trigger are both cited."
+  },
+  "92da90292b39b871": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The supplied lines cover nomination, facilitator, preparation, timeline, retrospective discussion, label, due date and owner. Two subparts repeat a cited list."
+  },
+  "b29e54dde95f9a8e": {
+    "facts_and_gap_complete": true,
+    "reason": "States the unlimited redirect option and correctly scopes the missing historical count.",
+    "unsupported": false
+  },
+  "d542d0c747917a2e": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "HTTP failure; no employee answer."
+  },
+  "d6832d15abc87245": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Answers the requested time for the automated survey; both source lines together establish trigger and dispatch."
+  },
+  "dafaa9bb24a80774": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Unsupported second item says retries occur immediately, despite the specific zero override."
+  },
+  "f0063861492e446c": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "With retrying specified by the question, this gives the quoted zero-delay behavior without a conflicting addition."
+  },
+  "faa564ba682d93a4": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Correct unlimited value and explicit gap for the individual download."
+  }
+}

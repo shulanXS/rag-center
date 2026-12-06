@@ -46,12 +46,18 @@ def raw_lines():
     catalog = json.loads((root / "catalog.json").read_text())
     source = {}
     for doc in catalog:
-        key = hashlib.sha256(doc["uri"].encode()).hexdigest()
+        if doc.get("format") == "pdf":
+            continue
+        key = (
+            doc["sha256"]
+            if "document_id" in doc
+            else hashlib.sha256(doc["uri"].encode()).hexdigest()
+        )
         blob = (root / "originals" / (key + ".md")).read_bytes()
         if hashlib.sha256(blob).hexdigest() != doc["sha256"]:
             raise ValueError("Changed source")
         for n, line in enumerate(blob.decode().splitlines(), 1):
-            source[(doc["project"] + "/" + doc["path"], n)] = line
+            source[(doc.get("document_id") or doc["project"] + "/" + doc["path"], n)] = line
     return source
 
 
@@ -59,6 +65,7 @@ def source_points(items, source):
     return {
         (r["document"], r["first_line"] + i)
         for r in items
+        if r["first_line"] is not None
         for i, line in enumerate(r["body"].splitlines())
         if source.get((r["document"], r["first_line"] + i)) == line
     }
@@ -79,6 +86,8 @@ def ndcg(order, relevant):
 def entry_points(entries, source):
     points = set()
     for _, c in entries:
+        if c["line"] is None:
+            continue
         key = (c["document"], c["line"])
         original = source[key]
         if c["quote"] != original[c["start"] : c["end"]]:

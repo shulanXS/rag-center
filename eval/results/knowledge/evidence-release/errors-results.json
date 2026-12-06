@@ -1,0 +1,116 @@
+{
+  "baseline": [
+    {
+      "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "How does Support arrange an out-of-office ticket handoff?",
+      "parser_recheck": {
+        "reproduced": false
+      },
+      "http": 502,
+      "answer_status": null,
+      "error": "invalid_output",
+      "supplement_error": null,
+      "receipt_http": null
+    },
+    {
+      "question": "Who personally approved my most recent hotel invoice?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "insufficient",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "Who commands an incident and how should an engineer find runbooks?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "partial",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "What date range is covered by the FY2025 CONUS per diem bulletin?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    }
+  ],
+  "single": [
+    {
+      "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "How does Support arrange an out-of-office ticket handoff?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "Who personally approved my most recent hotel invoice?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "insufficient",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "Who commands an incident and how should an engineer find runbooks?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    },
+    {
+      "question": "What date range is covered by the FY2025 CONUS per diem bulletin?",
+      "parser_recheck": null,
+      "http": 200,
+      "answer_status": "answer",
+      "error": null,
+      "supplement_error": null,
+      "receipt_http": 200
+    }
+  ]
+}

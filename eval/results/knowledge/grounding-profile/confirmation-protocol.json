@@ -1,0 +1,6 @@
+{
+  "sha256": "0ef141df35b059d20fcbcc58311015b512548f3818301791e2ed507233bcbf56",
+  "judge": "Pinned English cross-encoder NLI; raw three-class argmax, no threshold fitting. Premise is only the cited excerpts; overlength is ungraded.",
+  "scope": "offline reviewer triage only",
+  "reference": "AI-curated. The author delegated the three example judgments without supplying independent labels."
+}

@@ -1,0 +1,1015 @@
+{
+  "holdout-02": {
+    "ranks": {
+      "notify": [
+        9
+      ]
+    },
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "How early should I notify the program analyst before transferring out of GSA?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1894,
+          "eval_count": 27
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-04": {
+    "ranks": {
+      "dispute": [
+        2
+      ]
+    },
+    "pre_window": [
+      "dispute"
+    ],
+    "answer": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "Disputed charges and delinquency balances",
+          "status": "supported",
+          "conclusion": "Disputed charges do not count towards delinquency balances.",
+          "citations": [
+            {
+              "chunk": "eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 1,
+              "end": 278,
+              "quote": "cardholder agreement. Cardholders are responsible for notifying their Travel Card Program Analyst that a charge has been disputed and for maintaining a record of the dispute for tracking purposes. Disputed charges pending resolution will not count towards delinquency balances.",
+              "evidence_id": "eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d:None:1",
+              "locator": {
+                "kind": "pdf",
+                "page": 11,
+                "bbox": [
+                  133.0,
+                  68.8,
+                  536.1,
+                  122.2
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 1
+              },
+              "url": "/api/sources/eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d"
+            }
+          ]
+        }
+      ],
+      "answer": "Disputed charges do not count towards delinquency balances.",
+      "citations": [
+        {
+          "chunk": "eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 1,
+          "end": 278,
+          "quote": "cardholder agreement. Cardholders are responsible for notifying their Travel Card Program Analyst that a charge has been disputed and for maintaining a record of the dispute for tracking purposes. Disputed charges pending resolution will not count towards delinquency balances.",
+          "evidence_id": "eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d:None:1",
+          "locator": {
+            "kind": "pdf",
+            "page": 11,
+            "bbox": [
+              133.0,
+              68.8,
+              536.1,
+              122.2
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 1
+          },
+          "url": "/api/sources/eac1e8836a3c1798014809b345b63bdd7835af659b025c79e3dfbf235f6a8a6d"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1866,
+          "eval_count": 40
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "dispute"
+    ]
+  },
+  "holdout-08": {
+    "ranks": {
+      "annual": [
+        5
+      ]
+    },
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "At what point in a travel card application must training already be complete?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1817,
+          "eval_count": 52
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-14": {
+    "ranks": {
+      "notify": [
+        7
+      ],
+      "gacba": [
+        1
+      ]
+    },
+    "pre_window": [
+      "gacba"
+    ],
+    "answer": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "When to notify the travel card analyst upon job change at GSA",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "Exemption of centrally billed accounts from Georgia state sales tax",
+          "status": "supported",
+          "conclusion": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+          "citations": [
+            {
+              "chunk": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f",
+              "document": "gsa/georgia",
+              "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+              "line": 6,
+              "start": 0,
+              "end": 83,
+              "quote": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+              "evidence_id": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f:6:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 6,
+                "start": 0,
+                "end": 83
+              },
+              "url": "/api/sources/3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f"
+            }
+          ]
+        }
+      ],
+      "answer": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+      "citations": [
+        {
+          "chunk": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f",
+          "document": "gsa/georgia",
+          "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+          "line": 6,
+          "start": 0,
+          "end": 83,
+          "quote": "Centrally billed accounts (CBA) qualify for a state sales tax exemption in Georgia.",
+          "evidence_id": "3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f:6:0",
+          "locator": {
+            "kind": "markdown",
+            "line": 6,
+            "start": 0,
+            "end": 83
+          },
+          "url": "/api/sources/3557264da8a23204607a77b0e200a61f36ebdd2489c3957606fa4aa9f6dd857f"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1850,
+          "eval_count": 77
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "gacba"
+    ]
+  },
+  "holdout-16": {
+    "ranks": {
+      "pay46": [
+        4
+      ],
+      "gawaive": [
+        1
+      ]
+    },
+    "pre_window": [
+      "pay46",
+      "gawaive"
+    ],
+    "answer": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "46 days from billing",
+          "status": "supported",
+          "conclusion": "At 46 days from the billing date, a GSA card account is suspended. The procedure involves requesting payment on the past due account.",
+          "citations": [
+            {
+              "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 4,
+              "end": 103,
+              "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+              "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+              "locator": {
+                "kind": "pdf",
+                "page": 18,
+                "bbox": [
+                  72.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 4,
+                "table": {
+                  "row": 1,
+                  "cells": [
+                    [
+                      72.5,
+                      262.5,
+                      311.5,
+                      289.5
+                    ],
+                    [
+                      311.5,
+                      262.5,
+                      550.5,
+                      289.5
+                    ]
+                  ],
+                  "notes": [],
+                  "headers": [
+                    "Number of Calendar Days from Billing Date",
+                    "Suspension Procedure"
+                  ],
+                  "header_bbox": [
+                    72.5,
+                    219.5,
+                    550.5,
+                    262.5
+                  ]
+                }
+              },
+              "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+            },
+            {
+              "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 5,
+              "end": 115,
+              "quote": "Number of Calendar Days from Billing Date: 46 days | Suspension Procedure: Request payment on past due account",
+              "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:5",
+              "locator": {
+                "kind": "pdf",
+                "page": 18,
+                "bbox": [
+                  72.5,
+                  289.5,
+                  550.5,
+                  316.5
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 5,
+                "table": {
+                  "row": 2,
+                  "cells": [
+                    [
+                      72.5,
+                      289.5,
+                      311.5,
+                      316.5
+                    ],
+                    [
+                      311.5,
+                      289.5,
+                      550.5,
+                      316.5
+                    ]
+                  ],
+                  "notes": [],
+                  "headers": [
+                    "Number of Calendar Days from Billing Date",
+                    "Suspension Procedure"
+                  ],
+                  "header_bbox": [
+                    72.5,
+                    219.5,
+                    550.5,
+                    262.5
+                  ]
+                }
+              },
+              "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+            }
+          ]
+        },
+        {
+          "topic": "Account type waiving nightly fee for federal room in Georgia",
+          "status": "supported",
+          "conclusion": "A centrally billed card (CBA) waives the nightly fee for a federal room in Georgia.",
+          "citations": [
+            {
+              "chunk": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44",
+              "document": "gsa/georgia",
+              "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+              "line": 11,
+              "start": 0,
+              "end": 86,
+              "quote": "The fee is waived for a federal government room paid for with a centrally billed card.",
+              "evidence_id": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44:11:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 11,
+                "start": 0,
+                "end": 86
+              },
+              "url": "/api/sources/eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44"
+            },
+            {
+              "chunk": "0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 7,
+              "end": 368,
+              "quote": "Canceled Card – A card is canceled as a result of misuse/abuse or following separation from GSA. Canceled accounts cannot be reactivated. If a cardholder with a canceled account needs a travel card, he or she must reapply. Cards are also canceled if suspended two or more times in a 12-month period or for two non-sufficient funds payments in a 12-month period.",
+              "evidence_id": "0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6:None:7",
+              "locator": {
+                "kind": "pdf",
+                "page": 12,
+                "bbox": [
+                  72.25,
+                  375.85,
+                  531.6,
+                  443.04
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 7
+              },
+              "url": "/api/sources/0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6"
+            }
+          ]
+        }
+      ],
+      "answer": "At 46 days from the billing date, a GSA card account is suspended. The procedure involves requesting payment on the past due account.\nA centrally billed card (CBA) waives the nightly fee for a federal room in Georgia.",
+      "citations": [
+        {
+          "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 4,
+          "end": 103,
+          "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+          "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+          "locator": {
+            "kind": "pdf",
+            "page": 18,
+            "bbox": [
+              72.5,
+              262.5,
+              550.5,
+              289.5
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 4,
+            "table": {
+              "row": 1,
+              "cells": [
+                [
+                  72.5,
+                  262.5,
+                  311.5,
+                  289.5
+                ],
+                [
+                  311.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ]
+              ],
+              "notes": [],
+              "headers": [
+                "Number of Calendar Days from Billing Date",
+                "Suspension Procedure"
+              ],
+              "header_bbox": [
+                72.5,
+                219.5,
+                550.5,
+                262.5
+              ]
+            }
+          },
+          "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+        },
+        {
+          "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 5,
+          "end": 115,
+          "quote": "Number of Calendar Days from Billing Date: 46 days | Suspension Procedure: Request payment on past due account",
+          "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:5",
+          "locator": {
+            "kind": "pdf",
+            "page": 18,
+            "bbox": [
+              72.5,
+              289.5,
+              550.5,
+              316.5
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 5,
+            "table": {
+              "row": 2,
+              "cells": [
+                [
+                  72.5,
+                  289.5,
+                  311.5,
+                  316.5
+                ],
+                [
+                  311.5,
+                  289.5,
+                  550.5,
+                  316.5
+                ]
+              ],
+              "notes": [],
+              "headers": [
+                "Number of Calendar Days from Billing Date",
+                "Suspension Procedure"
+              ],
+              "header_bbox": [
+                72.5,
+                219.5,
+                550.5,
+                262.5
+              ]
+            }
+          },
+          "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+        },
+        {
+          "chunk": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44",
+          "document": "gsa/georgia",
+          "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+          "line": 11,
+          "start": 0,
+          "end": 86,
+          "quote": "The fee is waived for a federal government room paid for with a centrally billed card.",
+          "evidence_id": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44:11:0",
+          "locator": {
+            "kind": "markdown",
+            "line": 11,
+            "start": 0,
+            "end": 86
+          },
+          "url": "/api/sources/eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44"
+        },
+        {
+          "chunk": "0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 7,
+          "end": 368,
+          "quote": "Canceled Card – A card is canceled as a result of misuse/abuse or following separation from GSA. Canceled accounts cannot be reactivated. If a cardholder with a canceled account needs a travel card, he or she must reapply. Cards are also canceled if suspended two or more times in a 12-month period or for two non-sufficient funds payments in a 12-month period.",
+          "evidence_id": "0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6:None:7",
+          "locator": {
+            "kind": "pdf",
+            "page": 12,
+            "bbox": [
+              72.25,
+              375.85,
+              531.6,
+              443.04
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 7
+          },
+          "url": "/api/sources/0e70c1f949b8da16efe0f2f615892e7b7ccb0eb0fbc55d456af5e8f60b9241d6"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1938,
+          "eval_count": 145
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "pay46",
+      "gawaive"
+    ]
+  },
+  "holdout-17": {
+    "ranks": {
+      "current": [
+        1
+      ]
+    },
+    "pre_window": [
+      "current"
+    ],
+    "answer": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "Account status up to day 45",
+          "status": "supported",
+          "conclusion": "The account is current and no suspension procedures are initiated.",
+          "citations": [
+            {
+              "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+              "document": "gsa/card",
+              "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+              "line": null,
+              "start": 4,
+              "end": 103,
+              "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+              "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+              "locator": {
+                "kind": "pdf",
+                "page": 18,
+                "bbox": [
+                  72.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ],
+                "size": [
+                  612.0,
+                  792.0
+                ],
+                "region": 4,
+                "table": {
+                  "row": 1,
+                  "cells": [
+                    [
+                      72.5,
+                      262.5,
+                      311.5,
+                      289.5
+                    ],
+                    [
+                      311.5,
+                      262.5,
+                      550.5,
+                      289.5
+                    ]
+                  ],
+                  "notes": [],
+                  "headers": [
+                    "Number of Calendar Days from Billing Date",
+                    "Suspension Procedure"
+                  ],
+                  "header_bbox": [
+                    72.5,
+                    219.5,
+                    550.5,
+                    262.5
+                  ]
+                }
+              },
+              "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+            }
+          ]
+        },
+        {
+          "topic": "Account status up to day 45",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "The account is current and no suspension procedures are initiated.",
+      "citations": [
+        {
+          "chunk": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c",
+          "document": "gsa/card",
+          "revision": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+          "line": null,
+          "start": 4,
+          "end": 103,
+          "quote": "Number of Calendar Days from Billing Date: Up to 45 days | Suspension Procedure: Account is Current",
+          "evidence_id": "79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c:None:4",
+          "locator": {
+            "kind": "pdf",
+            "page": 18,
+            "bbox": [
+              72.5,
+              262.5,
+              550.5,
+              289.5
+            ],
+            "size": [
+              612.0,
+              792.0
+            ],
+            "region": 4,
+            "table": {
+              "row": 1,
+              "cells": [
+                [
+                  72.5,
+                  262.5,
+                  311.5,
+                  289.5
+                ],
+                [
+                  311.5,
+                  262.5,
+                  550.5,
+                  289.5
+                ]
+              ],
+              "notes": [],
+              "headers": [
+                "Number of Calendar Days from Billing Date",
+                "Suspension Procedure"
+              ],
+              "header_bbox": [
+                72.5,
+                219.5,
+                550.5,
+                262.5
+              ]
+            }
+          },
+          "url": "/api/sources/79b5f38845de5b0b4a84806ff66de8069c9c5eebc540324707f7a0639558ba4c"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1900,
+          "eval_count": 70
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "current"
+    ]
+  },
+  "holdout-20": {
+    "ranks": {
+      "may61": [
+        1
+      ]
+    },
+    "pre_window": [
+      "may61"
+    ],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "At day 61 is suspension unconditional",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "Include who may direct otherwise.",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1877,
+          "eval_count": 38
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "may61"
+    ]
+  },
+  "holdout-23": {
+    "ranks": {
+      "flcert": [
+        1
+      ],
+      "flask": [
+        1
+      ]
+    },
+    "pre_window": [
+      "flcert",
+      "flask"
+    ],
+    "answer": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "Florida requires the exemption certificate?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        },
+        {
+          "topic": "May a merchant still ask for the exemption certificate?",
+          "status": "supported",
+          "conclusion": "Yes, a merchant may request an exemption certificate in Florida.",
+          "citations": [
+            {
+              "chunk": "1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de",
+              "document": "gsa/florida",
+              "revision": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46",
+              "line": 10,
+              "start": 0,
+              "end": 67,
+              "quote": "Florida allows a merchant to request a certificate for its records.",
+              "evidence_id": "1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de:10:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 10,
+                "start": 0,
+                "end": 67
+              },
+              "url": "/api/sources/1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de"
+            }
+          ]
+        }
+      ],
+      "answer": "Yes, a merchant may request an exemption certificate in Florida.",
+      "citations": [
+        {
+          "chunk": "1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de",
+          "document": "gsa/florida",
+          "revision": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46",
+          "line": 10,
+          "start": 0,
+          "end": 67,
+          "quote": "Florida allows a merchant to request a certificate for its records.",
+          "evidence_id": "1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de:10:0",
+          "locator": {
+            "kind": "markdown",
+            "line": 10,
+            "start": 0,
+            "end": 67
+          },
+          "url": "/api/sources/1c3197a59c97e26c0cb2fb20f184acd773533122a16298496850d94b57c856de"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 886,
+          "eval_count": 62
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "flcert",
+      "flask"
+    ]
+  },
+  "holdout-24": {
+    "ranks": {
+      "gafee": [
+        1
+      ],
+      "gawaive": [
+        1
+      ]
+    },
+    "pre_window": [
+      "gafee",
+      "gawaive"
+    ],
+    "answer": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "Georgia travel tax information / Hotel and motel fee",
+          "status": "supported",
+          "conclusion": "The $5 nightly fee does not apply to a federal room paid for with a centrally billed card.",
+          "citations": [
+            {
+              "chunk": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44",
+              "document": "gsa/georgia",
+              "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+              "line": 11,
+              "start": 0,
+              "end": 86,
+              "quote": "The fee is waived for a federal government room paid for with a centrally billed card.",
+              "evidence_id": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44:11:0",
+              "locator": {
+                "kind": "markdown",
+                "line": 11,
+                "start": 0,
+                "end": 86
+              },
+              "url": "/api/sources/eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44"
+            }
+          ]
+        }
+      ],
+      "answer": "The $5 nightly fee does not apply to a federal room paid for with a centrally billed card.",
+      "citations": [
+        {
+          "chunk": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44",
+          "document": "gsa/georgia",
+          "revision": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+          "line": 11,
+          "start": 0,
+          "end": 86,
+          "quote": "The fee is waived for a federal government room paid for with a centrally billed card.",
+          "evidence_id": "eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44:11:0",
+          "locator": {
+            "kind": "markdown",
+            "line": 11,
+            "start": 0,
+            "end": 86
+          },
+          "url": "/api/sources/eb8339898a24cedaa79c70c0986f0bc850e73f71c2605221b73e36611ec79e44"
+        }
+      ],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1489,
+          "eval_count": 49
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": [
+      "gafee",
+      "gawaive"
+    ]
+  },
+  "holdout-30": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What transaction ID is on my last rental car receipt?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1790,
+          "eval_count": 39
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-31": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Which individual signed my last exemption form?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1351,
+          "eval_count": 50
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  },
+  "holdout-32": {
+    "ranks": {},
+    "pre_window": [],
+    "answer": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "What is the current name of my assigned travel card program analyst?",
+          "status": "missing",
+          "conclusion": "",
+          "citations": []
+        }
+      ],
+      "answer": "",
+      "citations": [],
+      "clarification": null,
+      "model_usage": [
+        {
+          "prompt_eval_count": 1750,
+          "eval_count": 31
+        }
+      ],
+      "supplement_attempted": false,
+      "supplement_new_evidence": false
+    },
+    "packed": []
+  }
+}

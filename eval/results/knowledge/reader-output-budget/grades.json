@@ -1,0 +1,162 @@
+{
+  "084266cd2c83daa3": {
+    "facts_and_gap_complete": false,
+    "reason": "The suffix is explicit but the integration excerpts list paths without identifying RSpec.",
+    "unsupported": true
+  },
+  "0bcabfa4a7c6b962": {
+    "facts_and_gap_complete": false,
+    "reason": "States a valid aim but marks optionality missing despite quoting it.",
+    "unsupported": false
+  },
+  "0bcb7021463a0ca0": {
+    "facts_and_gap_complete": true,
+    "reason": "The decimal separator and locale qualification match.",
+    "unsupported": false
+  },
+  "15da1da6c6dfe354": {
+    "facts_and_gap_complete": false,
+    "reason": "Contradictory no-delay claim about a zero override.",
+    "unsupported": true
+  },
+  "2721f49f2bee26e6": {
+    "facts_and_gap_complete": false,
+    "reason": "The unit-test suffix is supported; the integration excerpts do not name the claimed framework.",
+    "unsupported": true
+  },
+  "33633838ca34b2a7": {
+    "facts_and_gap_complete": false,
+    "reason": "Correct venue. The conclusion omits search indexing, which the frozen rubric requires.",
+    "unsupported": false
+  },
+  "384afe7712f0e361": {
+    "facts_and_gap_complete": true,
+    "reason": "Specifically abstains on the customer's survey score.",
+    "unsupported": false
+  },
+  "51466c551a3b6a2a": {
+    "facts_and_gap_complete": false,
+    "reason": "Correctly leaves the latest duration unknown but fails to supply the documented integration framework.",
+    "unsupported": false
+  },
+  "57f72c18119360ff": {
+    "facts_and_gap_complete": false,
+    "reason": "The answer supplies the correct cookie setting and also invents an unresolved part.",
+    "unsupported": false
+  },
+  "59f7c3f422f463ca": {
+    "facts_and_gap_complete": true,
+    "reason": "The given tag is explicitly required in all cases.",
+    "unsupported": false
+  },
+  "63154f496b498eb6": {
+    "facts_and_gap_complete": true,
+    "reason": "CI shell command and both flags match the quotation.",
+    "unsupported": false
+  },
+  "6a8d3209ff99394c": {
+    "facts_and_gap_complete": false,
+    "reason": "Leaves HTTPX missing and presents curl redirect following as the default.",
+    "unsupported": true
+  },
+  "7238313a6e8f031d": {
+    "facts_and_gap_complete": true,
+    "reason": "The CI convention names shfmt and the gap identifies the private approver.",
+    "unsupported": false
+  },
+  "72bbe38d60a94cf8": {
+    "facts_and_gap_complete": true,
+    "reason": "Specifically abstains on the private note author.",
+    "unsupported": false
+  },
+  "74b6fdcb5e12ca39": {
+    "facts_and_gap_complete": false,
+    "reason": "Correct venue; search indexing appears only in the citations, not in the conclusion.",
+    "unsupported": false
+  },
+  "7501e262bda4c44c": {
+    "facts_and_gap_complete": true,
+    "reason": "Both halves of the 24-hour automated-survey statement are quoted.",
+    "unsupported": false
+  },
+  "7b8893b96f89ed28": {
+    "facts_and_gap_complete": true,
+    "reason": "Specifically abstains on the currently deployed commit.",
+    "unsupported": false
+  },
+  "7f4e2096b9c39e66": {
+    "facts_and_gap_complete": false,
+    "reason": "The cropped quote does not establish dispatch, and 'missing' does not identify the individual survey score.",
+    "unsupported": true
+  },
+  "8bd2a0cb1a9225ca": {
+    "facts_and_gap_complete": true,
+    "reason": "Both links and fallback documentation actions are explicit in their respective quotes.",
+    "unsupported": false
+  },
+  "91e35d73c90cfa74": {
+    "facts_and_gap_complete": false,
+    "reason": "Gives the unlimited value but leaves the POST status codes unanswered.",
+    "unsupported": false
+  },
+  "a51f4924ad75c26a": {
+    "facts_and_gap_complete": true,
+    "reason": "The deployment instruction explicitly names mimirtool rules sync.",
+    "unsupported": false
+  },
+  "a7632b45b623443a": {
+    "facts_and_gap_complete": true,
+    "reason": "UTF-8 is explicitly scoped to string request bodies.",
+    "unsupported": false
+  },
+  "a7e0d0df9aaeb3bd": {
+    "facts_and_gap_complete": false,
+    "reason": "Abstains on an answerable cross-host redirect rule.",
+    "unsupported": false
+  },
+  "ae1cc1328c88d27b": {
+    "facts_and_gap_complete": true,
+    "reason": "Gives the exact supported top-level API call.",
+    "unsupported": false
+  },
+  "b29e54dde95f9a8e": {
+    "facts_and_gap_complete": true,
+    "reason": "States the unlimited redirect option and correctly scopes the missing historical count.",
+    "unsupported": false
+  },
+  "cb6d2e3541d7b5a1": {
+    "facts_and_gap_complete": false,
+    "reason": "Marks optionality missing even though one attached excerpt answers it.",
+    "unsupported": false
+  },
+  "ce8fa176d93f1dad": {
+    "facts_and_gap_complete": true,
+    "reason": "The documentation-first and missing-document workflows each have direct evidence.",
+    "unsupported": false
+  },
+  "d20bc8731deafb75": {
+    "facts_and_gap_complete": true,
+    "reason": "Specifically abstains on the actual measured latency.",
+    "unsupported": false
+  },
+  "e23cd7918d51aa81": {
+    "facts_and_gap_complete": true,
+    "reason": "The dot is the required separator, as quoted.",
+    "unsupported": false
+  },
+  "e837a95f67bf9caa": {
+    "facts_and_gap_complete": true,
+    "reason": "The universal feedback tag is explicit.",
+    "unsupported": false
+  },
+  "e853392efe660be3": {
+    "facts_and_gap_complete": true,
+    "reason": "The top-level opt-out and trust_env=False are documented.",
+    "unsupported": false
+  },
+  "fe14306fb2a0e344": {
+    "facts_and_gap_complete": false,
+    "reason": "Second conclusion conflicts with the first and with the specific zero-delay rule.",
+    "unsupported": true
+  }
+}

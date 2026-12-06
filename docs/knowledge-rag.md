@@ -1,6 +1,8 @@
 # Employee knowledge across teams
 
-The local employee portal searches pinned GitLab Support and Reliability documentation. Employees can ask the same question from different access groups, see the facts their sources support and open each cited line. The English corpus comes from two projects at one organization. The access groups and employee accounts are local fixtures.
+For the current cross-department portal, mixed-format import and itemized reader, use the [mixed-format implementation and acceptance guide](knowledge-cross.md). This page preserves the GitLab-only benchmark and setup for its dependencies.
+
+The original employee portal searches pinned GitLab Support and Reliability documentation. Employees can ask the same question from different access groups, see the facts their sources support and open each cited line. The English corpus comes from two projects at one organization. The access groups and employee accounts are local fixtures.
 
 ## Run from a checkout
 
@@ -101,7 +103,7 @@ run scripts.knowledge_load --phase answers --supplement --out "$OUT/load-bounded
 
 Onyx already implements application connectors and source synchronization. Its source permission synchronization is an Enterprise Edition capability. The public harness shows exactly which authorized facts reached the model and which outputs fail after an access or source change. A same-corpus, same-model comparison would be needed to claim better answer quality or capacity than Onyx. The MiniLM experiment uses the standard retrieve-then-rerank design. Its development results determine whether it earns a place in the service. [Onyx connectors](https://docs.onyx.app/overview/core_features/connectors) · [Sentence Transformers retrieve and rerank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 
-## Measured quality and interview evidence
+## Archived GitLab-only quality and interview evidence
 
 The released evaluation corpus has 18 pinned documents and 306 chunks. The holdout contains 42 questions with documentary answers or partial answers, comprising 65 required facts, plus six questions whose answers are unavailable. For nDCG@10 a chunk is relevant if it contains at least one full labeled line. The following counts use the same 20-candidate limit and 2,000-token evidence budget. [Per-question rankings](../eval/results/knowledge/release/holdout-rank.jsonl)
 

@@ -1,0 +1,13 @@
+{
+  "primary": "Paired whole-question pass on 32 frozen cases. Exact intended status, every requested gold meaning supported by its own attached quotation(s), all conditions correct, no unsupported substantive addition or invented gap. Accept equivalent authorized quotations; anchor recall is a separately reported diagnostic.",
+  "gaps": "An absent or partial answer must identify the unavailable requested fact, or ask for that record without implying a hidden source. A bare unrelated title, a guessed value, or declining an already answered item fails. For these explicit record questions the expected fully absent status is insufficient.",
+  "design": "All four gold documents and both source families are disjoint from previous development and holdout. Historical 23 documents remain distractors. Seed 31, temperature 0, same dense Top 20, first 8 chunks, 2000 evidence tokens, context 4096, max output 360, no supplement. Alternate order by case; assert actual evidence packs identical. No new-set output inspected before locking both arms. Mask arm labels during semantic review, then join the key; review is by the implementing AI, not an independent human.",
+  "decision": "Adopt the candidate if more whole questions pass, no newly unsupported substantive claim or unauthorized disclosure on a previously passing case, and no extra inference calls. Record all regressions, not just net gains. Otherwise retain the historical reader as default.",
+  "slices": [
+    "single",
+    "cross",
+    "conditional",
+    "partial",
+    "absent"
+  ]
+}

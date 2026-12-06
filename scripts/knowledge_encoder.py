@@ -35,7 +35,8 @@ def main():
         def log_message(self, *args):
             pass
 
-    HTTPServer(("127.0.0.1", 18870), Handler).serve_forever()
+    port = int(os.getenv("KNOWLEDGE_ENCODER_PORT", "18870"))
+    HTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

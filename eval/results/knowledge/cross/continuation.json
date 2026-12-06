@@ -1,0 +1,6 @@
+{
+  "url": "https://raw.githubusercontent.com/jsvine/pdfplumber/af4c1b149d736e876197c345a6b0378d17b3d189/examples/pdfs/ca-warn-report.pdf",
+  "sha256": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046",
+  "error": "Unverified continuation header on PDF page 2",
+  "published": false
+}

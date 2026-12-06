@@ -9,7 +9,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
+from markdown_it import MarkdownIt
+
 from scripts.knowledge_assets import fetch
+from scripts.knowledge_pdf import pdf_chunks
 
 
 def retrieval_text(name, section):
@@ -127,21 +130,14 @@ def markdown_sections(file, name):
     headings = []
     first = start
     heading = Path(name).stem
-    fence = None
+    tokens = MarkdownIt("commonmark").parse("\n".join(lines[start:]))
+    titles = {
+        t.map[0] + start: (int(t.tag[1:]), tokens[n + 1].content)
+        for n, t in enumerate(tokens)
+        if t.type == "heading_open" and t.map
+    }
     for i in range(start, len(lines) + 1):
-        line = lines[i] if i < len(lines) else ""
-        fenced = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
-        if fenced:
-            marker = fenced[1]
-            if fence is None:
-                fence = marker
-            elif (
-                marker[0] == fence[0]
-                and len(marker) >= len(fence)
-                and not line.strip().strip(marker[0])
-            ):
-                fence = None
-        title = re.match(r"^ {0,3}(#{1,6})\s+(.+?)\s*$", line) if not fence else None
+        title = titles.get(i)
         if title or i == len(lines):
             left, right = first, i
             while left < right and not lines[left].strip():
@@ -156,41 +152,88 @@ def markdown_sections(file, name):
                     "text": "\n".join(lines[left:right]),
                 }
             if title:
-                depth = len(title[1])
+                depth = title[0]
                 while headings and headings[-1][0] >= depth:
                     headings.pop()
-                headings.append((depth, title[2]))
+                headings.append((depth, title[1]))
                 heading = " / ".join(text for _, text in headings)
                 first = i
 
 
-def prepare(root, sources, tokenizer_file):
+def prepare(root, sources, tokenizer_file, additional_sources=()):
     from tokenizers import Tokenizer
 
     encoder = Tokenizer.from_file(str(tokenizer_file))
     encoder.no_padding()
     encoder.no_truncation()
-    checksums = json.loads(sources.with_suffix(".sha256.json").read_text())
     documents = []
-    for src in json.loads(sources.read_text()):
-        project, revision, library = (src[k] for k in ("project", "revision", "library"))
-        if not re.fullmatch(r"[a-fA-F0-9]{40}", revision):
-            raise ValueError("A full Git commit is required")
-        for path in src["paths"]:
-            documents.append((project, revision, library, path))
+    for manifest in (sources, *additional_sources):
+        for src in json.loads(manifest.read_text()):
+            if "paths" not in src:
+                documents.append((manifest, src))
+                continue
+            project, revision = src["project"], src["revision"]
+            if not re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+                raise ValueError("A full Git commit is required")
+            checksums = json.loads(manifest.with_suffix(".sha256.json").read_text())
+            for path in src["paths"]:
+                uri = f"https://gitlab.com/{project}/-/blob/{revision}/{path}"
+                url = (
+                    f"https://gitlab.com/api/v4/projects/{quote(project, safe='')}/repository/files/"
+                    f"{quote(path, safe='')}/raw?ref={revision}"
+                )
+                documents.append(
+                    (
+                        manifest,
+                        {
+                            "project": project,
+                            "path": path,
+                            "revision": revision,
+                            "library": src["library"],
+                            "uri": uri,
+                            "url": url,
+                            "sha256": checksums[uri],
+                        },
+                    )
+                )
 
     def load(spec):
-        project, revision, library, path = spec
-        uri = f"https://gitlab.com/{project}/-/blob/{revision}/{path}"
-        key = hashlib.sha256(uri.encode()).hexdigest()
-        file = root / "originals" / (key + ".md")
-        url = (
-            f"https://gitlab.com/api/v4/projects/{quote(project, safe='')}/repository/files/"
-            f"{quote(path, safe='')}/raw?ref={revision}"
+        manifest, src = spec
+        path, uri, actual = src["path"], src["uri"], src["sha256"]
+        if not re.fullmatch(r"[a-f0-9]{64}", actual):
+            raise ValueError(f"Invalid SHA-256 for {path}")
+        kind = src.get("format", "markdown")
+        if kind not in {"markdown", "pdf"}:
+            raise ValueError(f"Unsupported format {kind}")
+        if "project" not in src and not src.get("document_id"):
+            raise ValueError("Provide a stable document_id")
+        key = (
+            actual
+            if kind == "pdf" or "document_id" in src
+            else hashlib.sha256(uri.encode()).hexdigest()
         )
-        actual = checksums[uri]
+        file = root / "originals" / (key + (".pdf" if kind == "pdf" else ".md"))
         if not file.exists() or hashlib.sha256(file.read_bytes()).hexdigest() != actual:
-            fetch(url, file, expected_sha256=actual)
+            if "local" in src:
+                blob = (manifest.parent / src["local"]).read_bytes()
+                if hashlib.sha256(blob).hexdigest() != actual:
+                    raise ValueError(f"Checksum mismatch for {path}")
+                file.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=file.parent, delete=False) as f:
+                    f.write(blob)
+                Path(f.name).replace(file)
+            else:
+                fetch(src["url"], file, expected_sha256=actual)
+        base = {
+            k: src[k]
+            for k in ("project", "library", "path", "document_id", "revision", "uri", "sha256")
+            if k in src
+        }
+        if kind == "pdf":
+            chunks = list(pdf_chunks(file, path, actual, lambda t: len(encoder.encode(t).ids)))
+            if not chunks:
+                raise ValueError(f"No citable text in {path}")
+            return {**base, "format": kind, "chunks": chunks}
         chunks = list(
             bounded_sections(
                 file,
@@ -211,15 +254,9 @@ def prepare(root, sources, tokenizer_file):
                 if previous is not None:
                     c["context"] = [{"line": previous + 1, "text": source_lines[previous]}]
             c["retrieval_text"] = retrieval_text(path, c)
-        return {
-            "library": library,
-            "project": project,
-            "path": path,
-            "revision": revision,
-            "uri": uri,
-            "sha256": actual,
-            "chunks": chunks,
-        }
+            if "document_id" in src:
+                c["locator"] = {"kind": "markdown", "sha256": actual}
+        return {**base, "chunks": chunks}
 
     root.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
@@ -235,5 +272,6 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--sources", type=Path, default=Path("ops/knowledge/sources.json"))
     p.add_argument("--tokenizer", type=Path, required=True)
+    p.add_argument("--additional-sources", type=Path, action="append", default=[])
     args = p.parse_args()
-    prepare(args.root, args.sources, args.tokenizer)
+    prepare(args.root, args.sources, args.tokenizer, args.additional_sources)

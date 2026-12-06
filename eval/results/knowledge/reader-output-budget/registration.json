@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-06T02:48:18.784334+00:00",
+  "files": {
+    "app/knowledge/reader.py": "f6cce634b9c9967fde5e1eaf0049833ffdc4c0836a15ac1d353d245c0a60aeab",
+    "app/knowledge/service.py": "9dee3a798f4f7fcd9c8d3546da580d2aac18f555fc1bb32003b761a1b39fa003",
+    "eval/fixtures/knowledge_reader_budget.json": "c8520c2394b11eb03f9a253e31b33861420bc7bfdca95e27e846b832d35756e8",
+    "eval/fixtures/knowledge_reader_budget_long.json": "a52e1fd1bfc4e6268bcc5c18112f4101a840ac9ff17131e798d39f86c47e239b",
+    "eval/fixtures/knowledge_cross_load.json": "0ec83c3ed1998d36e63a6aa5df8181d225ae19a034c78e6609664ba8767ff57a",
+    "eval/results/knowledge/evidence-release/evaluated-code.zip": "4f0333273d9f203551d5f0bcce4cdbc4d4af6992fc5a047f5ceca40160d8b340",
+    "scripts/bench/knowledge_arrivals.js": "981aa4d47c690944742ca75bec7d964b211640a04dac0330659ffb3f2bac5299",
+    "scripts/knowledge_load.py": "2eafcfc8939beca68f5f1ae7c573911cf6e77154f94ea4ded17f854fe3be23a5",
+    "scripts/knowledge_reader_budget.py": "138f20dec581e1490e686b95228bb5f9532931df6e037fa05f1e54df65661dc8"
+  },
+  "quality_rule": "Fixed rubrics, grade all answers anonymously; valid completed responses below their first decode cap use the original path. Report both new panels separately.",
+  "load_rule": "3 x 300s at 6/min on the original mix. No failed or dropped tasks. Audit actual answer receipts, including the handoff steps."
+}

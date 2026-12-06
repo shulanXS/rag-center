@@ -1,0 +1,76 @@
+{
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.11.16",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "available_cpus": 6,
+  "memory": "MemTotal:       18418404 kB",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 616.56",
+  "encoder": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "device": "CPU",
+    "threads": 4
+  },
+  "reader": {
+    "tag": "qwen2.5:latest",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M",
+    "tokenizer": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "optional_reranker": {
+    "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  },
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+  "docker_images": {
+    "postgres": "sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+    "elastic": "sha256:cff047b5ac7bc2c8a470b49c5733e64c1689024455e85630288ef5d9a810f6ca",
+    "keycloak": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007"
+  },
+  "document_count": 23,
+  "chunks": 348,
+  "public_source_revisions": {
+    "gitlab-com/content-sites/handbook": "9b5844e6d135c9dbea3dbef15b6d73aefbd26018",
+    "gitlab-com/runbooks": "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b",
+    "gsa/bulletin": "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b",
+    "gsa/card": "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69",
+    "gsa/meals": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+    "gsa/georgia": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+    "gsa/florida": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46"
+  },
+  "base_commit": "ae5682a7bf7d9fef8a540be03b235333bb294b4b",
+  "generation": "f2c7418622e1fbe05c143df1410383bd7c348b7b1d45b0d889c14146b275fe87",
+  "hashes": {
+    "ops/knowledge/sources.json": "03d644235624d0b4e35f0fd4d550e13243a263c759b26e0b03cf29fc086081a7",
+    "ops/knowledge/sources.sha256.json": "389d99108666012ffebdc4234b1136719d2ad01e893b7b4ff8efa3dabfe1961a",
+    "eval/fixtures/knowledge_load.json": "96a8ba8863fa531789a6fdc21bf7e1257d87ff639f5cc3fdc3d5f4218922bc7f",
+    "eval/fixtures/knowledge_dev.tsv": "0e959807ccac535bbbbd890cf5bba46ea85f7f7a8800f80243298b4fba03f3f8",
+    "eval/fixtures/knowledge_holdout.tsv": "397afef176b8eacd54250f6d1f74c3c6e2ef6f817a87539f6c8650a6e6d1171a",
+    "eval/fixtures/knowledge_protocol.md": "1464b051ebcceb15a2837eb5d796c8eb7d8ead523877e218f76cf3dbbebbab3e",
+    "app/knowledge/__init__.py": "5201d5848af8cf69e517fbe62db2591f2df4717c53b6cbb47fcd1dc2a3175e60",
+    "app/knowledge/api.py": "21f59350520452760d0aa8551da98b2e39b12ea599378bc5a6c38e85bb5146a0",
+    "app/knowledge/auth.py": "5dcc9d925f023c08545335788c43de0f0459e8891e48041d6914fedf3538ab68",
+    "app/knowledge/index.py": "7a69b9d8dbcf1ccfd43898cc2d345c59a779a27902ef34463c33a363223a7cdd",
+    "app/knowledge/permissions.py": "0d3b2bec0bd010e08e14071cac28c183d6d0ed807424b516eb0b5a357195affe",
+    "app/knowledge/reader.py": "9d44485ea79d5ea234fabf0b8fdd2f5921257a5583a70b1b9469aa2ceeaba2d7",
+    "app/knowledge/service.py": "2f4784af88bae2f7803e09d73eed5ddaff0a0b28f2ff7fdbfe64e16962a47620",
+    "app/knowledge/storage.py": "85c87e7994fff35b02a60177f30f24726c780024a204cc117bac885c8f27be61",
+    "scripts/knowledge_eval.py": "b6366cedb381b4cfd75eb8bbf1cde2ba4a6860818ca4a933117c7943c365c4eb",
+    "scripts/knowledge_sources.py": "ae47921def31ef4f130c30acd866072e0ca99af865607935d235a22eee962b27",
+    "scripts/knowledge_load.py": "6f5237c414b09eedcd63d16ab7bc1e2460e67f5216b28a2c17496a7254256ad3",
+    "scripts/bench/knowledge_arrivals.js": "f958502303c9453eaf46b71046a2c8ffd119a481663ca6da40a258f256e4667a",
+    "ops/knowledge/finance/florida.md": "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46",
+    "ops/knowledge/finance/georgia.md": "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed",
+    "ops/knowledge/finance/meals.md": "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf",
+    "ops/knowledge/finance/sources.json": "462e1375974e5ae947b50009ab656c74342a388d014ce136b102064643eed6db",
+    "scripts/knowledge_cross_eval.py": "47f661e002ad84a89182d61b054a3fd9aa19b2f90241a71d2f5f96d5bc6f1283",
+    "scripts/knowledge_cross_load.py": "c4803ba3f5e6c2ba96d6b89efa16c5477efa9a80de41ec4c05902120a3d812cb",
+    "eval/fixtures/knowledge_cross.json": "fb96c46aede80d47d47623b6a1b5cdbf02631276bc80856df5c2be30ffd86e91",
+    "eval/fixtures/knowledge_cross_load.json": "8a5078b8a1e8c0fce3d359eaf581f91cdd8b582e7970a2ffb6ff433e7a12bd0e",
+    "eval/fixtures/knowledge_cross_protocol.md": "628e81548a0e80320601c56d69aa412e30ac928eaaecd756c2a46925087e78c4",
+    "scripts/knowledge_pdf.py": "b0f4f5d250dfb685b7bd597d1b4d02bbfda106abce0b927f7b66933a73dccadd",
+    "uv.lock": "040190167442b8bcc68d631cab767447e3a88a7f0a74d4a25212e875576e7e39",
+    "app/knowledge/portal.html": "0c2e2ed65ba6832d379d389e07c73351f48a126f41eec023d7571a7d3ac2e322"
+  }
+}

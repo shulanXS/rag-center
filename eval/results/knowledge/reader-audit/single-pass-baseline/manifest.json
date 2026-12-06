@@ -1,0 +1,285 @@
+{
+  "generation": "88681a7e1ce490f06cfe0c92a143538e673ddf8e7024f854538ede9821907930",
+  "visible_documents": {
+    "employee": [
+      [
+        "editorial",
+        "nara/top-ten",
+        "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52"
+      ],
+      [
+        "editorial",
+        "wai/writing",
+        "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42"
+      ],
+      [
+        "finance",
+        "gsa/bulletin",
+        "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b"
+      ],
+      [
+        "finance",
+        "gsa/florida",
+        "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46"
+      ],
+      [
+        "finance",
+        "gsa/georgia",
+        "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed"
+      ],
+      [
+        "finance",
+        "gsa/meals",
+        "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/communication-tips.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/community-support.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer_calls.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer-emergency-retro.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/how-to-respond-to-tickets.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/improving-documentation.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/meeting-frt-sla.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/pairing-sessions.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/working-with-issues.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ]
+    ],
+    "hr": [
+      [
+        "editorial",
+        "nara/top-ten",
+        "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52"
+      ],
+      [
+        "editorial",
+        "wai/writing",
+        "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/ARCHITECTURE.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/CONTRIBUTING.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/CONVENTIONS.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/docs/incidents/README.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/docs/incidents/when-gitlab-com-is-down.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "gitlab-com/runbooks/README.md",
+        "8ff4d7b90ea6d6c2b7024a82cf3e9db67b59bd4b"
+      ],
+      [
+        "engineering",
+        "k8s/init",
+        "d24caae670d303455807327b5e13dc6d85b56435d2419df2cec86b3dccc55ce5"
+      ],
+      [
+        "engineering",
+        "k8s/probes",
+        "08abd6c52c41510c61a1df4369a974b60acf1048c72c43b982591c5cb51f4f90"
+      ],
+      [
+        "finance",
+        "gsa/bulletin",
+        "978d083e79755bdef070eeda32874c15e47e918bf8d0675e66cc6b2d1b4e2b6b"
+      ],
+      [
+        "finance",
+        "gsa/card",
+        "f28e82eb04cbda76ad40968dafe786da86f2af08ca316d6861b6a05c49e1eb69"
+      ],
+      [
+        "finance",
+        "gsa/florida",
+        "f6c2360e67de77149bd885f32bf75938e12330de867634b7f81b9e51b3eebb46"
+      ],
+      [
+        "finance",
+        "gsa/georgia",
+        "870b91d68d1955ffb080a8db0131d479e3f7497d2c5306180bd3b7ece3b071ed"
+      ],
+      [
+        "finance",
+        "gsa/meals",
+        "a441a8099fb81368d1a7cad4fdf479d1280af39be6b2ca4049eef96297f5acbf"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/communication-tips.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/community-support.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer_calls.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer-emergency-retro.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/emergency-to-escalation-process.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/feedbacks_and_complaints.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/how-to-respond-to-tickets.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/improving-documentation.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/meeting-frt-sla.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/ooo-ticket-management.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/pairing-sessions.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ],
+      [
+        "support",
+        "gitlab-com/content-sites/handbook/content/handbook/support/workflows/working-with-issues.md",
+        "9b5844e6d135c9dbea3dbef15b6d73aefbd26018"
+      ]
+    ]
+  },
+  "reader": {
+    "tag": "qwen2.5:latest",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "quantization": "Q4_K_M"
+  },
+  "reader_tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "encoder": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "mode": "dense",
+  "supplement": false,
+  "candidate_limit": 20,
+  "pack_candidate_limit": 8,
+  "evidence_tokens": 2000,
+  "options": {
+    "temperature": 0,
+    "seed": 31,
+    "num_ctx": 4096,
+    "num_predict": 360
+  },
+  "environment": {
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.11.16",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "available_cpus": 6
+  },
+  "files": {
+    "app/knowledge/__init__.py": "5201d5848af8cf69e517fbe62db2591f2df4717c53b6cbb47fcd1dc2a3175e60",
+    "app/knowledge/index.py": "2cc2b68d2d2ad147051849c734721918516fc009a4968055ae49d666f32e1d18",
+    "app/knowledge/reader.py": "2b1a0639c95f6b663e3c9945deaaebdfb743a1ad6df0a528b0c52c999ab9b9f4",
+    "app/knowledge/service.py": "2f4784af88bae2f7803e09d73eed5ddaff0a0b28f2ff7fdbfe64e16962a47620",
+    "app/knowledge/storage.py": "85c87e7994fff35b02a60177f30f24726c780024a204cc117bac885c8f27be61",
+    "eval/fixtures/reader_confirmation/init.md": "d24caae670d303455807327b5e13dc6d85b56435d2419df2cec86b3dccc55ce5",
+    "eval/fixtures/reader_confirmation/probes.md": "08abd6c52c41510c61a1df4369a974b60acf1048c72c43b982591c5cb51f4f90",
+    "eval/fixtures/reader_confirmation/protocol.json": "647297df0adbbb3be7b7b81309bbdc2b945e24fff8773149f6189def06fe5f86",
+    "eval/fixtures/reader_confirmation/questions.json": "93cc4c1b47cfdcb2f5366bed27c2de29a35ecd509b15f659781b13f36efa1ff2",
+    "eval/fixtures/reader_confirmation/sources.json": "74148e039ef271a50134b732a545394289645c4427528d2e2d44b239ffcd5f55",
+    "eval/fixtures/reader_confirmation/ten.pdf": "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52",
+    "eval/fixtures/reader_confirmation/writing.md": "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42",
+    "eval/results/knowledge/cross/manifest.json": "b571b95258f83359699b001d856b0acfb160fe2bc00e2a5e0d8ebf56e6566dfc",
+    "eval/results/knowledge/reader-audit/baseline-reader.py.txt": "9d44485ea79d5ea234fabf0b8fdd2f5921257a5583a70b1b9469aa2ceeaba2d7",
+    "eval/results/knowledge/reader-audit/confirmation/replay.jsonl": "1cb7a01e708478cc67894d8eaa118ebe6fd49d00da8f0bb6019ebe46947e0b3b",
+    "eval/results/knowledge/reader-audit/confirmation-registration.json": "4c471893bda14ea2eed995561b5af8a7c9f0b7681778fa2adeb88e4f5e41ec9f",
+    "pyproject.toml": "44e6ea1e14d9a2b115d9e3fad23d6912e2643a4b664975b1edcfc3f6a0608959",
+    "scripts/knowledge_cross_eval.py": "47f661e002ad84a89182d61b054a3fd9aa19b2f90241a71d2f5f96d5bc6f1283",
+    "scripts/knowledge_encoder.py": "60b48a7a924bab8d29a35783befdea837ab0e2b091c9961f14865d9ee1a9e1b7",
+    "scripts/knowledge_reader_eval.py": "a3b6864050465f47e2e6e31eabc4f77d2a0e5c2af2dac037b7914d27ce39e20b",
+    "scripts/knowledge_single_pass.py": "48373ffa6bd248cb9c0977aa9b37eedfc58f0833e05dce7895b01201e0e0358b",
+    "uv.lock": "040190167442b8bcc68d631cab767447e3a88a7f0a74d4a25212e875576e7e39"
+  }
+}

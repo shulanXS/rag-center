@@ -1,0 +1,19 @@
+{
+  "frozen_utc": "2026-12-05T21:09:19.181867+00:00",
+  "files": {
+    "eval/fixtures/reader_holdout/0387.md": "1c15ff60b1e5d269ade0d32dc96b80d4d0798b002ce0f391a8e24cf03f280ff8",
+    "eval/fixtures/reader_holdout/0602.md": "5a2ecd326528f5200970bb115c4388834fc55d958f2d88ca4f9ba38d1789dfd6",
+    "eval/fixtures/reader_holdout/prefix.md": "8e64dd3a72c3218d5b73f37c84142d73dc766af4961f6e1a7fa5846f447fc956",
+    "eval/fixtures/reader_holdout/protocol.json": "5b534918a3e71fe7a5f4798a7d8ccde77fa8103528ff0894b118ac22cd125204",
+    "eval/fixtures/reader_holdout/questions.json": "ecb4beb3594eb3c21890d40a2a28081392a7aa4d198d181e3cc598e67fdcb657",
+    "eval/fixtures/reader_holdout/sources.json": "43191695dc1f0b981940dc1ee4986f93e75f511ca8a89bc01a902fd78e6c3326",
+    "eval/fixtures/reader_holdout/writing-pp1-2.pdf": "82abe612957803c32c469ff709709ee74091f886753c45de958ad76dc295f60a",
+    "eval/results/knowledge/reader-audit/baseline-reader.py.txt": "9d44485ea79d5ea234fabf0b8fdd2f5921257a5583a70b1b9469aa2ceeaba2d7",
+    "app/knowledge/service.py": "2f4784af88bae2f7803e09d73eed5ddaff0a0b28f2ff7fdbfe64e16962a47620"
+  },
+  "generation": "48739fc63942768df32ef672f74446d7bbaa3488672bc9fa566aaee9763a3ce4",
+  "reader": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "documents": 27,
+  "chunks": 386
+}

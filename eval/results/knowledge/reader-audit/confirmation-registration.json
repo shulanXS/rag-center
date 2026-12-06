@@ -1,0 +1,21 @@
+{
+  "frozen_utc": "2026-12-05T21:21:06.264349+00:00",
+  "files": {
+    "eval/fixtures/reader_confirmation/init.md": "d24caae670d303455807327b5e13dc6d85b56435d2419df2cec86b3dccc55ce5",
+    "eval/fixtures/reader_confirmation/probes.md": "08abd6c52c41510c61a1df4369a974b60acf1048c72c43b982591c5cb51f4f90",
+    "eval/fixtures/reader_confirmation/protocol.json": "647297df0adbbb3be7b7b81309bbdc2b945e24fff8773149f6189def06fe5f86",
+    "eval/fixtures/reader_confirmation/questions.json": "93cc4c1b47cfdcb2f5366bed27c2de29a35ecd509b15f659781b13f36efa1ff2",
+    "eval/fixtures/reader_confirmation/sources.json": "74148e039ef271a50134b732a545394289645c4427528d2e2d44b239ffcd5f55",
+    "eval/fixtures/reader_confirmation/ten.pdf": "992f02323f1fa97dbc49d4ee3682dd2c74e1713f7afe01364b0c46895f705f52",
+    "eval/fixtures/reader_confirmation/writing.md": "385a6aa90952d807cdc462078192096459dc12910a59c901a95072af04defe42",
+    "eval/results/knowledge/reader-audit/baseline-reader.py.txt": "9d44485ea79d5ea234fabf0b8fdd2f5921257a5583a70b1b9469aa2ceeaba2d7",
+    "app/knowledge/service.py": "2f4784af88bae2f7803e09d73eed5ddaff0a0b28f2ff7fdbfe64e16962a47620"
+  },
+  "generation": "88681a7e1ce490f06cfe0c92a143538e673ddf8e7024f854538ede9821907930",
+  "reader": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "documents": 27,
+  "chunks": 371,
+  "candidate": "2b1a0639c95f6b663e3c9945deaaebdfb743a1ad6df0a528b0c52c999ab9b9f4",
+  "candidate_pre_lint_sha256": "8ee854c27e4207d186656580d727e5a1b1c08a952dae0c12cc9194efd607033b"
+}

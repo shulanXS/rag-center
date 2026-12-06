@@ -1,0 +1,1216 @@
+[
+  {
+    "id": "Q01",
+    "question": "When all HTTPX connections are busy, which exception identifies the wait for a free slot, and where do I configure the size of that pool?",
+    "required": [
+      "Waiting too long for a connection from the pool raises PoolTimeout.",
+      "Configure the pool through the client's limits argument with an httpx.Limits instance."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "httpx pool timeout exception",
+          "status": "supported",
+          "conclusion": "The `PoolTimeout` exception identifies the wait for a free slot when all HTTPX connections are busy.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "* The **pool** timeout specifies the maximum duration to wait for acquiring"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+            }
+          ]
+        },
+        {
+          "topic": "configuring connection pool size",
+          "status": "supported",
+          "conclusion": "You configure the size of the connection pool using the `limits` argument on the client. The default maximum number of allowable connections is 100.",
+          "quotes": [
+            {
+              "document": "httpx/resource-limits",
+              "text": "You can control the connection pool size using the `limits` keyword argument on the client. It takes instances of `httpx.Limits` which define:"
+            },
+            {
+              "document": "httpx/resource-limits",
+              "text": "- `max_keepalive_connections`, number of allowable keep-alive connections, or `None` to always"
+            },
+            {
+              "document": "httpx/resource-limits",
+              "text": "allow. (Defaults 20)"
+            },
+            {
+              "document": "httpx/resource-limits",
+              "text": "- `max_connections`, maximum number of allowable connections, or `None` for no limits."
+            },
+            {
+              "document": "httpx/resource-limits",
+              "text": "(Default 100)"
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "error",
+      "items": []
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "If curl follows a 307 after a POST without any method override, which method is used next?",
+    "required": [
+      "For a 307 redirect curl normally repeats the original HTTP method."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "--location and POST requests with 307 redirections",
+          "status": "supported",
+          "conclusion": "When curl follows a 307 after a POST without any method override, it uses the GET method next.",
+          "quotes": [
+            {
+              "document": "curl/location",
+              "text": "When curl follows a redirect and if the request is a POST, it sends the following request with a GET if the HTTP response was 301, 302, or 303. If the response code was any other 3xx code, curl resends the following request using the same unmodified method."
+            },
+            {
+              "document": "curl/location",
+              "text": "You can tell curl to not change POST requests to GET after a 30x response by using the dedicated options for that: --post301, --post302 and --post303."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "If curl follows a 307 after a POST without any method override, which method is used next?",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "How do curl's whole-transfer timer and the default HTTPX network inactivity timer differ? Give the scope of each.",
+    "required": [
+      "--max-time caps an individual transfer in seconds.",
+      "By default five seconds of network inactivity raises TimeoutException."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "error",
+      "items": []
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "httpx timeouts",
+          "status": "supported",
+          "conclusion": "HTTPX has a default timeout of 5 seconds for network inactivity.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "The default behavior is to raise a `TimeoutException` after 5 seconds of network inactivity."
+            }
+          ]
+        },
+        {
+          "topic": "curl's whole-transfer timer and HTTPX network inactivity timer scope",
+          "status": "supported",
+          "conclusion": "The curl's whole-transfer timer applies to the entire transfer process, including retries and redirects. The default HTTPX network inactivity timer applies only to waiting for data reception.",
+          "quotes": [
+            {
+              "document": "httpx/compatibility",
+              "text": "HTTPX defaults to including reasonable [timeouts](quickstart.md#timeouts) for all network operations, while Requests has no timeouts by default."
+            },
+            {
+              "document": "httpx/compatibility",
+              "text": "To get the same behavior as Requests, set the `timeout` parameter to `None`:"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "What is curl's ordinary retry backoff schedule, and how do we return to that schedule after configuring a fixed delay?",
+    "required": [
+      "curl initially waits one second and doubles the delay up to ten minutes.",
+      "A zero --retry-delay restores the default backoff algorithm."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "`--retry-delay`",
+          "status": "supported",
+          "conclusion": "`--retry-delay` allows setting a fixed delay between retries, overriding the default backoff algorithm.",
+          "quotes": [
+            {
+              "document": "curl/retry-delay",
+              "text": "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time."
+            },
+            {
+              "document": "gitlab-com/content-sites/handbook/content/handbook/support/workflows/customer_calls.md",
+              "text": "1. **Agree on conditions to rejoin**: Will you meet once you've finished reproduction in your own environment? Will you set a time tomorrow or later in the week to continue the work?"
+            }
+          ]
+        },
+        {
+          "topic": "Returning to ordinary retry backoff schedule after configuring `--retry-delay`",
+          "status": "supported",
+          "conclusion": "To return to the ordinary retry backoff schedule after configuring `--retry-delay`, simply stop using or unset the `--retry-delay` option.",
+          "quotes": [
+            {
+              "document": "curl/retry-delay",
+              "text": "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time."
+            },
+            {
+              "document": "curl/retry",
+              "text": "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "\"--retry-delay\"",
+          "status": "supported",
+          "conclusion": "--retry-delay changes the default backoff time algorithm between retries when --retry is used.",
+          "quotes": [
+            {
+              "document": "curl/retry-delay",
+              "text": "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time."
+            },
+            {
+              "document": "curl/retry-delay",
+              "text": "# curl retry delay"
+            }
+          ]
+        },
+        {
+          "topic": "\"--retry\"",
+          "status": "supported",
+          "conclusion": "curl uses an exponential backoff schedule for retries, doubling the waiting time until it reaches 10 minutes which then remains as the delay between the rest of the retries. This is disabled by using --retry-delay.",
+          "quotes": [
+            {
+              "document": "curl/retry",
+              "text": "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+            }
+          ]
+        },
+        {
+          "topic": "\"--retry-max-time\"",
+          "status": "supported",
+          "conclusion": "--retry-max-time limits the total time allowed for retries, and can be set to zero to not timeout retries. It is used in conjunction with --retry.",
+          "quotes": [
+            {
+              "document": "curl/retry-max-time",
+              "text": "The retry timer is reset before the first transfer attempt. Retries are done as usual (see --retry) as long as the timer has not reached this given limit. Notice that if the timer has not reached the limit, the request is made and while performing, it may take longer than this given time period. To limit a single request's maximum time, use --max-time. Set this option to zero to not timeout retries."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "Only one HTTPX request needs unlimited waiting. How do I turn off its timeout for that call?",
+    "required": [
+      "Set timeout=None on that individual HTTPX request."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "Only one HTTPX request needs unlimited waiting. How do I turn off its timeout for that call?",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        }
+      ]
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "httpx timeouts / Setting and disabling timeouts",
+          "status": "supported",
+          "conclusion": "> To turn off the timeout for an individual HTTPX request, set `timeout=None`.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "Or disable timeouts for an individual request:"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "```python"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "# Using the top-level API:"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "httpx.get('http://example.com/api/v1/example', timeout=None)"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "# Using a client instance:"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "with httpx.Client() as client:"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "    client.get(\"http://example.com/api/v1/example\", timeout=None)"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "```"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "When all HTTPX connections are busy, which exception identifies the wait for a free slot, and where do I configure the size of that pool?",
+    "required": [
+      "Waiting too long for a connection from the pool raises PoolTimeout.",
+      "Configure the pool through the client's limits argument with an httpx.Limits instance."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "PoolTimeout exception identifies the wait for a free slot",
+          "status": "supported",
+          "conclusion": "httpx.PoolTimeout",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "* The **pool** timeout specifies the maximum duration to wait for acquiring"
+            }
+          ]
+        },
+        {
+          "topic": "Configure size of connection pool",
+          "status": "supported",
+          "conclusion": "limits argument on httpx.Client",
+          "quotes": [
+            {
+              "document": "httpx/resource-limits",
+              "text": "You can control the connection pool size using the `limits` keyword argument on the client. It takes instances of `httpx.Limits` which define:"
+            },
+            {
+              "document": "httpx/resource-limits",
+              "text": "- `max_keepalive_connections`, number of allowable keep-alive connections, or `None` to always"
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "error",
+      "items": []
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "How do curl's whole-transfer timer and the default HTTPX network inactivity timer differ? Give the scope of each.",
+    "required": [
+      "--max-time caps an individual transfer in seconds.",
+      "By default five seconds of network inactivity raises TimeoutException."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "curl's whole-transfer timer",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        },
+        {
+          "topic": "default HTTPX network inactivity timer",
+          "status": "supported",
+          "conclusion": "HTTPX enforces a default timeout of 5 seconds for network inactivity.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "The default behavior is to raise a `TimeoutException` after 5 seconds of network inactivity."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "httpx timeouts",
+          "status": "supported",
+          "conclusion": "HTTPX has a default timeout of 5 seconds for network inactivity.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "The default behavior is to raise a `TimeoutException` after 5 seconds of network inactivity."
+            }
+          ]
+        },
+        {
+          "topic": "curl's whole-transfer timer and HTTPX network inactivity timer scope",
+          "status": "supported",
+          "conclusion": "The curl's whole-transfer timer applies to the entire transfer process, including retries and redirects. The default HTTPX network inactivity timer applies only to waiting for data reception.",
+          "quotes": [
+            {
+              "document": "httpx/compatibility",
+              "text": "HTTPX defaults to including reasonable [timeouts](quickstart.md#timeouts) for all network operations, while Requests has no timeouts by default."
+            },
+            {
+              "document": "httpx/compatibility",
+              "text": "To get the same behavior as Requests, set the `timeout` parameter to `None`:"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "If a curl connection succeeds just before --connect-timeout expires, must the rest of the transfer finish by that same instant?",
+    "required": [
+      "If curl connects before the deadline the transfer may continue."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "\"--connect-timeout\" connection phase",
+          "status": "supported",
+          "conclusion": "The connection phase is considered complete when the DNS lookup and requested TCP, TLS or QUIC handshakes are done.",
+          "quotes": [
+            {
+              "document": "curl/connect-timeout",
+              "text": "The connection phase is considered complete when the DNS lookup and requested TCP, TLS or QUIC handshakes are done."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "insufficient",
+      "items": [
+        {
+          "topic": "If a curl connection succeeds just before --connect-timeout expires, must the rest of the transfer finish by that same instant?",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "How many redirects can a curl transfer follow by default once location following is enabled?",
+    "required": [
+      "With --location the default redirect cap is 50."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "default maximum number of redirections",
+          "status": "supported",
+          "conclusion": "50 redirects",
+          "quotes": [
+            {
+              "document": "curl/max-redirs",
+              "text": "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+            },
+            {
+              "document": "curl/max-redirs",
+              "text": "# curl max redirs"
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "--max-redirs default value",
+          "status": "supported",
+          "conclusion": "50",
+          "quotes": [
+            {
+              "document": "curl/max-redirs",
+              "text": "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+            },
+            {
+              "document": "curl/max-redirs",
+              "text": "# `--max-redirs`"
+            },
+            {
+              "document": "curl/location",
+              "text": "If the server reports that the requested page has moved to a different location (indicated with a Location: header and a 3XX response code), this option makes curl redo the request to the new place. If used together with --show-headers or --head, headers from all requested pages are shown."
+            }
+          ]
+        },
+        {
+          "topic": "--max-redirs option to set unlimited redirects",
+          "status": "supported",
+          "conclusion": "-1",
+          "quotes": [
+            {
+              "document": "curl/max-redirs",
+              "text": "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "In HTTPX, how many connections can be open by default, and what exception indicates that the next response-body chunk was late?",
+    "required": [
+      "The default maximum number of connections is 100.",
+      "If the next chunk of the response body is not received in time HTTPX raises ReadTimeout."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "httpx default connection limit",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        },
+        {
+          "topic": "exception for late response-body chunk",
+          "status": "supported",
+          "conclusion": "ReadTimeout exception indicates that the next response-body chunk was late.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "data to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised."
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "* The **read** timeout specifies the maximum duration to wait for a chunk of"
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "The default behavior is to raise a `TimeoutException` after 5 seconds of network inactivity."
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "httpx resource limits",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        },
+        {
+          "topic": "Exception indicating late response-body chunk in HTTPX",
+          "status": "supported",
+          "conclusion": "`ReadTimeout` exception indicates that the next response-body chunk was late.",
+          "quotes": [
+            {
+              "document": "httpx/timeouts",
+              "text": "data to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised."
+            },
+            {
+              "document": "httpx/timeouts",
+              "text": "* The **read** timeout specifies the maximum duration to wait for a chunk of"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "Our migration changes both redirect and environment settings. Does HTTPX follow redirects by default, and how can a client ignore environment configuration?",
+    "required": [
+      "HTTPX does not follow redirects by default.",
+      "HTTPX reads environment variables by default; trust_env=False ignores them."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      },
+      {
+        "document": "httpx/timeouts",
+        "path": "../../../../fixtures/evidence_release/httpx-timeouts.md"
+      },
+      {
+        "document": "httpx/resource-limits",
+        "path": "../../../../fixtures/evidence_release/httpx-resource-limits.md"
+      },
+      {
+        "document": "httpx/environment_variables",
+        "path": "../../../../fixtures/evidence_release/httpx-environment_variables.md"
+      },
+      {
+        "document": "httpx/compatibility",
+        "path": "../../../../fixtures/evidence_release/httpx-compatibility.md"
+      }
+    ],
+    "A": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "HTTPX follows redirects by default",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        },
+        {
+          "topic": "How to ignore environment configuration in HTTPX",
+          "status": "supported",
+          "conclusion": "To ignore environment variables, `trust_env` has to be set `False`. This can be done on the client via `httpx.Client(trust_env=False)`.",
+          "quotes": [
+            {
+              "document": "httpx/environment_variables",
+              "text": "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:"
+            },
+            {
+              "document": "httpx/environment_variables",
+              "text": "* On the client via `httpx.Client(trust_env=False)`."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "partial",
+      "items": [
+        {
+          "topic": "HTTPX follows redirects by default",
+          "status": "missing",
+          "conclusion": "",
+          "quotes": []
+        },
+        {
+          "topic": "How to ignore environment configuration in HTTPX",
+          "status": "supported",
+          "conclusion": "To ignore environment variables, `trust_env` has to be set `False`. This can be done by setting it on the client via `httpx.Client(trust_env=False)`.",
+          "quotes": [
+            {
+              "document": "httpx/environment_variables",
+              "text": "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:"
+            },
+            {
+              "document": "httpx/environment_variables",
+              "text": "* On the client via `httpx.Client(trust_env=False)`."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "A curl exclusion list contains local.com. Does it exempt www.local.com and does it exempt www.notlocal.com?",
+    "required": [
+      "local.com matches its subdomains but does not match www.notlocal.com."
+    ],
+    "expected_gap": null,
+    "expected_status": "answer",
+    "references": [
+      {
+        "document": "curl/connect-timeout",
+        "path": "../../../../fixtures/evidence_release/curl-connect-timeout.md"
+      },
+      {
+        "document": "curl/max-time",
+        "path": "../../../../fixtures/evidence_release/curl-max-time.md"
+      },
+      {
+        "document": "curl/retry",
+        "path": "../../../../fixtures/evidence_release/curl-retry.md"
+      },
+      {
+        "document": "curl/retry-delay",
+        "path": "../../../../fixtures/evidence_release/curl-retry-delay.md"
+      },
+      {
+        "document": "curl/retry-max-time",
+        "path": "../../../../fixtures/evidence_release/curl-retry-max-time.md"
+      },
+      {
+        "document": "curl/location",
+        "path": "../../../../fixtures/evidence_release/curl-location.md"
+      },
+      {
+        "document": "curl/max-redirs",
+        "path": "../../../../fixtures/evidence_release/curl-max-redirs.md"
+      },
+      {
+        "document": "curl/noproxy",
+        "path": "../../../../fixtures/evidence_release/curl-noproxy.md"
+      }
+    ],
+    "A": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "--noproxy exclusion list matching",
+          "status": "supported",
+          "conclusion": "A curl exclusion list containing 'local.com' would match both 'www.local.com' and 'www.notlocal.com'.",
+          "quotes": [
+            {
+              "document": "curl/noproxy",
+              "text": "Comma-separated list of hosts for which not to use a proxy, if one is specified. The only wildcard is a single `*` character, which matches all hosts, and effectively disables the proxy. Each name in this list is matched as either a domain which contains the hostname, or the hostname itself. For example, `local.com` would match `local.com`, `local.com:80`, and `www.local.com`, but not `www.notlocal.com`."
+            },
+            {
+              "document": "gsa/florida",
+              "text": "Florida allows a merchant to request a certificate for its records."
+            },
+            {
+              "document": "curl/connect-timeout",
+              "text": "# `--connect-timeout`"
+            },
+            {
+              "document": "curl/noproxy",
+              "text": "IP addresses specified to this option can be provided using CIDR notation (added in 7.86.0): an appended slash and number specifies the number of network bits out of the address to use in the comparison. For example `192.168.0.0/16` would match all addresses starting with `192.168`."
+            }
+          ]
+        }
+      ]
+    },
+    "B": {
+      "status": "answer",
+      "items": [
+        {
+          "topic": "--noproxy matches domain and hostname",
+          "status": "supported",
+          "conclusion": "A curl exclusion list containing 'local.com' would match both 'www.local.com' and 'local.com', but not 'www.notlocal.com'.",
+          "quotes": [
+            {
+              "document": "curl/noproxy",
+              "text": "Comma-separated list of hosts for which not to use a proxy, if one is specified. The only wildcard is a single `*` character, which matches all hosts, and effectively disables the proxy. Each name in this list is matched as either a domain which contains the hostname, or the hostname itself. For example, `local.com` would match `local.com`, `local.com:80`, and `www.local.com`, but not `www.notlocal.com`."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

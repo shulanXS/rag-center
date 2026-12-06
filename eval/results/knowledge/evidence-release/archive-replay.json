@@ -1,0 +1,20 @@
+{
+  "control_archive_sha256": "48501e5154b8f56b8882adc3058e8a0f3e1a71620ef899488041c580d73d5f07",
+  "original_counts": {
+    "questions": 32,
+    "labeled_facts": 36,
+    "model_calls": 32,
+    "at20": 32,
+    "packed": 27,
+    "cited": 21
+  },
+  "fresh_counts": {
+    "questions": 32,
+    "labeled_facts": 36,
+    "model_calls": 32,
+    "at20": 32,
+    "packed": 27,
+    "cited": 21
+  },
+  "frozen_candidate_ranks_and_prompt_spans_verified_for_all_cases": true
+}

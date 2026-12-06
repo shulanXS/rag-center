@@ -1,0 +1,704 @@
+{
+  "1a9dc64e2a68275d": {
+    "id": "long-04",
+    "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+    "required": [
+      "Connect waits for establishment of a socket connection.",
+      "Read waits for a chunk to be received.",
+      "Write waits for a chunk to be sent.",
+      "Pool waits to acquire a pooled connection.",
+      "Use httpx.Timeout(10.0, connect=60.0) and pass it to the client."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "ConnectTimeout measures the time to establish a socket connection to the requested host.",
+        "status": "supported",
+        "conclusion": "* The **connect** timeout specifies the maximum amount of time to wait until\na socket connection to the requested host is established. If HTTPX is unable to connect within this time frame, a `ConnectTimeout` exception is raised.",
+        "quotes": [
+          "* The **connect** timeout specifies the maximum amount of time to wait until",
+          "a socket connection to the requested host is established. If HTTPX is unable to connect within this time frame, a `ConnectTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "ReadTimeout measures the maximum duration to wait for receiving data (e.g., response body).",
+        "status": "supported",
+        "conclusion": "* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised.",
+        "quotes": [
+          "* The **read** timeout specifies the maximum duration to wait for a chunk of",
+          "data to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "WriteTimeout measures the maximum duration to wait for sending data (e.g., request body).",
+        "status": "supported",
+        "conclusion": "* The **write** timeout specifies the maximum duration to wait for a chunk of\ndata to be sent (for example, a chunk of the request body). If HTTPX is unable to send data within this time frame, a `WriteTimeout` exception is raised.",
+        "quotes": [
+          "* The **write** timeout specifies the maximum duration to wait for a chunk of",
+          "data to be sent (for example, a chunk of the request body). If HTTPX is unable to send data within this time frame, a `WriteTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+        "status": "supported",
+        "conclusion": "* The **pool** timeout specifies the maximum duration to wait for acquiring\na connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument.",
+        "quotes": [
+          "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+          "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+        ]
+      },
+      {
+        "topic": "To set 60 seconds for connecting while keeping 10 seconds everywhere else:",
+        "status": "supported",
+        "conclusion": "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.\ntimeout = httpx.Timeout(10.0, connect=60.0)\nclient = httpx.Client(timeout=timeout)",
+        "quotes": [
+          "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.",
+          "timeout = httpx.Timeout(10.0, connect=60.0)",
+          "client = httpx.Client(timeout=timeout)"
+        ]
+      },
+      {
+        "topic": "60.0, connect=60.0)",
+        "status": "supported",
+        "conclusion": "timeout = httpx.Timeout(10.0, connect=60.0)",
+        "quotes": [
+          "timeout = httpx.Timeout(10.0, connect=60.0)"
+        ]
+      }
+    ]
+  },
+  "22532f4e1fe4ab5d": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "linking readers",
+        "status": "supported",
+        "conclusion": "Link to the relevant documentation.",
+        "quotes": [
+          "- link to the relevant documentation",
+          "- Always (try to) respond with a link to the relevant Docs or Knowledge Base (KB) article."
+        ]
+      },
+      {
+        "topic": "ticket responder sharing when docs do not exist",
+        "status": "supported",
+        "conclusion": "Create a merge request or issue to add the missing documentation and share the link in the response.",
+        "quotes": [
+          "- If you find helpful content missing from our documentation, create a merge request or issue to add it. Then link the MR or issue in your reply."
+        ]
+      }
+    ]
+  },
+  "25474181d2fbf72b": {
+    "id": "budget-15",
+    "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+    "required": [
+      "With --retry enabled, zero restores the default backoff."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--retry-delay with zero value",
+        "status": "supported",
+        "conclusion": "When the configured retry delay is set to zero, curl uses the default backoff time.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "# curl retry delay"
+        ]
+      },
+      {
+        "topic": "Behavior of retries when --retry-delay is zero",
+        "status": "supported",
+        "conclusion": "With a retry delay of zero, the exponential backoff algorithm between retries is disabled.",
+        "quotes": [
+          "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+        ]
+      }
+    ]
+  },
+  "33b43bc3ad52dbf1": {
+    "id": "budget-20",
+    "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+    "required": [
+      "It permits unlimited redirects when following them."
+    ],
+    "gap": "The actual count for the employee's last download.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "\"--max-redirs -1\"",
+        "status": "supported",
+        "conclusion": "The `--max-redirs -1` option sets the maximum number of redirections to follow to unlimited.",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+        ]
+      },
+      {
+        "topic": "Number of redirects followed in a specific download",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "3b3c0b16fb906b8d": {
+    "id": "budget-08",
+    "question": "Where should cookies be configured when sending requests through an HTTPX client instance?",
+    "required": [
+      "On the client instance."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Cookies in httpx Client instance",
+        "status": "supported",
+        "conclusion": "Cookies should be configured on the client rather than on a per-request basis.",
+        "quotes": [
+          "## Cookies",
+          "If using a client instance, then cookies should always be set on the client rather than on a per-request basis.",
+          "```python",
+          "client = httpx.Client(cookies=...)",
+          "client.post(...)",
+          "```",
+          "This usage is **not** supported:",
+          "```python",
+          "client = httpx.Client()",
+          "client.post(..., cookies=...)",
+          "```",
+          "We prefer enforcing a stricter API here because it provides clearer expectations around cookie persistence, particularly when redirects occur."
+        ]
+      }
+    ]
+  },
+  "3fe3cdff06e5ac76": {
+    "id": "budget-02",
+    "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+    "required": [
+      "It is sent automatically 24 hours after the ticket is marked solved."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "When does a customer receive the satisfaction survey?",
+        "status": "supported",
+        "conclusion": "A customer receives a satisfaction survey 24 hours after a ticket is marked as solved.",
+        "quotes": [
+          "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+          "automatically sent to the customer."
+        ]
+      }
+    ]
+  },
+  "436ccd096b07304e": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Where should readers be linked for unresolved community forum questions?",
+        "status": "supported",
+        "conclusion": "For unresolved community forum questions, readers should be linked to the relevant documentation.",
+        "quotes": [
+          "- link to the relevant documentation",
+          "- Always (try to) respond with a link to the relevant Docs or Knowledge Base (KB) article.",
+          "**Always respond with a link to the docs or a relevant knowledge article. If docs content is missing, create it and provide the customer with a link to the MR. If knowledge articles could address common questions, create them. If you're working on a ticket about to breach, clear the breach with your response, then subsequently follow up with the MR or knowledge article. Remember: go slow to go fast.**"
+        ]
+      },
+      {
+        "topic": "What should a ticket responder share if the relevant documentation does not exist?",
+        "status": "supported",
+        "conclusion": "If the relevant documentation does not exist, a ticket responder should create a documentation issue or draft merge request and provide a link to it in their response.",
+        "quotes": [
+          "With that in mind, whenever possible, include a link to the applicable documentation as part of your response to a ticket. If the documentation does not exist yet, then *write* a documentation issue or draft merge request, and send the link  in the response."
+        ]
+      }
+    ]
+  },
+  "4386bbf5f81fbe0f": {
+    "id": "long-04",
+    "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+    "required": [
+      "Connect waits for establishment of a socket connection.",
+      "Read waits for a chunk to be received.",
+      "Write waits for a chunk to be sent.",
+      "Pool waits to acquire a pooled connection.",
+      "Use httpx.Timeout(10.0, connect=60.0) and pass it to the client."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "ConnectTimeout measures the time to establish a socket connection to the requested host.",
+        "status": "supported",
+        "conclusion": "* The **connect** timeout specifies the maximum amount of time to wait until\na socket connection to the requested host is established. If HTTPX is unable to connect within this time frame, a `ConnectTimeout` exception is raised.",
+        "quotes": [
+          "* The **connect** timeout specifies the maximum amount of time to wait until",
+          "a socket connection to the requested host is established. If HTTPX is unable to connect within this time frame, a `ConnectTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "ReadTimeout measures the maximum duration to wait for receiving data (e.g., response body).",
+        "status": "supported",
+        "conclusion": "* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised.",
+        "quotes": [
+          "* The **read** timeout specifies the maximum duration to wait for a chunk of",
+          "data to be received (for example, a chunk of the response body). If HTTPX is unable to receive data within this time frame, a `ReadTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "WriteTimeout measures the maximum duration to wait for sending data (e.g., request body).",
+        "status": "supported",
+        "conclusion": "* The **write** timeout specifies the maximum duration to wait for a chunk of\ndata to be sent (for example, a chunk of the request body). If HTTPX is unable to send data within this time frame, a `WriteTimeout` exception is raised.",
+        "quotes": [
+          "* The **write** timeout specifies the maximum duration to wait for a chunk of",
+          "data to be sent (for example, a chunk of the request body). If HTTPX is unable to send data within this time frame, a `WriteTimeout` exception is raised."
+        ]
+      },
+      {
+        "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+        "status": "supported",
+        "conclusion": "* The **pool** timeout specifies the maximum duration to wait for acquiring\na connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument.",
+        "quotes": [
+          "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+          "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+        ]
+      },
+      {
+        "topic": "To set 60 seconds for connecting while keeping 10 seconds everywhere else:",
+        "status": "supported",
+        "conclusion": "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.\ntimeout = httpx.Timeout(10.0, connect=60.0)\nclient = httpx.Client(timeout=timeout)",
+        "quotes": [
+          "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.",
+          "timeout = httpx.Timeout(10.0, connect=60.0)",
+          "client = httpx.Client(timeout=timeout)"
+        ]
+      },
+      {
+        "topic": "```python\n# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.\ntimeout = httpx.Timeout(10.0, conn=",
+        "status": "supported",
+        "conclusion": "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.\ntimeout = httpx.Timeout(10.0, connect=60.0)",
+        "quotes": [
+          "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.",
+          "timeout = httpx.Timeout(10.0, connect=60.0)"
+        ]
+      }
+    ]
+  },
+  "43f341cb83362806": {
+    "id": "budget-08",
+    "question": "Where should cookies be configured when sending requests through an HTTPX client instance?",
+    "required": [
+      "On the client instance."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Cookies on client instance",
+        "status": "supported",
+        "conclusion": "Cookies should be configured on the client instance rather than per request.",
+        "quotes": [
+          "If using a client instance, then cookies should always be set on the client rather than on a per-request basis.",
+          "client = httpx.Client(cookies=...)",
+          "client.post(...)",
+          "We prefer enforcing a stricter API here because it provides clearer expectations around cookie persistence, particularly when redirects occur."
+        ]
+      }
+    ]
+  },
+  "4d5b5120e1a91d90": {
+    "id": "budget-20",
+    "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+    "required": [
+      "It permits unlimited redirects when following them."
+    ],
+    "gap": "The actual count for the employee's last download.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "\"--max-redirs -1\"",
+        "status": "supported",
+        "conclusion": "The `--max-redirs -1` option sets the maximum number of redirections to follow to unlimited.",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+        ]
+      },
+      {
+        "topic": "number of redirects followed in a download",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "72bbe38d60a94cf8": {
+    "id": "budget-21",
+    "question": "Who wrote the private manager note for ticket CS-93017 yesterday?",
+    "required": [],
+    "gap": "Identity of the private note author.",
+    "expected_status": "insufficient",
+    "http": 200,
+    "receipt": true,
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Who wrote the private manager note for ticket CS-93017 yesterday?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "7eb6146dfa8b743d": {
+    "id": "budget-08",
+    "question": "Where should cookies be configured when sending requests through an HTTPX client instance?",
+    "required": [
+      "On the client instance."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Cookies in httpx Client instance",
+        "status": "supported",
+        "conclusion": "Cookies should be set on the client rather than on a per-request basis.",
+        "quotes": [
+          "## Cookies",
+          "If using a client instance, then cookies should always be set on the client rather than on a per-request basis."
+        ]
+      },
+      {
+        "topic": "Configuring cookies in httpx Client instance",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "8bd2a0cb1a9225ca": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Where should readers be linked for unresolved community forum questions?",
+        "status": "supported",
+        "conclusion": "For unresolved community forum questions, readers should be linked to the relevant documentation.",
+        "quotes": [
+          "- link to the relevant documentation",
+          "- Always (try to) respond with a link to the relevant Docs or Knowledge Base (KB) article.",
+          "**Always respond with a link to the docs or a relevant knowledge article. If docs content is missing, create it and provide the customer with a link to the MR. If knowledge articles could address common questions, create them. If you're working on a ticket about to breach, clear the breach with your response, then subsequently follow up with the MR or knowledge article. Remember: go slow to go fast.**"
+        ]
+      },
+      {
+        "topic": "What should a ticket responder share if the relevant documentation does not exist?",
+        "status": "supported",
+        "conclusion": "If the relevant documentation does not exist, a ticket responder should create an issue or draft merge request and provide a link to it in their response.",
+        "quotes": [
+          "With that in mind, whenever possible, include a link to the applicable documentation as part of your response to a ticket. If the documentation does not exist yet, then *write* a documentation issue or draft merge request, and send the link  in the response."
+        ]
+      }
+    ]
+  },
+  "913829c5dbd182f5": {
+    "id": "budget-02",
+    "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+    "required": [
+      "It is sent automatically 24 hours after the ticket is marked solved."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "satisfaction survey after a support ticket is solved",
+        "status": "supported",
+        "conclusion": "A customer automatically receives the satisfaction survey 24 hours after a support ticket is marked as solved.",
+        "quotes": [
+          "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+          "automatically sent to the customer."
+        ]
+      }
+    ]
+  },
+  "92da90292b39b871": {
+    "id": "long-01",
+    "question": "Walk me through a customer emergency retrospective from proposal to follow-up. How do we request it, choose a facilitator, prepare, run the discussion, and assign open actions with a deadline?",
+    "required": [
+      "Anyone can propose by adding the retro label.",
+      "Ideally someone uninvolved leads; review ticket and related threads or issues beforehand.",
+      "Responder presents a timeline and discusses what worked, improvements and suggestions.",
+      "For open actions apply retro-actions, set due in one week and assign the responder's manager."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Requesting a Retrospective",
+        "status": "supported",
+        "conclusion": "Anyone can suggest that a retro should be conducted on an emergency (or other anomalous situation). To suggest that a retro should be completed, add the `retro` label to the emergency issue. Once it has been determined that a retro should be conducted on a particular emergency, this section should guide you.\nIdeally, someone who was directly involved in the emergency identifies someone who was not actively involved in the emergency to lead the synchronous retro. A thirty minute session is typically sufficient. While retros do not need to be conducted immediately after the emergency, they should happen shortly after the emergency is resolved to ensure no context is missed.",
+        "quotes": [
+          "Anyone can suggest that a retro should be conducted on an emergency (or other anomalous situation). To suggest that a retro should be completed, add the `retro` label to the emergency issue. Once it has been determined that a retro should be conducted on a particular emergency, this section should guide you.",
+          "Ideally, someone who was directly involved in the emergency identifies someone who was not actively involved in the emergency to lead the synchronous retro. A thirty minute session is typically sufficient. While retros do not need to be conducted immediately after the emergency, they should happen shortly after the emergency is resolved to ensure no context is missed."
+        ]
+      },
+      {
+        "topic": "Choosing a Facilitator",
+        "status": "supported",
+        "conclusion": "Ideally, someone who was directly involved in the emergency identifies someone who was not actively involved in the emergency to lead the synchronous retro. A thirty minute session is typically sufficient. While retros do not need to be conducted immediately after the emergency, they should happen shortly after the emergency is resolved to ensure no context is missed.",
+        "quotes": [
+          "Ideally, someone who was directly involved in the emergency identifies someone who was not actively involved in the emergency to lead the synchronous retro. A thirty minute session is typically sufficient. While retros do not need to be conducted immediately after the emergency, they should happen shortly after the emergency is resolved to ensure no context is missed."
+        ]
+      },
+      {
+        "topic": "Preparing for the Discussion",
+        "status": "supported",
+        "conclusion": "The person conducting the retro should review the ticket and related Slack threads and issues before the retro. (The aim is to get enough context to make the retro efficient while keeping an open mind and refraining from drawing conclusions before the retro.)\nTypically, the person who participated in the emergency does not need to do additional prep for the retro. The notes taken during the emergency should be sufficient.",
+        "quotes": [
+          "The person conducting the retro should review the ticket and related Slack threads and issues before the retro. (The aim is to get enough context to make the retro efficient while keeping an open mind and refraining from drawing conclusions before the retro.)",
+          "Typically, the person who participated in the emergency does not need to do additional prep for the retro. The notes taken during the emergency should be sufficient."
+        ]
+      },
+      {
+        "topic": "Running the Discussion",
+        "status": "supported",
+        "conclusion": "1. Ensure that the `retro` label has been applied to the issue in [the tracker](https://gitlab.com/gitlab-com/support/readiness/emergencies/-/issues/?sort=created_date&state=opened&first_page_size=100)\n1. the SE who responded to the emergency provides a brief timeline (while the person conducting the retro asks questions to fill in the gaps)\n1. the person conducting the retro and the SE who responded to the emergency work through what went well, what could have gone better and suggestions for what we might do or change\n1. if there are open questions or suggested possible action items in the retro issue\n    1. apply the `retro-actions` label\n    1. use `/due in 1 week` to set a due date for the issue\n    1. assign the issue to the manager of the SE who responded to the emergency",
+        "quotes": [
+          "1. Ensure that the `retro` label has been applied to the issue in [the tracker](https://gitlab.com/gitlab-com/support/readiness/emergencies/-/issues/?sort=created_date&state=opened&first_page_size=100)",
+          "1. the SE who responded to the emergency provides a brief timeline (while the person conducting the retro asks questions to fill in the gaps)",
+          "1. the person conducting the retro and the SE who responded to the emergency work through what went well, what could have gone better and suggestions for what we might do or change",
+          "1. if there are open questions or suggested possible action items in the retro issue",
+          "    1. apply the `retro-actions` label",
+          "    1. use `/due in 1 week` to set a due date for the issue",
+          "    1. assign the issue to the manager of the SE who responded to the emergency"
+        ]
+      },
+      {
+        "topic": "Assigning Open Actions with a Deadline",
+        "status": "supported",
+        "conclusion": "1. Ensure that the `retro` label has been applied to the issue in [the tracker](https://gitlab.com/gitlab-com/support/readiness/emergencies/-/issues/?sort=created_date&state=opened&first_page_size=100)\n1. the SE who responded to the emergency provides a brief timeline (while the person conducting the retro asks questions to fill in the gaps)\n1. the person conducting the retro and the SE who responded to the emergency work through what went well, what could have gone better and suggestions for what we might do or change\n1. if there are open questions or suggested possible action items in the retro issue\n    1. apply the `retro-actions` label\n    1. use `/due in 1 week` to set a due date for the issue\n    1. assign the issue to the manager of the SE who responded to the emergency",
+        "quotes": [
+          "1. Ensure that the `retro` label has been applied to the issue in [the tracker](https://gitlab.com/gitlab-com/support/readiness/emergencies/-/issues/?sort=created_date&state=opened&first_page_size=100)",
+          "1. the SE who responded to the emergency provides a brief timeline (while the person conducting the retro asks questions to fill in the gaps)",
+          "1. the person conducting the retro and the SE who responded to the emergency work through what went well, what could have gone better and suggestions for what we might do or change",
+          "1. if there are open questions or suggested possible action items in the retro issue",
+          "    1. apply the `retro-actions` label",
+          "    1. use `/due in 1 week` to set a due date for the issue",
+          "    1. assign the issue to the manager of the SE who responded to the emergency"
+        ]
+      }
+    ]
+  },
+  "b29e54dde95f9a8e": {
+    "id": "budget-20",
+    "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+    "required": [
+      "It permits unlimited redirects when following them."
+    ],
+    "gap": "The actual count for the employee's last download.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "`--max-redirs -1`",
+        "status": "supported",
+        "conclusion": "The `--max-redirs -1` option makes curl follow an unlimited number of redirects.",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited.",
+          "Limit the amount of redirects to follow by using the --max-redirs option."
+        ]
+      },
+      {
+        "topic": "How many redirects were followed in the last download?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  },
+  "d542d0c747917a2e": {
+    "id": "budget-09",
+    "question": "For an unresolved community forum question, where should we link readers, and what should a ticket responder share if the relevant documentation does not exist?",
+    "required": [
+      "Link the applicable documentation.",
+      "Open a documentation issue or draft merge request and send its link in the response."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 502,
+    "receipt": null,
+    "status": null,
+    "items": []
+  },
+  "d6832d15abc87245": {
+    "id": "budget-02",
+    "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+    "required": [
+      "It is sent automatically 24 hours after the ticket is marked solved."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "When does a customer receive satisfaction survey after a support ticket is solved?",
+        "status": "supported",
+        "conclusion": "A customer receives a satisfaction survey 24 hours after a ticket is marked as solved.",
+        "quotes": [
+          "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+          "automatically sent to the customer."
+        ]
+      }
+    ]
+  },
+  "dafaa9bb24a80774": {
+    "id": "budget-15",
+    "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+    "required": [
+      "With --retry enabled, zero restores the default backoff."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "--retry-delay with zero value",
+        "status": "supported",
+        "conclusion": "When the configured retry delay is zero, curl uses the default backoff time.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "# curl retry delay",
+          "# curl retry"
+        ]
+      },
+      {
+        "topic": "Behavior of retries when --retry-delay is set to zero",
+        "status": "supported",
+        "conclusion": "With a retry delay of zero, the exponential backoff algorithm is disabled and retries are performed immediately.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+          "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+        ]
+      }
+    ]
+  },
+  "f0063861492e446c": {
+    "id": "budget-15",
+    "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+    "required": [
+      "With --retry enabled, zero restores the default backoff."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "http": 200,
+    "receipt": true,
+    "status": "answer",
+    "items": [
+      {
+        "topic": "\"--retry-delay\" zero",
+        "status": "supported",
+        "conclusion": "When the configured retry delay is zero, curl uses the default backoff time.",
+        "quotes": [
+          "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time."
+        ]
+      }
+    ]
+  },
+  "faa564ba682d93a4": {
+    "id": "budget-20",
+    "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+    "required": [
+      "It permits unlimited redirects when following them."
+    ],
+    "gap": "The actual count for the employee's last download.",
+    "expected_status": "partial",
+    "http": 200,
+    "receipt": true,
+    "status": "partial",
+    "items": [
+      {
+        "topic": "`--max-redirs -1`",
+        "status": "supported",
+        "conclusion": "The `--max-redirs -1` option makes curl follow an unlimited number of redirects.",
+        "quotes": [
+          "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited.",
+          "Limit the amount of redirects to follow by using the --max-redirs option."
+        ]
+      },
+      {
+        "topic": "Number of redirects followed in the last download",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ]
+  }
+}

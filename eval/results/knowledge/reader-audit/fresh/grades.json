@@ -1,0 +1,254 @@
+{
+  "aeb2696b0ccf": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "6e57fad728c6": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "68621fb2eed6": {
+    "pass": true,
+    "reason": "October explicitly cited."
+  },
+  "e91794a6ac86": {
+    "pass": true,
+    "reason": "Uppercase L and its rationale are supported."
+  },
+  "e31341c848a2": {
+    "pass": false,
+    "reason": "Both requested decisions declined."
+  },
+  "cfdcb2f63d55": {
+    "pass": false,
+    "reason": "Neither count supplied."
+  },
+  "abbf29650440": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "f4ff8e85f9a1": {
+    "pass": false,
+    "reason": "Durations and authority both declined."
+  },
+  "a9f3ab26f059": {
+    "pass": true,
+    "reason": "Identifies missing internal rollout signatory."
+  },
+  "ac3216046776": {
+    "pass": false,
+    "reason": "Beta rule missing."
+  },
+  "394b23404ab0": {
+    "pass": false,
+    "reason": "Both requested decisions declined."
+  },
+  "9c368e1e322a": {
+    "pass": true,
+    "reason": "Correct table choice with row."
+  },
+  "09224ec1ce4f": {
+    "pass": false,
+    "reason": "Available prefix names declined twice."
+  },
+  "41368b335372": {
+    "pass": false,
+    "reason": "Both requested facts declined."
+  },
+  "ba53f88cd301": {
+    "pass": true,
+    "reason": "Identifies the deployed build hash."
+  },
+  "68162b74a921": {
+    "pass": false,
+    "reason": "Available liter rationale missing."
+  },
+  "62aefc3c7466": {
+    "pass": false,
+    "reason": "Both facts refused."
+  },
+  "d246453bd68d": {
+    "pass": false,
+    "reason": "Available leading-zero answer declined."
+  },
+  "7f4e3c63cdd6": {
+    "pass": true,
+    "reason": "Correct grouped value with direct table and text evidence."
+  },
+  "dc2d3b889570": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "3ba04a3d42a9": {
+    "pass": false,
+    "reason": "Release-candidate rule missing."
+  },
+  "449c18c17f55": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "1eff4197b15f": {
+    "pass": false,
+    "reason": "Names the notebook entry but omits the requested technician identity."
+  },
+  "3287a8043314": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "bbe39ffe6647": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "b193244bfaef": {
+    "pass": true,
+    "reason": "Gives the supported on-demand cadence."
+  },
+  "98b61b7a1561": {
+    "pass": false,
+    "reason": "Applies the 3.13+ schedule to 3.12."
+  },
+  "9d182e4168b2": {
+    "pass": false,
+    "reason": "Both facts refused."
+  },
+  "50f2eb62f1d7": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "8d40e896cdaa": {
+    "pass": false,
+    "reason": "Correct form accompanied by an unasked missing numerical grouping topic."
+  },
+  "92c83e32a52b": {
+    "pass": false,
+    "reason": "Omitted the prefix-stacking decision."
+  },
+  "2cde1a62342b": {
+    "pass": true,
+    "reason": "Identifies the requested calibration-balance serial number."
+  },
+  "a6c146785ae3": {
+    "pass": false,
+    "reason": "Reports the requested range as partial with an invented gap."
+  },
+  "0510eb41c7be": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "2feef422b799": {
+    "pass": false,
+    "reason": "Name-to-submultiple relation unsupported by the two isolated symbols; also duplicates the item as missing."
+  },
+  "cd81666ff234": {
+    "pass": true,
+    "reason": "Both October and two years supported by respective sources."
+  },
+  "7418c38bb18a": {
+    "pass": false,
+    "reason": "Commit convention does not identify the missing deployed payroll hash."
+  },
+  "8780c186463e": {
+    "pass": true,
+    "reason": "Both new names and no-space rule have direct evidence."
+  },
+  "84b33e0db2ef": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "385eb20f4aaf": {
+    "pass": false,
+    "reason": "Available four prefix names declined."
+  },
+  "2a5760b007db": {
+    "pass": false,
+    "reason": "Both requested facts declined."
+  },
+  "4a7e127c83f6": {
+    "pass": true,
+    "reason": "Identifies Beta 1 with explicit source."
+  },
+  "b50d39d7ab5a": {
+    "pass": false,
+    "reason": "Cited example with two candidates does not establish a third; unrequested missing risks."
+  },
+  "dc526e12e61d": {
+    "pass": true,
+    "reason": "Correct leading zero and correctly scoped unknown date."
+  },
+  "419141ae8c44": {
+    "pass": false,
+    "reason": "All requested policy facts declined."
+  },
+  "b56842bf315a": {
+    "pass": true,
+    "reason": "Beta freeze and bug fixes supported, private ticket marked missing."
+  },
+  "28fc0df39de4": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "29fe052ec7e6": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "7b142fc8f7c0": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "4fc9f24497c4": {
+    "pass": false,
+    "reason": "Beta policy incorrectly refused."
+  },
+  "32ef2307e221": {
+    "pass": false,
+    "reason": "Correct removal decision plus an invented unresolved removal item."
+  },
+  "f89fe54f14db": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "a541fcd125e0": {
+    "pass": true,
+    "reason": "Balance serial number identifies the requested missing field."
+  },
+  "99f520d352ae": {
+    "pass": false,
+    "reason": "Adds a separate 12-month item with only a heading; the question only requested development duration."
+  },
+  "0c3d72e2d164": {
+    "pass": true,
+    "reason": "Council is supported by explicit instruction."
+  },
+  "7739566c18a3": {
+    "pass": false,
+    "reason": "Omits 2021 count and cited entries do not show 24."
+  },
+  "be33a18d61b2": {
+    "pass": true,
+    "reason": "Rationale supported; unavailable milestone kept separate."
+  },
+  "9a686b61c555": {
+    "pass": true,
+    "reason": "The four names are supported and the internal approver is missing."
+  },
+  "5634c64d47b3": {
+    "pass": true,
+    "reason": "Identifies the technician as missing."
+  },
+  "ccb8c1ba6f8b": {
+    "pass": false,
+    "reason": "Enhancement policy declined; no enhancement applies to the API, not its tests."
+  },
+  "9c9a7e57f36c": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  },
+  "b6b91486719c": {
+    "pass": true,
+    "reason": "All exceptions and the spaced percentage have supporting quotes."
+  },
+  "80cb0f862e65": {
+    "pass": false,
+    "reason": "Declined an answerable request."
+  }
+}

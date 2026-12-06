@@ -1,0 +1,8 @@
+{
+  "registered_before_first_load_window": true,
+  "change": "Record receipt UUIDs in the timed workload. Reopen the same answers for content inspection after each window. Rate, dataset and scoring thresholds are unchanged.",
+  "sha256": {
+    "scripts/knowledge_load.py": "2eafcfc8939beca68f5f1ae7c573911cf6e77154f94ea4ded17f854fe3be23a5",
+    "scripts/bench/knowledge_arrivals.js": "981aa4d47c690944742ca75bec7d964b211640a04dac0330659ffb3f2bac5299"
+  }
+}

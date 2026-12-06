@@ -1,0 +1,97 @@
+{
+  "protocol": "Additional long-answer stress panel, frozen after the ordinary 24 questions revealed zero recovery calls. Distinct questions on the same snapshot. No further reader tuning. Same paired grading rules. Report separately; retain failures.",
+  "cases": [
+    {
+      "id": "long-01",
+      "kind": "multi",
+      "actor": "employee",
+      "question": "Walk me through a customer emergency retrospective from proposal to follow-up. How do we request it, choose a facilitator, prepare, run the discussion, and assign open actions with a deadline?",
+      "required": [
+        "Anyone can propose by adding the retro label.",
+        "Ideally someone uninvolved leads; review ticket and related threads or issues beforehand.",
+        "Responder presents a timeline and discusses what worked, improvements and suggestions.",
+        "For open actions apply retro-actions, set due in one week and assign the responder's manager."
+      ],
+      "source": "customer-emergency-retro.md:23-39",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "long-02",
+      "kind": "multi",
+      "actor": "employee",
+      "question": "I need to schedule the right customer support call. Compare discovery, troubleshooting, reset and review, and upgrade assistance: give the purpose and usual duration of each.",
+      "required": [
+        "Discovery gathers enough context to resume async troubleshooting, 15–30 minutes.",
+        "Troubleshooting works through steps with the customer in real time, 30–60 minutes.",
+        "Reset and review revisits prior work and next steps on a long-running or high-priority ticket, 15–30 minutes.",
+        "Premium Support can request upgrade assistance, 30 minutes."
+      ],
+      "source": "customer_calls.md:107-146",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "long-03",
+      "kind": "multi",
+      "actor": "hr",
+      "question": "Create a short checklist for shipping a Grafana dashboard from the reliability repo. Where and in what language do I author it, how do I generate and test it, and how is it deployed? Include both the dry run and the validation command.",
+      "required": [
+        "Use Grafonnet in dashboards/<folder>/<name>.dashboard.jsonnet.",
+        "Run make generate.",
+        "Run dashboards/upload.sh -D and make validate-service-dashboards.",
+        "Main branch CI uploads via Grafana API (gitlab.com only)."
+      ],
+      "source": "ARCHITECTURE.md:32-37",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "long-04",
+      "kind": "multi",
+      "actor": "hr",
+      "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+      "required": [
+        "Connect waits for establishment of a socket connection.",
+        "Read waits for a chunk to be received.",
+        "Write waits for a chunk to be sent.",
+        "Pool waits to acquire a pooled connection.",
+        "Use httpx.Timeout(10.0, connect=60.0) and pass it to the client."
+      ],
+      "source": "httpx timeouts:45-61",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "long-05",
+      "kind": "multi",
+      "actor": "employee",
+      "question": "Explain curl's built-in retry schedule for a batch transfer. Cover the default retry count, the first and maximum backoff delays, what Retry-After changes, how --retry-delay 0 behaves, and whether an already-started attempt can run past --retry-max-time.",
+      "required": [
+        "Default retry count is zero.",
+        "Retries start with a one-second delay, doubling up to ten minutes.",
+        "curl honors Retry-After if present.",
+        "A zero retry delay restores the default backoff.",
+        "An attempt begun before the retry time limit may run beyond it."
+      ],
+      "source": "curl retry:5-9; curl retry delay:5; curl retry max time:5",
+      "gap": null,
+      "expected_status": "answer"
+    },
+    {
+      "id": "long-06",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "Explain how to name a regular dashboard and a shared dashboard, how a protected dashboard is marked, and where the Jsonnet and RSpec tests belong. Also tell me who reviewed my team's last dashboard change.",
+      "required": [
+        "Regular dashboards use <name>.dashboard.jsonnet under dashboards/<folder> and multi-dashboard files use .shared.jsonnet.",
+        "Protection uses the protected label or protected-grafana-dashboards.jsonnet.",
+        "Jsonnet unit tests sit with the source using _test.jsonnet.",
+        "RSpec tests mirror the structure under spec/ with _spec.rb."
+      ],
+      "source": "CONVENTIONS.md:14-28",
+      "gap": "Actual reviewer identity of the team's last dashboard change.",
+      "expected_status": "partial"
+    }
+  ]
+}

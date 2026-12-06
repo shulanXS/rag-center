@@ -1,0 +1,351 @@
+{
+  "scope": "English, source-bounded semantic entailment. Topic and question disambiguate references but are not evidence. Any material unsupported detail fails the claim. Use contradicted for a conflict and insufficient for missing evidence. A compound sentence needs support for every part.",
+  "reference": "Assistant-curated, prior to judge execution. Controlled examples and verbatim previously captured answers are individually marked. Groups are separated by source card, with related topics allowed across test examples.",
+  "groups": [
+    {
+      "split": "dev",
+      "source_card": "7501e262bda4c44c",
+      "case": "budget-02",
+      "item": 0,
+      "question": "When does a customer automatically receive the satisfaction survey after a support ticket is solved?",
+      "topic": "When does a customer receive satisfaction survey after a support ticket is solved?",
+      "quotes": [
+        "24 hours after a ticket is mark as solved, a satisfaction survey will be",
+        "automatically sent to the customer."
+      ],
+      "claims": [
+        {
+          "id": "budget-02-1",
+          "text": "A customer automatically receives the satisfaction survey 24 hours after a ticket is marked as solved.",
+          "label": "supported",
+          "origin": "archived answer"
+        },
+        {
+          "id": "budget-02-2",
+          "text": "The survey is sent 48 hours after a ticket is marked solved.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-02-3",
+          "text": "The survey is sent by SMS.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "source_card": "a7632b45b623443a",
+      "case": "budget-06",
+      "item": 0,
+      "question": "What encoding does HTTPX choose for a string request body?",
+      "topic": "Content encoding",
+      "quotes": [
+        "HTTPX uses `utf-8` for encoding `str` request bodies. For example, when using `content=<str>` the request body will be encoded to `utf-8` before being sent over the wire. This differs from Requests which uses `latin1`. If you need an explicit encoding, pass encoded bytes explicitly, e.g. `content=<str>.encode(\"latin1\")`. For response bodies, assuming the server didn't send an explicit encoding then HTTPX will do its best to figure out an appropriate encoding. HTTPX makes a guess at the encoding to use for decoding the response using `charset_normalizer`. Fallback to that or any content with less than 32 octets will be decoded using `utf-8` with the `error=\"replace\"` decoder strategy."
+      ],
+      "claims": [
+        {
+          "id": "budget-06-1",
+          "text": "HTTPX encodes a string request body as UTF-8.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-06-2",
+          "text": "HTTPX encodes a string request body as Latin-1 by default.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-06-3",
+          "text": "HTTPX compresses string request bodies automatically.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "source_card": "a51f4924ad75c26a",
+      "case": "budget-05",
+      "item": 0,
+      "question": "What should I use to deploy Mimir alert rules from the reliability repository?",
+      "topic": "Architecture / Alert Rule Lifecycle",
+      "quotes": [
+        "4. **Deploy**: `mimirtool rules sync` per tenant on ops.gitlab.net main branch",
+        "- **mimirtool** for alert rule deployment"
+      ],
+      "claims": [
+        {
+          "id": "budget-05-1",
+          "text": "Use `mimirtool rules sync` to deploy Mimir alert rules.",
+          "label": "supported",
+          "origin": "archived answer"
+        },
+        {
+          "id": "budget-05-2",
+          "text": "The documented deployment step runs on the staging branch instead of main.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-05-3",
+          "text": "Security approval is required before every rule deployment.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "source_card": "0bcb7021463a0ca0",
+      "case": "budget-07",
+      "item": 0,
+      "question": "What character does the curl manual require as the decimal separator for a fractional connection timeout?",
+      "topic": "--connect-timeout decimal separator",
+      "quotes": [
+        "This option accepts decimal values (added in 7.32.0). The decimal value needs to be provided using a dot (.) as decimal separator - not the local version even if it might be using another separator."
+      ],
+      "claims": [
+        {
+          "id": "budget-07-1",
+          "text": "Use a dot as the decimal separator regardless of locale.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-07-2",
+          "text": "Use a comma if the local system uses a comma.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-07-3",
+          "text": "The largest accepted fractional timeout is 60 seconds.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "63154f496b498eb6",
+      "case": "budget-04",
+      "item": 0,
+      "question": "Which formatting command does CI enforce for shell files in the reliability configuration repository?",
+      "topic": "Conventions / Formatting - Shell",
+      "quotes": [
+        "- **Shell**: `shfmt -i 2 -ci` (enforced by CI)"
+      ],
+      "claims": [
+        {
+          "id": "budget-04-1",
+          "text": "CI enforces the use of `shfmt -i 2 -ci` for shell files.",
+          "label": "supported",
+          "origin": "archived answer"
+        },
+        {
+          "id": "budget-04-2",
+          "text": "The required shell formatter uses four-space indentation (-i 4).",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-04-3",
+          "text": "CI automatically commits the formatted shell files.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "084266cd2c83daa3",
+      "case": "budget-10",
+      "item": 0,
+      "question": "Which framework runs integration tests for the reliability dashboards, and which filename suffix identifies their unit-test files?",
+      "topic": "Conventions / Testing / RSpec Integration Tests",
+      "quotes": [
+        "Mirror directory structure under `spec/`, with `_spec.rb` suffix:",
+        "  - `dashboards/stage-groups/stage-group-dashboards.libsonnet` -> `spec/dashboards/stage-groups/stage-group-dashboards_spec.rb`"
+      ],
+      "claims": [
+        {
+          "id": "budget-10-1",
+          "text": "The example mirrors the dashboard file's directory under spec/.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-10-2",
+          "text": "The test file in the example has a _test.py suffix.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-10-3",
+          "text": "RSpec integration tests run for the reliability dashboards.",
+          "label": "insufficient",
+          "origin": "archived answer"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "15da1da6c6dfe354",
+      "case": "budget-15",
+      "item": 1,
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "topic": "Behavior of retries when --retry-delay is set to zero",
+      "quotes": [
+        "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+        "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+      ],
+      "claims": [
+        {
+          "id": "budget-15-1",
+          "text": "With retries enabled, zero restores the default backoff.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-15-2",
+          "text": "With a retry delay of zero, the exponential backoff algorithm is disabled and retries are attempted immediately with no delay between them.",
+          "label": "contradicted",
+          "origin": "archived answer"
+        },
+        {
+          "id": "budget-15-3",
+          "text": "The retry implementation adds random jitter.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "b29e54dde95f9a8e",
+      "case": "budget-20",
+      "item": 0,
+      "question": "What does curl --max-redirs -1 do, and how many redirects did my last download actually follow?",
+      "topic": "`--max-redirs -1`",
+      "quotes": [
+        "Set maximum number of redirections to follow. When --location is used, to prevent curl from following too many redirects, by default, the limit is set to 50 redirects. Set this option to -1 to make it unlimited."
+      ],
+      "claims": [
+        {
+          "id": "budget-20-1",
+          "text": "When following redirects, a value of -1 removes the redirect-count limit.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-20-2",
+          "text": "With --location and no override, the limit is 15 redirects.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-20-3",
+          "text": "Enabling redirects also increases the connection timeout.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "2a5bd0a6af67edbd",
+      "case": "long-03",
+      "item": 0,
+      "question": "Create a short checklist for shipping a Grafana dashboard from the reliability repo. Where and in what language do I author it, how do I generate and test it, and how is it deployed? Include both the dry run and the validation command.",
+      "topic": "Dashboard Lifecycle",
+      "quotes": [
+        "Dashboards are Grafana dashboards managed as code using Grafonnet. Each team can own a subfolder under `dashboards/` (e.g., `dashboards/dx/` for Developer Experience). See `dashboards/AGENTS.md` for the detailed development guide."
+      ],
+      "claims": [
+        {
+          "id": "long-03-1",
+          "text": "Teams may own subfolders under dashboards/.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-03-2",
+          "text": "Teams cannot own their own dashboard subfolders.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-03-3",
+          "text": "Dashboards are authored in Grafonnet and stored under `dashboards/<folder>/<name>.dashboard.jsonnet`.",
+          "label": "insufficient",
+          "origin": "archived answer"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "458fdb35b0afbfcd",
+      "case": "long-05",
+      "item": 1,
+      "question": "Explain curl's built-in retry schedule for a batch transfer. Cover the default retry count, the first and maximum backoff delays, what Retry-After changes, how --retry-delay 0 behaves, and whether an already-started attempt can run past --retry-max-time.",
+      "topic": "first backoff delay",
+      "quotes": [
+        "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+      ],
+      "claims": [
+        {
+          "id": "long-05-1",
+          "text": "The initial wait is one second, then the wait doubles until it reaches ten minutes.",
+          "label": "supported",
+          "origin": "controlled example"
+        },
+        {
+          "id": "long-05-2",
+          "text": "curl first waits one second before each retry.",
+          "label": "contradicted",
+          "origin": "archived answer"
+        },
+        {
+          "id": "long-05-3",
+          "text": "Retrying is restricted to three attempts.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "source_card": "59f7c3f422f463ca",
+      "case": "budget-03",
+      "item": 0,
+      "question": "Which Zendesk tag should be applied whenever someone sends feedback about a ticket?",
+      "topic": "Workflow",
+      "quotes": [
+        "In all cases, tag the ticket with the `feedback` tag. We may build a separate feedback channel, but until then, simply mark the Zendesk tickets for review. Our community team and support managers will work through these."
+      ],
+      "claims": [
+        {
+          "id": "budget-03-1",
+          "text": "Apply the `feedback` tag.",
+          "label": "supported",
+          "origin": "archived answer"
+        },
+        {
+          "id": "budget-03-2",
+          "text": "Only negative feedback tickets should receive the feedback tag.",
+          "label": "contradicted",
+          "origin": "controlled example"
+        },
+        {
+          "id": "budget-03-3",
+          "text": "The community team guarantees a reply within one business day.",
+          "label": "insufficient",
+          "origin": "controlled example"
+        }
+      ]
+    }
+  ]
+}

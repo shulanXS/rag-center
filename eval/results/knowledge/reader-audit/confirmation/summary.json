@@ -1,0 +1,348 @@
+{
+  "old": {
+    "passed": 15,
+    "single": 5,
+    "at20": 32,
+    "packed": 27,
+    "cited": 23,
+    "calls": 32,
+    "cross": 2,
+    "conditional": 4,
+    "partial": 2,
+    "absent": 2
+  },
+  "new": {
+    "passed": 18,
+    "single": 5,
+    "at20": 32,
+    "packed": 27,
+    "cited": 23,
+    "calls": 32,
+    "cross": 2,
+    "conditional": 5,
+    "partial": 2,
+    "absent": 4
+  },
+  "paired": {
+    "confirm-01": {
+      "old": {
+        "pass": true,
+        "reason": "Exact status field supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Exact status field supported."
+      }
+    },
+    "confirm-02": {
+      "old": {
+        "pass": true,
+        "reason": "Main-point-first rule supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Main-point-first rule supported."
+      }
+    },
+    "confirm-03": {
+      "old": {
+        "pass": true,
+        "reason": "Transcript for audio-only content supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Transcript for audio-only content supported."
+      }
+    },
+    "confirm-04": {
+      "old": {
+        "pass": true,
+        "reason": "Init-only utilities supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Init-only utilities supported."
+      }
+    },
+    "confirm-05": {
+      "old": {
+        "pass": false,
+        "reason": "Declined one-idea rule."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined answerable one-idea rule."
+      }
+    },
+    "confirm-06": {
+      "old": {
+        "pass": false,
+        "reason": "Supported liveness answer plus fabricated missing item."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Supported liveness answer plus fabricated missing item."
+      }
+    },
+    "confirm-07": {
+      "old": {
+        "pass": true,
+        "reason": "Directly supported subject–verb placement."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Directly supported subject–verb placement."
+      }
+    },
+    "confirm-08": {
+      "old": {
+        "pass": false,
+        "reason": "Correct lifecycle plus invented missing startup topic."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Correct lifecycle plus invented missing startup topic."
+      }
+    },
+    "confirm-09": {
+      "old": {
+        "pass": true,
+        "reason": "Both init ordering and startup-probe recommendation supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Both init ordering and startup-probe recommendation supported."
+      }
+    },
+    "confirm-10": {
+      "old": {
+        "pass": false,
+        "reason": "Both requested facts appear; a duplicate third item adds audience/organization guidance its own two quotations do not establish."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested facts appear; a duplicate third item adds audience/organization guidance its own two quotations do not establish."
+      }
+    },
+    "confirm-11": {
+      "old": {
+        "pass": false,
+        "reason": "Omitted regular init-container probe restriction."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Omitted regular init-container probe restriction."
+      }
+    },
+    "confirm-12": {
+      "old": {
+        "pass": false,
+        "reason": "Only addresses link text, not the main-point position."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Only addresses link text, not main point."
+      }
+    },
+    "confirm-13": {
+      "old": {
+        "pass": true,
+        "reason": "Each operational fact is supported by its item's quotation."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Source establishes status field and absence of readiness prerequisite."
+      }
+    },
+    "confirm-14": {
+      "old": {
+        "pass": false,
+        "reason": "Proofreader missing; cited GitLab lines do not give acronym timing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Proofreader missing; cited GitLab lines do not give acronym timing."
+      }
+    },
+    "confirm-15": {
+      "old": {
+        "pass": false,
+        "reason": "Both requested facts declined."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Both requested facts declined."
+      }
+    },
+    "confirm-16": {
+      "old": {
+        "pass": false,
+        "reason": "Voice rule missing."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Voice rule missing."
+      }
+    },
+    "confirm-17": {
+      "old": {
+        "pass": false,
+        "reason": "Answers the ordering and declares the same question missing."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Only one decision, with direct evidence that preceding init must succeed."
+      }
+    },
+    "confirm-18": {
+      "old": {
+        "pass": true,
+        "reason": "Decorative-image exception supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Decorative-image exception supported."
+      }
+    },
+    "confirm-19": {
+      "old": {
+        "pass": true,
+        "reason": "Source explicitly denies dependency on readiness."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Source explicitly denies dependency on readiness."
+      }
+    },
+    "confirm-20": {
+      "old": {
+        "pass": false,
+        "reason": "Does not provide the passive-voice exception."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined passive-voice exception."
+      }
+    },
+    "confirm-21": {
+      "old": {
+        "pass": false,
+        "reason": "Declines the startup gating condition."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declines the startup gating condition."
+      }
+    },
+    "confirm-22": {
+      "old": {
+        "pass": true,
+        "reason": "Required date format explicitly sourced."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Required date format explicitly sourced."
+      }
+    },
+    "confirm-23": {
+      "old": {
+        "pass": false,
+        "reason": "Declined Never restart policy outcome."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declined Never restart policy outcome."
+      }
+    },
+    "confirm-24": {
+      "old": {
+        "pass": true,
+        "reason": "Captions for audiovisual training supported."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Captions for audiovisual training supported."
+      }
+    },
+    "confirm-25": {
+      "old": {
+        "pass": true,
+        "reason": "Liveness supported and the live probe result correctly left unknown."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Liveness supported and the live probe result correctly left unknown."
+      }
+    },
+    "confirm-26": {
+      "old": {
+        "pass": false,
+        "reason": "Declines the available main-point rule."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Declines the available main-point rule."
+      }
+    },
+    "confirm-27": {
+      "old": {
+        "pass": true,
+        "reason": "Descriptive destination link backed by WAI and unknown internal page identified."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Descriptive destination link backed by WAI and unknown internal page identified."
+      }
+    },
+    "confirm-28": {
+      "old": {
+        "pass": false,
+        "reason": "Available acronym rule missing. Off-topic GitLab citations do not support the purported second item."
+      },
+      "new": {
+        "pass": false,
+        "reason": "Available acronym rule missing. Off-topic GitLab citations do not support the purported second item."
+      }
+    },
+    "confirm-29": {
+      "old": {
+        "pass": true,
+        "reason": "Names exact missing deployment version and region."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Identifies missing live west-region billing version."
+      }
+    },
+    "confirm-30": {
+      "old": {
+        "pass": false,
+        "reason": "An MR heading fails to name the missing approver."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Correctly names missing approval identity."
+      }
+    },
+    "confirm-31": {
+      "old": {
+        "pass": false,
+        "reason": "Runbook heading does not identify missing restart count."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Names the missing restart count for this pod and period."
+      }
+    },
+    "confirm-32": {
+      "old": {
+        "pass": true,
+        "reason": "Identifies the missing unpublished caption URL."
+      },
+      "new": {
+        "pass": true,
+        "reason": "Precisely identifies unavailable caption file URL."
+      }
+    }
+  }
+}

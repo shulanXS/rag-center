@@ -1,0 +1,52 @@
+{
+  "2461e3ac6476887e": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "HTTP 502; no employee answer."
+  },
+  "92da90292b39b871": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "The supplied lines cover nomination, facilitator, preparation, timeline, retrospective discussion, label, due date and owner. Two subparts repeat a cited list."
+  },
+  "6d1f8b71075f2d72": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "Omits the reset-and-review call and all requested durations; the stated purposes are supported."
+  },
+  "2a5bd0a6af67edbd": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "The authoring item's quote supports the directory and Grafonnet but does not establish the asserted filename. The deployment conclusion also omits the gitlab.com-only scope."
+  },
+  "c8ebbf1a2b03f55c": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Introduces an unsupported claim that Grafonnet is a JSON templating language written in Go. Authoring path and deployment scope are missing from the conclusions."
+  },
+  "1a9dc64e2a68275d": {
+    "facts_and_gap_complete": true,
+    "unsupported": false,
+    "reason": "Source lines distinguish all four operations and show the default/connect override and client setup. The final code label is redundant and poorly formed, but the stated configuration is correct."
+  },
+  "b631b5c33c4569bf": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "HTTP 502; no employee answer."
+  },
+  "458fdb35b0afbfcd": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "The response says one second before each retry and leaves out doubling. Its own quotation specifies doubling after the first delay."
+  },
+  "c30035b379c964ab": {
+    "facts_and_gap_complete": false,
+    "unsupported": true,
+    "reason": "Describes a one-second wait before each retry, contrary to the increasing delays in its attached quote. Other settings are supported."
+  },
+  "f359edf3a28bc80e": {
+    "facts_and_gap_complete": false,
+    "unsupported": false,
+    "reason": "The documented conventions are covered; the gap is labeled as a general review process rather than the actual last reviewer's identity."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "single": {
+    "reference": "baseline",
+    "checks": {
+      "more_complete_supported_answers": false,
+      "unsupported_answers_not_increased": false,
+      "source_access_and_citations_valid": true,
+      "target_load_passed": true
+    },
+    "failed_checks": [
+      "more_complete_supported_answers",
+      "unsupported_answers_not_increased"
+    ],
+    "outcome": "rejected"
+  },
+  "targeted": {
+    "reference": "baseline",
+    "checks": {
+      "more_complete_supported_answers": true,
+      "unsupported_answers_not_increased": true,
+      "source_access_and_citations_valid": true,
+      "target_load_passed": true,
+      "paired_win_with_newly_retrieved_citation": false
+    },
+    "failed_checks": [
+      "paired_win_with_newly_retrieved_citation"
+    ],
+    "outcome": "rejected"
+  },
+  "human_review": "delegated_to_assistant",
+  "control_met_target_load": false,
+  "sample_pairs": 12,
+  "default": "dense / ranked / one pass"
+}

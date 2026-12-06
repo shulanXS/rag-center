@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "compound",
+    "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?"
+  },
+  {
+    "kind": "single",
+    "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?"
+  },
+  {
+    "kind": "single",
+    "question": "How does Support arrange an out-of-office ticket handoff?"
+  },
+  {
+    "kind": "single",
+    "question": "Who personally approved my most recent hotel invoice?"
+  },
+  {
+    "kind": "compound",
+    "question": "Who commands an incident and how should an engineer find runbooks?"
+  },
+  {
+    "kind": "single",
+    "question": "What date range is covered by the FY2025 CONUS per diem bulletin?"
+  }
+]

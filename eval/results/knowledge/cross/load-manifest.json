@@ -1,0 +1,50 @@
+{
+  "workload_sha256": "0ec83c3ed1998d36e63a6aa5df8181d225ae19a034c78e6609664ba8767ff57a",
+  "profile": "targeted HR",
+  "coverage_check": [
+    {
+      "question": "Under the FY2025 bulletin what is the standard CONUS M&IE rate, and does a complimentary hotel meal affect per diem?",
+      "kind": "compound",
+      "attempted": true,
+      "new_evidence": true,
+      "calls": 2
+    },
+    {
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "kind": "single",
+      "attempted": false,
+      "new_evidence": false,
+      "calls": 1
+    },
+    {
+      "question": "How does Support arrange an out-of-office ticket handoff?",
+      "kind": "single",
+      "attempted": false,
+      "new_evidence": false,
+      "calls": 1
+    },
+    {
+      "question": "Who personally approved my most recent hotel invoice?",
+      "kind": "single",
+      "attempted": true,
+      "new_evidence": true,
+      "calls": 2
+    },
+    {
+      "question": "Who commands an incident and how should an engineer find runbooks?",
+      "kind": "compound",
+      "attempted": false,
+      "new_evidence": false,
+      "calls": 1
+    },
+    {
+      "question": "What date range is covered by the FY2025 CONUS per diem bulletin?",
+      "kind": "single",
+      "attempted": false,
+      "new_evidence": false,
+      "calls": 1
+    }
+  ],
+  "quality_fixture_unchanged": true,
+  "amendment": "Initial six-prompt workload produced zero retries in the first 300-second targeted window. Before retaining any performance result, replaced two paraphrases with original development questions. All formal windows start from repeat 1."
+}

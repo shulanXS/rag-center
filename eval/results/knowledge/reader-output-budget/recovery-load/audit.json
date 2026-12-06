@@ -1,0 +1,18 @@
+{
+  "workload_sha256": "117857c33337c827ba6696fc0df2a68ebe37185cb1e300fef8021c226811b5c1",
+  "duration": "300s",
+  "per_minute": 6,
+  "completed": 31,
+  "failed": 0,
+  "dropped": 0,
+  "p95_ms": 31721.5,
+  "recovery_invocations": 10,
+  "long_form_answers": 10,
+  "long_form_full_pass": 10,
+  "matched_graded_cards": {
+    "92da90292b39b871": 5,
+    "1a9dc64e2a68275d": 5
+  },
+  "handoff_actionable": 5,
+  "personal_record_abstentions": 5
+}

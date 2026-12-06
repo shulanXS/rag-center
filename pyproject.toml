@@ -12,6 +12,8 @@ dependencies = [
   "uvicorn[standard]>=0.30.0",
   "PyJWT[crypto]>=2.10,<3",
   "tokenizers==0.22.2",
+  "pdfplumber>=0.11,<0.12",
+  "markdown-it-py>=3,<5",
 ]
 
 [project.optional-dependencies]

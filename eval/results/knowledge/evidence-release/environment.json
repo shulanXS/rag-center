@@ -1,0 +1,58 @@
+{
+  "python": "3.11.16",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "guest_memory_kib": 18418404,
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 616.56",
+  "postgres": "16.15 (Debian 16.15-1.pgdg12+2)",
+  "pgvector": "0.8.7",
+  "elasticsearch": "8.17.10",
+  "sqlite": "3.53.1",
+  "sqlite_fts5": true,
+  "ollama": "0.14.3",
+  "reader": {
+    "family": "qwen2",
+    "parameter_size": "7.6B",
+    "quantization_level": "Q4_K_M"
+  },
+  "versions": {
+    "tokenizers": "0.22.2",
+    "httpx": "0.28.1",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.4",
+    "psycopg": "3.3.4",
+    "pdfplumber": "0.11.11"
+  },
+  "holdout": {
+    "documents": 35,
+    "chunks": 397
+  },
+  "k6": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+  "code_sha256": "4f0333273d9f203551d5f0bcce4cdbc4d4af6992fc5a047f5ceca40160d8b340",
+  "files": {
+    "app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "app/knowledge/__init__.py": "5201d5848af8cf69e517fbe62db2591f2df4717c53b6cbb47fcd1dc2a3175e60",
+    "app/knowledge/api.py": "c4a08e2c51385f5c8638ddcfd49cca169df756904be23ae324206524640f0742",
+    "app/knowledge/auth.py": "5dcc9d925f023c08545335788c43de0f0459e8891e48041d6914fedf3538ab68",
+    "app/knowledge/index.py": "2cc2b68d2d2ad147051849c734721918516fc009a4968055ae49d666f32e1d18",
+    "app/knowledge/packing.py": "4e200916dd5088c6312227bb36f8f23855df4cef0adc41f62ed79da15caad748",
+    "app/knowledge/permissions.py": "fae12a49faf0163b26c77be5886380263e2c68e2426c907a27e287f0b22f7291",
+    "app/knowledge/portal.html": "b15c4cbeb34b1c0db83dcf9428e618c2ac084128e515db067b17bf7078457278",
+    "app/knowledge/reader.py": "859706b9cd8571ef516b8bd80cb194f377aa25cbb45dd0826f72e6e008d69355",
+    "app/knowledge/service.py": "a9356168ab50aca85a6df85e75c5f68e8c16b2716e0b58a70585c43d3e040fcd",
+    "app/knowledge/storage.py": "85c87e7994fff35b02a60177f30f24726c780024a204cc117bac885c8f27be61",
+    "pyproject.toml": "44e6ea1e14d9a2b115d9e3fad23d6912e2643a4b664975b1edcfc3f6a0608959",
+    "scripts/bench/knowledge_arrivals.js": "f958502303c9453eaf46b71046a2c8ffd119a481663ca6da40a258f256e4667a",
+    "scripts/knowledge_cross_eval.py": "47f661e002ad84a89182d61b054a3fd9aa19b2f90241a71d2f5f96d5bc6f1283",
+    "scripts/knowledge_cross_load.py": "ad33ab2714768da6505d0e74799e9738393c472c889f7bad6c74a4041144e6b9",
+    "scripts/knowledge_load.py": "3806ef63a3c090d9fb2e1c15154f68cc419cb307ef6eb2bcc72f457ebc54bb35",
+    "scripts/knowledge_login.py": "8e5611edf6b06ba074bc902918967b4f24856ab1b8f677694c10468c3f7d9eb7",
+    "scripts/knowledge_reader_eval.py": "a3b6864050465f47e2e6e31eabc4f77d2a0e5c2af2dac037b7914d27ce39e20b",
+    "scripts/knowledge_release_eval.py": "a0f433e7a7baa543f7e445a1d54a2de60e0a101b05324bfd4ce1c7ad8b0e7b82",
+    "scripts/knowledge_release_load.py": "d8e590c2a58db82da16a27a82953edba969500a8eb533ec2465716113a4427bc",
+    "scripts/knowledge_release_results.py": "295794a13d8a375acdac543fa1718b39b82d17a406cf4ba325d836e880fa0eeb",
+    "scripts/knowledge_release_review.py": "4ef7d84c26332807517131e2b5c965cea0055cf281b52653e69f91168af2cfdf",
+    "uv.lock": "040190167442b8bcc68d631cab767447e3a88a7f0a74d4a25212e875576e7e39"
+  }
+}

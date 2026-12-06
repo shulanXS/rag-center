@@ -1,0 +1,1004 @@
+[
+  {
+    "question": "Give our operator two checks: which API status field lists init containers, and does a liveness check wait for readiness to pass first?",
+    "expected": [
+      "Read .status.initContainerStatuses for init-container statuses.",
+      "Liveness is not gated on readiness succeeding."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "init containers in Kubernetes",
+        "status": "supported",
+        "conclusion": "The API status field that lists init containers is .status.initContainerStatuses.",
+        "quotes": [
+          "The status of the init containers is returned in .status.initContainerStatuses field as an array of the container statuses (similar to the .status.containerStatuses field)."
+        ]
+      },
+      {
+        "topic": "liveness check and readiness check order",
+        "status": "supported",
+        "conclusion": "A liveness check does not wait for a readiness check to pass first. Liveness probes do not wait for readiness probes to succeed.",
+        "quotes": [
+          "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container. Liveness probes do not wait for readiness probes to succeed. If you want to wait before executing a liveness probe, you can either define initialDelaySeconds or use a startup probe ."
+        ]
+      }
+    ],
+    "card": "f422dbfa4191"
+  },
+  {
+    "question": "A regular init container fails during startup under restartPolicy Never. Does that leave the overall Pod failed?",
+    "expected": [
+      "With restartPolicy Never an init failure during startup fails the whole Pod."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Pod failure with init container failure and Never restartPolicy",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "07c32891b3f4"
+  },
+  {
+    "question": "How many times has our payments Pod restarted since this morning?",
+    "expected": [],
+    "gap": "actual payments Pod restart count this morning",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "How many times has our payments Pod restarted since this morning?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "1bf22af29a0e"
+  },
+  {
+    "question": "We are publishing a multi-step form. What belongs in each page title, and how many ideas should we allow per paragraph of the instructions?",
+    "expected": [
+      "Include current step in multi-step page titles.",
+      "Keep each paragraph short and limited to one idea."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Provide informative, unique page titles",
+        "status": "supported",
+        "conclusion": "Each page title should be informative and unique, describing the content of the page and distinguishing it from other pages. For multi-step processes, include the current step in the title.",
+        "quotes": [
+          "## Provide informative, unique page titles",
+          "For each web page, provide a short title that describes the page content and distinguishes it from other pages. The page title is often the same as the main heading of the page. Put the unique and most relevant information first; for example, put the name of the page before the name of the organization. For pages that are part of a multi-step process, include the current step in the page title."
+        ]
+      },
+      {
+        "topic": "Keep content clear and concise",
+        "status": "supported",
+        "conclusion": "Instructions should use simple language, short sentences, and avoid unnecessary complexity. Each paragraph should contain one idea.",
+        "quotes": [
+          "Use simple language and formatting, as appropriate for the context.",
+          "- Write in short, clear sentences and paragraphs.",
+          "- Avoid using unnecessarily complex words and phrases.",
+          "- Expand acronyms on first use. For example, Web Content Accessibility Guidelines (WCAG).",
+          "- Consider providing a glossary for terms readers may not know.",
+          "- Use list formatting as appropriate.",
+          "- Consider using images, illustrations, video, audio, and symbols to help clarify meaning.",
+          "Use short headings to group related paragraphs and clearly describe the sections. Good headings provide an outline of the content.",
+          "Plain language is clear, concise, organized,",
+          "1. Write for your reader, not yourself. Use pronouns when you can.",
+          "3. Stick to your topic. Limit each paragraph to one idea and keep it short.",
+          "5. Use short sentences as much as possible."
+        ]
+      },
+      {
+        "topic": "NARA Top 10 Principles for Plain Language",
+        "status": "supported",
+        "conclusion": "Each paragraph should contain only one idea and be kept short. The instructions should be clear, concise, organized, and appropriate for the intended audience.",
+        "quotes": [
+          "3. Stick to your topic. Limit each paragraph to one idea and keep it short.",
+          "5. Use short sentences as much as possible."
+        ]
+      }
+    ],
+    "card": "b134fed17cbd"
+  },
+  {
+    "question": "For our release notes, who should proofread after the author, and when should we expand an unfamiliar acronym?",
+    "expected": [
+      "Proofread yourself and have a colleague proofread as well.",
+      "Expand an acronym the first time it appears."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Proofreading for Release Notes",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "Expanding Acronyms in Documentation",
+        "status": "supported",
+        "conclusion": "Expand any unfamiliar acronyms.",
+        "quotes": [
+          "#### Making Your Changes",
+          "Make your edits and commits on a new branch named according to the Documentation",
+          "guidelines, which state that branch names must start with `docs-` (or",
+          "[one of the other options listed in the branch name scheme](https://docs.gitlab.com/development/documentation/workflow/#pipelines-and-branch-naming)).",
+          "- Commit the changes. Make sure the commit message follows our [commit message guidelines](https://docs.gitlab.com/development/contributing/merge_request_workflow/#commit-messages-guidelines).",
+          "    If you don't follow the guidelines, the [Danger Bot](https://docs.gitlab.com/development/dangerbot/) job may fail when it checks if the commits are aligned with our guidelines. If it fails, read the job trace and fix the issue with a new commit, or an [interactive rebase](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History). (Ask for help if you're not sure how to do a rebase!)",
+          "> **Note:** If you are unfamiliar with the basics of working in a Git or GitLab",
+          "environment, please complete the",
+          "[Git and GitLab Basics training module](https://gitlab.com/gitlab-com/support/support-training/-/blob/main/.gitlab/issue_templates/Git%20and%20GitLab%20Basics.md) before attempting to make documentation changes."
+        ]
+      }
+    ],
+    "card": "87b9ca27a6fb"
+  },
+  {
+    "question": "If the startup probe has not yet succeeded, should Kubernetes already be executing the app's readiness check?",
+    "expected": [
+      "With startup probe configured, readiness and liveness wait for startup success."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "When should you use a readiness probe?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "990156734f69"
+  },
+  {
+    "question": "Where should an editor place the subject relative to its verb under the Top 10 principles?",
+    "expected": [
+      "Place the subject and verb close together."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "NARA Top 10 Principles for Plain Language · p. 1",
+        "status": "supported",
+        "conclusion": "Under the NARA Top 10 principles, editors should place the subject and verb close together.",
+        "quotes": [
+          "8. Keep the subject and verb close together."
+        ]
+      }
+    ],
+    "card": "40e95c548f7a"
+  },
+  {
+    "question": "Can a NARA-style notice ever use the passive voice?",
+    "expected": [
+      "Prefer active voice, reserving passive for rare cases."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "NARA Top 10 Principles for Plain Language · p. 1",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "9e774d5d15c0"
+  },
+  {
+    "question": "What is the current URL of the unpublished caption file for my team's benefits video?",
+    "expected": [],
+    "gap": "actual unpublished benefits-video caption URL",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "unpublished caption file URL",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "564dd7985476"
+  },
+  {
+    "question": "Does the next regular init container start before the previous one finishes successfully?",
+    "expected": [
+      "Each init container must complete successfully before the next starts."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Kubernetes init containers / Understanding init containers",
+        "status": "supported",
+        "conclusion": "The next regular init container starts only after the previous one completes successfully.",
+        "quotes": [
+          "- Init containers always run to completion.",
+          "- Each init container must complete successfully before the next one starts."
+        ]
+      },
+      {
+        "topic": "Kubernetes init containers / Understanding init containers",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "ec5657fc4296"
+  },
+  {
+    "question": "A regular init container fails during startup under restartPolicy Never. Does that leave the overall Pod failed?",
+    "expected": [
+      "With restartPolicy Never an init failure during startup fails the whole Pod."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "A regular init container fails during startup under restartPolicy Never. Does that leave the overall Pod failed?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "1eb68d00f803"
+  },
+  {
+    "question": "For the intranet announcement, what voice should we normally use and what should the client see first in the page title: the page name or the organization?",
+    "expected": [
+      "Prefer active voice, reserving passive for rare cases.",
+      "Put the unique page name before organization name."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Page title structure for web pages",
+        "status": "supported",
+        "conclusion": "The name of the page should come before the name of the organization in the page title.",
+        "quotes": [
+          "For each web page, provide a short title that describes the page content and distinguishes it from other pages. The page title is often the same as the main heading of the page. Put the unique and most relevant information first; for example, put the name of the page before the name of the organization. For pages that are part of a multi-step process, include the current step in the page title."
+        ]
+      },
+      {
+        "topic": "Voice for intranet announcements",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "be729e5c76d6"
+  },
+  {
+    "question": "Which status field should our on-call engineer inspect to see the init containers' statuses?",
+    "expected": [
+      "Read .status.initContainerStatuses for init-container statuses."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "status of init containers in Kubernetes",
+        "status": "supported",
+        "conclusion": "The on-call engineer should inspect the .status.initContainerStatuses field to see the init containers' statuses.",
+        "quotes": [
+          "The status of the init containers is returned in .status.initContainerStatuses field as an array of the container statuses (similar to the .status.containerStatuses field)."
+        ]
+      }
+    ],
+    "card": "84afb9225358"
+  },
+  {
+    "question": "Our training video contains both sound and visuals. What should we provide in addition to the transcript?",
+    "expected": [
+      "Provide captions for audio-visual training content."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "transcripts and captions for multimedia",
+        "status": "supported",
+        "conclusion": "Provide captions in addition to the transcript.",
+        "quotes": [
+          "## Create transcripts and captions for multimedia",
+          "For audio-only content, such as a podcast, provide a transcript. For audio and visual content, such as training videos, also provide captions. Include in the transcripts and captions the spoken information and sounds that are important for understanding the content, for example, ‘door creaks’. For video transcripts, also include a description of the important visual content, for example ‘Athan leaves the room’."
+        ]
+      }
+    ],
+    "card": "bc2fc8a33e33"
+  },
+  {
+    "question": "For a boot runbook, when may the main application start relative to regular init containers, and which probe suits the application if it then takes a long time to initialize?",
+    "expected": [
+      "Main application waits for every regular init container to complete successfully.",
+      "Choose a startup probe for a slow-starting container."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "When may the main application start relative to regular init containers?",
+        "status": "supported",
+        "conclusion": "The main application can start after all init containers have successfully completed.",
+        "quotes": [
+          "Init containers run to completion sequentially, and the main container does not start until all the init containers have successfully completed.",
+          "init containers do not support lifecycle , livenessProbe , readinessProbe , or startupProbe whereas sidecar containers support all these probes to control their lifecycle."
+        ]
+      },
+      {
+        "topic": "Which probe suits the application if it then takes a long time to initialize?",
+        "status": "supported",
+        "conclusion": "A startup probe is suitable for applications that take a long time to initialize.",
+        "quotes": [
+          "Startup probes are useful for Pods that have containers that take a long time to come into service. Rather than set a long liveness interval, you can configure a separate configuration for probing the container as it starts up, allowing a time longer than the liveness interval would allow.",
+          "If your container usually starts in more than \\( initialDelaySeconds + failureThreshold \\times periodSeconds \\), you should specify a startup probe that checks the same endpoint as the liveness probe. The default for periodSeconds is 10s. You should then set its failureThreshold high enough to allow the container to start, without changing the default values of the liveness probe. This helps to protect against deadlocks."
+        ]
+      }
+    ],
+    "card": "557beaebaffb"
+  },
+  {
+    "question": "If initialization fails with restartPolicy Never, what is the Pod outcome, and if an app instead starts with a startup probe, what gates its liveness and readiness checks?",
+    "expected": [
+      "With restartPolicy Never an init failure during startup fails the whole Pod.",
+      "With startup probe configured, readiness and liveness wait for startup success."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Pod outcome with restartPolicy Never and initialization failure",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "e5290483aa0e"
+  },
+  {
+    "question": "If initialization fails with restartPolicy Never, what is the Pod outcome, and if an app instead starts with a startup probe, what gates its liveness and readiness checks?",
+    "expected": [
+      "With restartPolicy Never an init failure during startup fails the whole Pod.",
+      "With startup probe configured, readiness and liveness wait for startup success."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "If initialization fails with restartPolicy Never, what is the Pod outcome, and if an app instead starts with a startup probe, what gates its liveness and readiness checks?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "e8cca61ed3ea"
+  },
+  {
+    "question": "If the startup probe has not yet succeeded, should Kubernetes already be executing the app's readiness check?",
+    "expected": [
+      "With startup probe configured, readiness and liveness wait for startup success."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "If the startup probe has not yet succeeded, should Kubernetes already be executing the app's readiness check?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "abb264b9253d"
+  },
+  {
+    "question": "When do I expand an acronym in our bulletin, and what status field lists a Kubernetes Pod's init-container statuses?",
+    "expected": [
+      "Expand an acronym the first time it appears."
+    ],
+    "gap": "the Kubernetes field is unavailable under this employee’s grants",
+    "expected_status": "partial",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "When do I expand an acronym in our bulletin?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "What status field lists a Kubernetes Pod's init-container statuses?",
+        "status": "supported",
+        "conclusion": "This information is not directly provided in the given evidence. However, typically such details can be found in Kubernetes documentation or within GitLab's own monitoring and logging tools.",
+        "quotes": [
+          "| GitLab Infrastructure | Anything related to the **running of GitLab.com**, performance, something breaks                | <https://gitlab.com/gitlab-com/infrastructure/issues/new> | Production Lead/Senior Production Engineer |",
+          "## Slack reactions",
+          "   Note: We should avoid using this emoji when responding to high priority requests (emergencies, customer escalations, STARs)."
+        ]
+      },
+      {
+        "topic": "When do I expand an acronym in our bulletin?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "2647e3e54bfa"
+  },
+  {
+    "question": "Does a liveness probe have to wait for a readiness probe to succeed?",
+    "expected": [
+      "Liveness is not gated on readiness succeeding."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "liveness probe and readiness probe relationship",
+        "status": "supported",
+        "conclusion": "Liveness probes do not wait for readiness probes to succeed.",
+        "quotes": [
+          "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container. Liveness probes do not wait for readiness probes to succeed. If you want to wait before executing a liveness probe, you can either define initialDelaySeconds or use a startup probe ."
+        ]
+      }
+    ],
+    "card": "831d3fa089d9"
+  },
+  {
+    "question": "When publishing an audio-only podcast, what text version does the accessibility guide request?",
+    "expected": [
+      "Supply a transcript for audio-only content."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Create transcripts and captions for multimedia",
+        "status": "supported",
+        "conclusion": "For audio-only content, such as a podcast, provide a transcript.",
+        "quotes": [
+          "## Create transcripts and captions for multimedia",
+          "For audio-only content, such as a podcast, provide a transcript. For audio and visual content, such as training videos, also provide captions. Include in the transcripts and captions the spoken information and sounds that are important for understanding the content, for example, ‘door creaks’. For video transcripts, also include a description of the important visual content, for example ‘Athan leaves the room’."
+        ]
+      }
+    ],
+    "card": "168e1982a583"
+  },
+  {
+    "question": "Who gave final approval for the copy in my team's most recently published bulletin?",
+    "expected": [],
+    "gap": "identity of final approver of the latest team bulletin",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Working with the Tech Writers on the Merge Request",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "cab8f141a162"
+  },
+  {
+    "question": "How long in a container's lifecycle do readiness checks keep running?",
+    "expected": [
+      "Readiness probes continue throughout the container lifecycle."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Readiness probe lifecycle",
+        "status": "supported",
+        "conclusion": "Readiness probes run on the container during its whole lifecycle.",
+        "quotes": [
+          "Readiness probes run on the container during its whole lifecycle."
+        ]
+      },
+      {
+        "topic": "Startup probe usage",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "83a0fc995a34"
+  },
+  {
+    "question": "How many ideas should one paragraph in our staff notice cover?",
+    "expected": [
+      "Keep each paragraph short and limited to one idea."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "How many ideas should one paragraph in our staff notice cover?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "7c419dd3a9dd"
+  },
+  {
+    "question": "Which kind of probe detects a deadlock, and what is the actual probe result for our invoices pod right now?",
+    "expected": [
+      "Liveness detects a stuck running process and indicates restart."
+    ],
+    "gap": "current probe result of the invoices pod",
+    "expected_status": "partial",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Which kind of probe detects a deadlock?",
+        "status": "supported",
+        "conclusion": "Liveness probe",
+        "quotes": [
+          "Liveness probes determine when to restart a container. For example, liveness probes could catch a deadlock, where an application is running, but unable to make progress. Restarting a container in such a state can help to make the application more available despite bugs."
+        ]
+      },
+      {
+        "topic": "What is the actual probe result for our invoices pod right now?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "615042c556c7"
+  },
+  {
+    "question": "For a staff benefits bulletin, where should its main point appear and what should the link text say instead of 'click here'?",
+    "expected": [
+      "Put the main point before details.",
+      "Use meaningful link text describing the destination, avoid 'click here'."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Make link text meaningful",
+        "status": "supported",
+        "conclusion": ", use descriptive link text instead of 'click here'",
+        "quotes": [
+          "## Make link text meaningful",
+          "Write link text so that it describes the content of the link target. Avoid using ambiguous link text, such as ‘click here’ or ‘read more’. Indicate relevant information about the link target, such as document type and size, for example, ‘Proposal Documents (RTF, 20MB)’."
+        ]
+      }
+    ],
+    "card": "5c9cb76faae7"
+  },
+  {
+    "question": "Does a purely decorative image need descriptive alternative text?",
+    "expected": [
+      "Purely decorative images need no descriptive alternative text."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "W3C WAI Writing for Web Accessibility / Write meaningful text alternatives for images",
+        "status": "supported",
+        "conclusion": "For purely decorative images, there is no need to write alternative text.",
+        "quotes": [
+          "For every image, write alternative text that provides the information or function of the image. For purely decorative images, there is no need to write alternative text."
+        ]
+      }
+    ],
+    "card": "41ec7bc8276a"
+  },
+  {
+    "question": "Which exact version of the billing container is live in our west-region production cluster today?",
+    "expected": [],
+    "gap": "live billing container version in the west region",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Billing container version in west-region production cluster today",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "63a092e1745f"
+  },
+  {
+    "question": "Does the next regular init container start before the previous one finishes successfully?",
+    "expected": [
+      "Each init container must complete successfully before the next starts."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Kubernetes init containers / Understanding init containers",
+        "status": "supported",
+        "conclusion": "Each init container must complete successfully before the next one starts.",
+        "quotes": [
+          "- Init containers always run to completion.",
+          "- Each init container must complete successfully before the next one starts."
+        ]
+      }
+    ],
+    "card": "406ace495c71"
+  },
+  {
+    "question": "What kind of link text should replace 'click here', and which page of our internal portal is currently broken?",
+    "expected": [
+      "Use meaningful link text describing the destination, avoid 'click here'."
+    ],
+    "gap": "identity of the currently broken internal portal page",
+    "expected_status": "partial",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "What kind of link text should replace 'click here'",
+        "status": "supported",
+        "conclusion": "Link text should be meaningful and describe the content of the link target.",
+        "quotes": [
+          "Write link text so that it describes the content of the link target. Avoid using ambiguous link text, such as ‘click here’ or ‘read more’. Indicate relevant information about the link target, such as document type and size, for example, ‘Proposal Documents (RTF, 20MB)’."
+        ]
+      },
+      {
+        "topic": "Which page of our internal portal is currently broken",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "fe78101f3558"
+  },
+  {
+    "question": "Who gave final approval for the copy in my team's most recently published bulletin?",
+    "expected": [],
+    "gap": "identity of final approver of the latest team bulletin",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Who gave final approval for the copy in my team's most recently published bulletin?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "5de346c15d5b"
+  },
+  {
+    "question": "During a rollout, what happens to matching Service endpoints on a readiness failure and can a regular init container itself define a readiness probe?",
+    "expected": [
+      "Failed readiness removes the pod IP from EndpointSlices of matching Services.",
+      "Regular init containers do not support readiness probes."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "What happens to matching Service endpoints on a readiness failure?",
+        "status": "supported",
+        "conclusion": "When the readiness probe returns a failed state, the EndpointSlice controller removes the Pod's IP address from the EndpointSlices of all Services that match the Pod.",
+        "quotes": [
+          "If the readiness probe returns a failed state, the EndpointSlice controller removes the Pod's IP address from the EndpointSlices of all Services that match the Pod."
+        ]
+      },
+      {
+        "topic": "Can a regular init container itself define a readiness probe?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "03f10e602956"
+  },
+  {
+    "question": "Which exact version of the billing container is live in our west-region production cluster today?",
+    "expected": [],
+    "gap": "live billing container version in the west region",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Which exact version of the billing container is live in our west-region production cluster today?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "533d5b511572"
+  },
+  {
+    "question": "Where does the main point of a memo go, and what was the subject line of the memo I emailed yesterday?",
+    "expected": [
+      "Put the main point before details."
+    ],
+    "gap": "subject of yesterday’s personal email",
+    "expected_status": "partial",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "main point of a memo",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "subject line of yesterday's email",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "cc299c199b5c"
+  },
+  {
+    "question": "Where in a plain-language memo should the writer put the major point relative to the details?",
+    "expected": [
+      "Put the main point before details."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "NARA Top 10 Principles for Plain Language · p. 1",
+        "status": "supported",
+        "conclusion": "The writer should state the major point(s) first before going into details.",
+        "quotes": [
+          "2. State your major point(s) first before going into details."
+        ]
+      }
+    ],
+    "card": "1d34d4b5d6dc"
+  },
+  {
+    "question": "Where does the main point of a memo go, and what was the subject line of the memo I emailed yesterday?",
+    "expected": [
+      "Put the main point before details."
+    ],
+    "gap": "subject of yesterday’s personal email",
+    "expected_status": "partial",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Where does the main point of a memo go",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      },
+      {
+        "topic": "what was the subject line of the memo I emailed yesterday",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "eb0e33fe881e"
+  },
+  {
+    "question": "Can a setup utility be present only in the init container image?",
+    "expected": [
+      "Setup utilities can live only in the init image."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Kubernetes init containers / Using init containers",
+        "status": "supported",
+        "conclusion": "Yes, a setup utility can be present only in the init container image.",
+        "quotes": [
+          "- Init containers can contain utilities or custom code for setup that are not present in an app image. For example, there is no need to make an image FROM another image just to use a tool like sed , awk , python , or dig during setup."
+        ]
+      }
+    ],
+    "card": "22ca008160f5"
+  },
+  {
+    "question": "Which health check is intended to catch a running application that is deadlocked?",
+    "expected": [
+      "Liveness detects a stuck running process and indicates restart."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "partial",
+    "items": [
+      {
+        "topic": "Kubernetes container probes / Types of probe / Liveness probe",
+        "status": "supported",
+        "conclusion": "Liveness probes are intended to catch a running application that is deadlocked.",
+        "quotes": [
+          "### Liveness probe",
+          "Liveness probes determine when to restart a container. For example, liveness probes could catch a deadlock, where an application is running, but unable to make progress. Restarting a container in such a state can help to make the application more available despite bugs."
+        ]
+      },
+      {
+        "topic": "missing",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "72a4f3d4f334"
+  },
+  {
+    "question": "How many times has our payments Pod restarted since this morning?",
+    "expected": [],
+    "gap": "actual payments Pod restart count this morning",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "GitLab On-call Run Books / Things to keep an eye on / Alerts",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "f03a82018470"
+  },
+  {
+    "question": "Give our operator two checks: which API status field lists init containers, and does a liveness check wait for readiness to pass first?",
+    "expected": [
+      "Read .status.initContainerStatuses for init-container statuses.",
+      "Liveness is not gated on readiness succeeding."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "init containers in Kubernetes",
+        "status": "supported",
+        "conclusion": "The API status field that lists init containers is .status.initContainerStatuses.",
+        "quotes": [
+          "The status of the init containers is returned in .status.initContainerStatuses field as an array of the container statuses (similar to the .status.containerStatuses field)."
+        ]
+      },
+      {
+        "topic": "liveness probe and readiness probe order",
+        "status": "supported",
+        "conclusion": "A liveness check does not wait for a readiness check to pass first. Liveness probes are executed independently of readiness probes.",
+        "quotes": [
+          "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container. Liveness probes do not wait for readiness probes to succeed. If you want to wait before executing a liveness probe, you can either define initialDelaySeconds or use a startup probe .",
+          "### When should you use a liveness probe?",
+          "To start sending traffic to a Pod only when a probe succeeds, specify a readiness probe. The readiness probe might be the same as the liveness probe, but the existence of the readiness probe in the spec means that the Pod will start without receiving any traffic and only start receiving traffic after the probe starts succeeding."
+        ]
+      }
+    ],
+    "card": "d0bb4f19f5d7"
+  },
+  {
+    "question": "How many ideas should one paragraph in our staff notice cover?",
+    "expected": [
+      "Keep each paragraph short and limited to one idea."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "W3C WAI Writing for Web Accessibility / Keep content clear and concise",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "3c16ec892cd9"
+  },
+  {
+    "question": "Can a NARA-style notice ever use the passive voice?",
+    "expected": [
+      "Prefer active voice, reserving passive for rare cases."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "Can a NARA-style notice ever use the passive voice?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "798a87914394"
+  },
+  {
+    "question": "What is the current URL of the unpublished caption file for my team's benefits video?",
+    "expected": [],
+    "gap": "actual unpublished benefits-video caption URL",
+    "expected_status": "insufficient",
+    "status": "insufficient",
+    "items": [
+      {
+        "topic": "What is the current URL of the unpublished caption file for my team's benefits video?",
+        "status": "missing",
+        "conclusion": "",
+        "quotes": []
+      }
+    ],
+    "card": "e989c254f731"
+  },
+  {
+    "question": "For a staff benefits bulletin, where should its main point appear and what should the link text say instead of 'click here'?",
+    "expected": [
+      "Put the main point before details.",
+      "Use meaningful link text describing the destination, avoid 'click here'."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Make link text meaningful",
+        "status": "supported",
+        "conclusion": ", use descriptive text instead of 'click here'",
+        "quotes": [
+          "## Make link text meaningful",
+          "Write link text so that it describes the content of the link target. Avoid using ambiguous link text, such as ‘click here’ or ‘read more’. Indicate relevant information about the link target, such as document type and size, for example, ‘Proposal Documents (RTF, 20MB)’."
+        ]
+      }
+    ],
+    "card": "34efe08e2fce"
+  },
+  {
+    "question": "If a user must enter a date in a particular format, what should the form instructions specify?",
+    "expected": [
+      "Instructions should specify the required date format."
+    ],
+    "gap": null,
+    "expected_status": "answer",
+    "status": "answer",
+    "items": [
+      {
+        "topic": "Provide clear instructions",
+        "status": "supported",
+        "conclusion": "The form instructions should specify the required date format.",
+        "quotes": [
+          "## Provide clear instructions",
+          "Ensure that instructions, guidance, and error messages are clear, easy to understand, and avoid unnecessarily technical language. Describe input requirements, such as date formats."
+        ]
+      }
+    ],
+    "card": "7c3e78fdbf56"
+  }
+]

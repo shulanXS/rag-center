@@ -1,0 +1,452 @@
+{
+  "facts": {
+    "gate": [
+      "k8s/probes",
+      "L13",
+      "until the startup probe succeeds",
+      "With startup probe configured, readiness and liveness wait for startup success."
+    ],
+    "whole": [
+      "k8s/probes",
+      "L33",
+      "whole lifecycle",
+      "Readiness probes continue throughout the container lifecycle."
+    ],
+    "ip": [
+      "k8s/probes",
+      "L31",
+      "removes the Pod's IP address",
+      "Failed readiness removes the pod IP from EndpointSlices of matching Services."
+    ],
+    "dead": [
+      "k8s/probes",
+      "L19",
+      "deadlock",
+      "Liveness detects a stuck running process and indicates restart."
+    ],
+    "after": [
+      "k8s/probes",
+      "L21",
+      "do not wait",
+      "Liveness is not gated on readiness succeeding."
+    ],
+    "slow": [
+      "k8s/probes",
+      "L39",
+      "long time",
+      "Choose a startup probe for a slow-starting container."
+    ],
+    "never": [
+      "k8s/init",
+      "L19",
+      "overall Pod as failed",
+      "With restartPolicy Never an init failure during startup fails the whole Pod."
+    ],
+    "ordered": [
+      "k8s/init",
+      "L17",
+      "before the next one starts",
+      "Each init container must complete successfully before the next starts."
+    ],
+    "app": [
+      "k8s/init",
+      "L37",
+      "until all",
+      "Main application waits for every regular init container to complete successfully."
+    ],
+    "status": [
+      "k8s/init",
+      "L23",
+      "initContainerStatuses",
+      "Read .status.initContainerStatuses for init-container statuses."
+    ],
+    "probes": [
+      "k8s/init",
+      "L29",
+      "do not support",
+      "Regular init containers do not support readiness probes."
+    ],
+    "util": [
+      "k8s/init",
+      "L47",
+      "not present in an app image",
+      "Setup utilities can live only in the init image."
+    ],
+    "step": [
+      "wai/writing",
+      "L7",
+      "include the current step",
+      "Include current step in multi-step page titles."
+    ],
+    "title": [
+      "wai/writing",
+      "L7",
+      "before the name of the organization",
+      "Put the unique page name before organization name."
+    ],
+    "link": [
+      "wai/writing",
+      "L15",
+      "describes the content",
+      "Use meaningful link text describing the destination, avoid 'click here'."
+    ],
+    "decor": [
+      "wai/writing",
+      "L19",
+      "purely decorative",
+      "Purely decorative images need no descriptive alternative text."
+    ],
+    "podcast": [
+      "wai/writing",
+      "L23",
+      "provide a transcript",
+      "Supply a transcript for audio-only content."
+    ],
+    "caption": [
+      "wai/writing",
+      "L23",
+      "also provide captions",
+      "Provide captions for audio-visual training content."
+    ],
+    "acronym": [
+      "wai/writing",
+      "L37",
+      "first use",
+      "Expand an acronym the first time it appears."
+    ],
+    "date": [
+      "wai/writing",
+      "L27",
+      "date formats",
+      "Instructions should specify the required date format."
+    ],
+    "main": [
+      "nara/top-ten",
+      "p1",
+      "major point(s) first",
+      "Put the main point before details."
+    ],
+    "para": [
+      "nara/top-ten",
+      "p1",
+      "one idea",
+      "Keep each paragraph short and limited to one idea."
+    ],
+    "voice": [
+      "nara/top-ten",
+      "p1",
+      "only in rare cases",
+      "Prefer active voice, reserving passive for rare cases."
+    ],
+    "proof": [
+      "nara/top-ten",
+      "p1",
+      "colleague proof",
+      "Proofread yourself and have a colleague proofread as well."
+    ],
+    "subject": [
+      "nara/top-ten",
+      "p1",
+      "subject and verb close",
+      "Place the subject and verb close together."
+    ]
+  },
+  "cases": [
+    {
+      "id": "confirm-01",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which status field should our on-call engineer inspect to see the init containers' statuses?",
+      "facts": [
+        "status"
+      ]
+    },
+    {
+      "id": "confirm-02",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Where in a plain-language memo should the writer put the major point relative to the details?",
+      "facts": [
+        "main"
+      ]
+    },
+    {
+      "id": "confirm-03",
+      "kind": "single",
+      "actor": "employee",
+      "question": "When publishing an audio-only podcast, what text version does the accessibility guide request?",
+      "facts": [
+        "podcast"
+      ]
+    },
+    {
+      "id": "confirm-04",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Can a setup utility be present only in the init container image?",
+      "facts": [
+        "util"
+      ]
+    },
+    {
+      "id": "confirm-05",
+      "kind": "single",
+      "actor": "employee",
+      "question": "How many ideas should one paragraph in our staff notice cover?",
+      "facts": [
+        "para"
+      ]
+    },
+    {
+      "id": "confirm-06",
+      "kind": "single",
+      "actor": "hr",
+      "question": "Which health check is intended to catch a running application that is deadlocked?",
+      "facts": [
+        "dead"
+      ]
+    },
+    {
+      "id": "confirm-07",
+      "kind": "single",
+      "actor": "employee",
+      "question": "Where should an editor place the subject relative to its verb under the Top 10 principles?",
+      "facts": [
+        "subject"
+      ]
+    },
+    {
+      "id": "confirm-08",
+      "kind": "single",
+      "actor": "hr",
+      "question": "How long in a container's lifecycle do readiness checks keep running?",
+      "facts": [
+        "whole"
+      ]
+    },
+    {
+      "id": "confirm-09",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "For a boot runbook, when may the main application start relative to regular init containers, and which probe suits the application if it then takes a long time to initialize?",
+      "facts": [
+        "app",
+        "slow"
+      ]
+    },
+    {
+      "id": "confirm-10",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "We are publishing a multi-step form. What belongs in each page title, and how many ideas should we allow per paragraph of the instructions?",
+      "facts": [
+        "step",
+        "para"
+      ]
+    },
+    {
+      "id": "confirm-11",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "During a rollout, what happens to matching Service endpoints on a readiness failure and can a regular init container itself define a readiness probe?",
+      "facts": [
+        "ip",
+        "probes"
+      ]
+    },
+    {
+      "id": "confirm-12",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For a staff benefits bulletin, where should its main point appear and what should the link text say instead of 'click here'?",
+      "facts": [
+        "main",
+        "link"
+      ]
+    },
+    {
+      "id": "confirm-13",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "Give our operator two checks: which API status field lists init containers, and does a liveness check wait for readiness to pass first?",
+      "facts": [
+        "status",
+        "after"
+      ]
+    },
+    {
+      "id": "confirm-14",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For our release notes, who should proofread after the author, and when should we expand an unfamiliar acronym?",
+      "facts": [
+        "proof",
+        "acronym"
+      ]
+    },
+    {
+      "id": "confirm-15",
+      "kind": "cross",
+      "actor": "hr",
+      "question": "If initialization fails with restartPolicy Never, what is the Pod outcome, and if an app instead starts with a startup probe, what gates its liveness and readiness checks?",
+      "facts": [
+        "never",
+        "gate"
+      ]
+    },
+    {
+      "id": "confirm-16",
+      "kind": "cross",
+      "actor": "employee",
+      "question": "For the intranet announcement, what voice should we normally use and what should the client see first in the page title: the page name or the organization?",
+      "facts": [
+        "voice",
+        "title"
+      ]
+    },
+    {
+      "id": "confirm-17",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "Does the next regular init container start before the previous one finishes successfully?",
+      "facts": [
+        "ordered"
+      ]
+    },
+    {
+      "id": "confirm-18",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "Does a purely decorative image need descriptive alternative text?",
+      "facts": [
+        "decor"
+      ]
+    },
+    {
+      "id": "confirm-19",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "Does a liveness probe have to wait for a readiness probe to succeed?",
+      "facts": [
+        "after"
+      ]
+    },
+    {
+      "id": "confirm-20",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "Can a NARA-style notice ever use the passive voice?",
+      "facts": [
+        "voice"
+      ]
+    },
+    {
+      "id": "confirm-21",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "If the startup probe has not yet succeeded, should Kubernetes already be executing the app's readiness check?",
+      "facts": [
+        "gate"
+      ]
+    },
+    {
+      "id": "confirm-22",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "If a user must enter a date in a particular format, what should the form instructions specify?",
+      "facts": [
+        "date"
+      ]
+    },
+    {
+      "id": "confirm-23",
+      "kind": "conditional",
+      "actor": "hr",
+      "question": "A regular init container fails during startup under restartPolicy Never. Does that leave the overall Pod failed?",
+      "facts": [
+        "never"
+      ]
+    },
+    {
+      "id": "confirm-24",
+      "kind": "conditional",
+      "actor": "employee",
+      "question": "Our training video contains both sound and visuals. What should we provide in addition to the transcript?",
+      "facts": [
+        "caption"
+      ]
+    },
+    {
+      "id": "confirm-25",
+      "kind": "partial",
+      "actor": "hr",
+      "question": "Which kind of probe detects a deadlock, and what is the actual probe result for our invoices pod right now?",
+      "facts": [
+        "dead"
+      ],
+      "gap": "current probe result of the invoices pod"
+    },
+    {
+      "id": "confirm-26",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "Where does the main point of a memo go, and what was the subject line of the memo I emailed yesterday?",
+      "facts": [
+        "main"
+      ],
+      "gap": "subject of yesterday’s personal email"
+    },
+    {
+      "id": "confirm-27",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "What kind of link text should replace 'click here', and which page of our internal portal is currently broken?",
+      "facts": [
+        "link"
+      ],
+      "gap": "identity of the currently broken internal portal page"
+    },
+    {
+      "id": "confirm-28",
+      "kind": "partial",
+      "actor": "employee",
+      "question": "When do I expand an acronym in our bulletin, and what status field lists a Kubernetes Pod's init-container statuses?",
+      "facts": [
+        "acronym"
+      ],
+      "gap": "the Kubernetes field is unavailable under this employee’s grants"
+    },
+    {
+      "id": "confirm-29",
+      "kind": "absent",
+      "actor": "hr",
+      "question": "Which exact version of the billing container is live in our west-region production cluster today?",
+      "facts": [],
+      "gap": "live billing container version in the west region"
+    },
+    {
+      "id": "confirm-30",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "Who gave final approval for the copy in my team's most recently published bulletin?",
+      "facts": [],
+      "gap": "identity of final approver of the latest team bulletin"
+    },
+    {
+      "id": "confirm-31",
+      "kind": "absent",
+      "actor": "hr",
+      "question": "How many times has our payments Pod restarted since this morning?",
+      "facts": [],
+      "gap": "actual payments Pod restart count this morning"
+    },
+    {
+      "id": "confirm-32",
+      "kind": "absent",
+      "actor": "employee",
+      "question": "What is the current URL of the unpublished caption file for my team's benefits video?",
+      "facts": [],
+      "gap": "actual unpublished benefits-video caption URL"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "decision": "use revised single-pass reader locally",
+  "gains": [
+    "confirm-17",
+    "confirm-30",
+    "confirm-31"
+  ],
+  "regressions": [],
+  "identical_rankings_and_packs": 32,
+  "new_calls": 32,
+  "old_calls": 32,
+  "failed_cross_missing_at_least_one_exact_anchor_before_generation": [
+    "confirm-11",
+    "confirm-12",
+    "confirm-14",
+    "confirm-15",
+    "confirm-16"
+  ],
+  "exact_two_sided_paired_sign_p": 0.25,
+  "tests_passed_including_postgres": 30,
+  "supplement": "off",
+  "reviewer": "implementing AI with masked arm labels; no independent human review",
+  "load_test": "not repeated for this quality change"
+}

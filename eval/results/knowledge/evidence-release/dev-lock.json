@@ -1,0 +1,14 @@
+{
+  "generation": "88681a7e1ce490f06cfe0c92a143538e673ddf8e7024f854538ede9821907930",
+  "encoder_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "hashes": {
+    "eval/fixtures/reader_confirmation/questions.json": "93cc4c1b47cfdcb2f5366bed27c2de29a35ecd509b15f659781b13f36efa1ff2",
+    "eval/fixtures/evidence_release/protocol.json": "7fd3719300b396a3da9605badba12fcf483c2933dde91679c85f2a2cb91165b4",
+    "/home/shulan/projects/formal/deeprag/rag-center/app/knowledge/reader.py": "859706b9cd8571ef516b8bd80cb194f377aa25cbb45dd0826f72e6e008d69355",
+    "/home/shulan/projects/formal/deeprag/rag-center/app/knowledge/packing.py": "4e200916dd5088c6312227bb36f8f23855df4cef0adc41f62ed79da15caad748",
+    "/home/shulan/projects/formal/deeprag/rag-center/app/knowledge/service.py": "a9356168ab50aca85a6df85e75c5f68e8c16b2716e0b58a70585c43d3e040fcd",
+    "/home/shulan/projects/formal/deeprag/rag-center/scripts/knowledge_release_eval.py": "a0f433e7a7baa543f7e445a1d54a2de60e0a101b05324bfd4ce1c7ad8b0e7b82"
+  },
+  "selected": null,
+  "started": 1796512622.779526
+}

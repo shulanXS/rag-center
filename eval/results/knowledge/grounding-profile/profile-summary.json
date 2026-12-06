@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "baseline": {
+      "requests": 16,
+      "fully_supported": 13,
+      "http_or_receipt_errors": 0,
+      "unsupported": 2,
+      "output_tokens": 3059,
+      "wall_median_ms": 3134.55,
+      "stage_medians_ms": {
+        "decode": 1210.29,
+        "encode": 15.09,
+        "first_content": 685.78,
+        "model": 3086.2,
+        "pack": 6.03,
+        "prefill": 509.29,
+        "receipt": 6.9,
+        "retrieve": 7.54,
+        "total": 3125.25
+      },
+      "model_wall_share": 0.9946
+    },
+    "candidate": {
+      "requests": 16,
+      "fully_supported": 15,
+      "http_or_receipt_errors": 1,
+      "unsupported": 0,
+      "output_tokens": 2987,
+      "wall_median_ms": 3349.12,
+      "stage_medians_ms": {
+        "decode": 1273.9,
+        "encode": 14.5,
+        "first_content": 706.75,
+        "model": 3306.55,
+        "pack": 6.01,
+        "prefill": 537.62,
+        "receipt": 7.29,
+        "retrieve": 7.03,
+        "total": 3342.81
+      },
+      "model_wall_share": 0.9935
+    }
+  },
+  "paired_median_latency_reduction": -0.0121,
+  "wins": [
+    [
+      "budget-15",
+      1
+    ],
+    [
+      "budget-08",
+      2
+    ],
+    [
+      "budget-15",
+      2
+    ]
+  ],
+  "losses": [
+    [
+      "budget-09",
+      1
+    ]
+  ],
+  "screen_pass": false
+}

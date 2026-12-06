@@ -1,0 +1,142 @@
+[
+  {
+    "id": "confirm-11",
+    "withheld_document": "k8s/init",
+    "first_error": null,
+    "first_statuses": [
+      "supported",
+      "missing"
+    ],
+    "model_lookup": {
+      "1": "Kubernetes init containers and their probes"
+    },
+    "natural_trigger": {
+      "attempted": true,
+      "status": "answer",
+      "new_spans": 12,
+      "withheld_source_in_followup": true,
+      "withheld_source_cited": true,
+      "error": null
+    },
+    "original_candidates": {
+      "attempted": true,
+      "status": "partial",
+      "new_spans": 12,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": "invalid_output"
+    },
+    "stipulated_gap_control": {
+      "attempted": true,
+      "status": "insufficient",
+      "new_spans": 12,
+      "withheld_source_in_followup": true,
+      "withheld_source_cited": false,
+      "error": null
+    }
+  },
+  {
+    "id": "confirm-14",
+    "withheld_document": "wai/writing",
+    "first_error": null,
+    "first_statuses": [
+      "missing",
+      "supported"
+    ],
+    "model_lookup": {},
+    "natural_trigger": {
+      "attempted": false,
+      "status": "partial",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    },
+    "original_candidates": {
+      "attempted": false,
+      "status": "partial",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    }
+  },
+  {
+    "id": "confirm-15",
+    "withheld_document": "k8s/probes",
+    "first_error": null,
+    "first_statuses": [
+      "supported",
+      "missing"
+    ],
+    "model_lookup": {
+      "1": "startupProbe documentation"
+    },
+    "natural_trigger": {
+      "attempted": true,
+      "status": "partial",
+      "new_spans": 16,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": "invalid_output"
+    },
+    "original_candidates": {
+      "attempted": true,
+      "status": "partial",
+      "new_spans": 15,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    }
+  },
+  {
+    "id": "confirm-29",
+    "withheld_document": null,
+    "first_error": null,
+    "first_statuses": [
+      "missing"
+    ],
+    "model_lookup": {},
+    "natural_trigger": {
+      "attempted": false,
+      "status": "insufficient",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    },
+    "original_candidates": {
+      "attempted": false,
+      "status": "insufficient",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    }
+  },
+  {
+    "id": "confirm-30",
+    "withheld_document": null,
+    "first_error": null,
+    "first_statuses": [
+      "missing"
+    ],
+    "model_lookup": {},
+    "natural_trigger": {
+      "attempted": false,
+      "status": "insufficient",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    },
+    "original_candidates": {
+      "attempted": false,
+      "status": "insufficient",
+      "new_spans": 0,
+      "withheld_source_in_followup": false,
+      "withheld_source_cited": false,
+      "error": null
+    }
+  }
+]

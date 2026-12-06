@@ -1,0 +1,57 @@
+{
+  "candidate": "dense",
+  "arms": {
+    "baseline": {
+      "n": 32,
+      "strict": 18,
+      "calls_with_usage": 32,
+      "attempted_reader_calls": 32,
+      "errors": 1,
+      "cross_all_in_first": 3,
+      "cross_n": 8,
+      "at20": 32,
+      "first": 27,
+      "packed": 27,
+      "cited": 23
+    },
+    "bm25": {
+      "n": 32,
+      "strict": 23,
+      "calls_with_usage": 32,
+      "attempted_reader_calls": 32,
+      "errors": 1,
+      "cross_all_in_first": 5,
+      "cross_n": 8,
+      "at20": 33,
+      "first": 33,
+      "packed": 33,
+      "cited": 27
+    },
+    "dense": {
+      "n": 32,
+      "strict": 25,
+      "calls_with_usage": 32,
+      "attempted_reader_calls": 32,
+      "errors": 0,
+      "cross_all_in_first": 6,
+      "cross_n": 8,
+      "at20": 32,
+      "first": 32,
+      "packed": 32,
+      "cited": 30
+    },
+    "rrf": {
+      "n": 32,
+      "strict": 22,
+      "calls_with_usage": 32,
+      "attempted_reader_calls": 32,
+      "errors": 1,
+      "cross_all_in_first": 6,
+      "cross_n": 8,
+      "at20": 34,
+      "first": 34,
+      "packed": 34,
+      "cited": 28
+    }
+  }
+}

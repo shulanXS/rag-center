@@ -34,6 +34,7 @@ def environment():
     return {
         "DATABASE_URL": f"postgresql+psycopg://postgres:synthetic-local-only@127.0.0.1:{pg_port}/knowledge",
         "ELASTICSEARCH_URL": f"http://127.0.0.1:{es_port}",
+        "KNOWLEDGE_ENCODER": f"http://127.0.0.1:{os.getenv('KNOWLEDGE_ENCODER_PORT', '18870')}/embeddings",
         **os.environ,
         "KNOWLEDGE_DATA": str(data),
         "KNOWLEDGE_REALM": str(data / "realm.json"),
@@ -45,7 +46,7 @@ def environment():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["infra", "init", "import", "serve", "exec"])
+    p.add_argument("action", choices=["infra", "init", "import", "serve", "smoke", "exec"])
     p.add_argument("args", nargs=argparse.REMAINDER)
     args = p.parse_args()
     env = environment()
@@ -53,9 +54,11 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     if args.action == "infra":
         realm = json.loads((ROOT / "ops/knowledge/realm.json").read_text())
+        origins = [env["KNOWLEDGE_PUBLIC_URL"]]
+        if evaluation_url := env.get("KNOWLEDGE_EVAL_URL"):
+            origins.append(evaluation_url.rstrip("/"))
         realm["clients"][0].update(
-            redirectUris=[env["KNOWLEDGE_PUBLIC_URL"] + "/auth/callback"],
-            webOrigins=[env["KNOWLEDGE_PUBLIC_URL"]],
+            redirectUris=[url + "/auth/callback" for url in origins], webOrigins=origins
         )
         Path(env["KNOWLEDGE_REALM"]).write_text(json.dumps(realm))
         subprocess.run(
@@ -64,6 +67,15 @@ def main():
             check=True,
         )
         ready(env["KNOWLEDGE_ISSUER"] + "/.well-known/openid-configuration")
+        return
+    if args.action == "smoke":
+        os.environ.update(env)
+        from scripts.knowledge_release_load import employee_smoke
+
+        result = employee_smoke()
+        print(json.dumps(result, indent=2))
+        if result.get("answer_status") != "answer" or not result.get("expected_fact_supported"):
+            raise SystemExit(1)
         return
     if args.action == "init":
         cmd = ["-m", "app.knowledge.index", "init"]

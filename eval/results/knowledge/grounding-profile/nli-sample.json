@@ -1,0 +1,46 @@
+{
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "model_digest": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "source_sha256": "43bdc31b6e1d096a64499d9b91057cb580b8e4e69992a87a01e3ac169ae9bf89",
+  "judge_sha256": "8dcf78e9ace7973d432e5d18c62723f931da817e116c763a7c32e7509c189575",
+  "rows": [
+    {
+      "item": 0,
+      "statement": 0,
+      "topic": "--retry-delay with zero value",
+      "claim": "When the configured retry delay is set to zero, curl uses the default backoff time.",
+      "quotes": [
+        "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+        "# curl retry delay"
+      ],
+      "source_ids": [
+        "0eff1a73d4c57188992e8acee3af1036d78298b8e6bb47f8b108ceb34da8d184:5:0",
+        "248da93e75d4504fcd7c3b77fd95f6d2b07194bd9c42c8884ae88636e470461b:1:0"
+      ],
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": 1,
+      "statement": 0,
+      "topic": "Behavior of retries when --retry-delay is zero",
+      "claim": "With a retry delay of zero, the exponential backoff algorithm between retries is disabled.",
+      "quotes": [
+        "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+      ],
+      "source_ids": [
+        "652ee92e98a0053484f62ad993a886127e844f0df43dc86c92ab14834b62c976:7:0"
+      ],
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1
+      ]
+    }
+  ],
+  "worker_sha256": "6e12b58d934edb1285d6056ab79334cd2490ce4a9b686e3f5f0a8750706d8a6a"
+}

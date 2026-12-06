@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "questions": 32,
+    "labeled_facts": 36,
+    "model_calls": 32,
+    "at20": 32,
+    "packed": 27,
+    "cited": 21
+  },
+  "sha256": {
+    "manifest.json": "fda066558c986018b058415968f306808cde69209b260162d540c1c2dcb8cb3b",
+    "chunks.json": "2095b011ae7b4747af31f01e6498ef8445728ed03c34c55b1041294a46fc8728",
+    "questions.jsonl": "98766b3c6df565dbee814a89d409b6d3ba33f68272f0b3e5c25120ebdd1d1e86",
+    "baseline.zip": "48501e5154b8f56b8882adc3058e8a0f3e1a71620ef899488041c580d73d5f07"
+  }
+}

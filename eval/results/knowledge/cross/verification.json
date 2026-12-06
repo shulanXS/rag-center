@@ -1,0 +1,23 @@
+{
+  "pytest": "....................                                                     [100%]\n20 passed in 0.47s",
+  "lint": "All checks passed!",
+  "format": "31 files already formatted",
+  "image": "sha256:2791cf97a6e1d65ee14bb038d9c564f2e1b71dad1eec4366fe8ea256bf3f35f8",
+  "generation": "f2c7418622e1fbe05c143df1410383bd7c348b7b1d45b0d889c14146b275fe87",
+  "summary_recomputed": true,
+  "post_freeze_file_hashes": {
+    "app/knowledge/index.py": "2cc2b68d2d2ad147051849c734721918516fc009a4968055ae49d666f32e1d18",
+    "app/knowledge/permissions.py": "fae12a49faf0163b26c77be5886380263e2c68e2426c907a27e287f0b22f7291",
+    "app/knowledge/portal.html": "8004559f922ecdb5db9494bfa21cf84e6c46ecc225ccee9cd6efb2166be1ee7e",
+    "eval/fixtures/knowledge_cross_load.json": "0ec83c3ed1998d36e63a6aa5df8181d225ae19a034c78e6609664ba8767ff57a",
+    "scripts/knowledge_browser.py": "57007c05460075083eac96a67a42f2f2a8f60a167906f66bc31b99d35c1d3f21",
+    "scripts/knowledge_cross_ablation.py": "a7fad0fb86899e72d53e43a3ad55bacabb528f7067ad5239ef74402972b67fee",
+    "scripts/knowledge_cross_drills.py": "4a08d9a5199f0b59918c06ffb96375504e228e7384c838dd4c6dfb02c7c7f4ce",
+    "scripts/knowledge_cross_load.py": "ad33ab2714768da6505d0e74799e9738393c472c889f7bad6c74a4041144e6b9",
+    "scripts/knowledge_cross_results.py": "3eab9a931c7ad6aef0b236091af80e3caf73d6216b9d5f399a1121fefdff3c53",
+    "scripts/knowledge_pdf.py": "4ecbedceaf43d387e88e9146806744961a2568ff26170c418b9cb6296f9c2907",
+    "scripts/knowledge_pilot.py": "bad007474217d1b9879ab647bd3496a1d4dcfd821e1d7145b89e3952778d4a51",
+    "tests/test_knowledge_items.py": "42e56d324b38528d80e4fc5a9bc85f68396bd37f31baf36c106e5c01a18d4376"
+  },
+  "post_freeze_changes": "Publication ACL migration and PDF continuation rejection were verified on the unchanged catalog. Portal receipt replay, drill, analysis and browser tools were completed separately. Reader, ranking, prompts and quality labels match the frozen run. The revised load workload and its preflight are pinned separately in load-manifest.json."
+}

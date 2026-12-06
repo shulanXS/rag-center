@@ -1,0 +1,46 @@
+[
+  {
+    "document_id": "python/0387",
+    "path": "PEP 387 Backwards Compatibility Policy",
+    "library": "engineering",
+    "uri": "https://peps.python.org/pep-0387/",
+    "local": "0387.md",
+    "format": "markdown",
+    "sha256": "1c15ff60b1e5d269ade0d32dc96b80d4d0798b002ce0f391a8e24cf03f280ff8",
+    "revision": "1c15ff60b1e5d269ade0d32dc96b80d4d0798b002ce0f391a8e24cf03f280ff8",
+    "upstream_sha256": "51d4c88e036696c21865721d5b4b0ad54cabee6a14a17591e0d56112701344b8"
+  },
+  {
+    "document_id": "python/0602",
+    "path": "PEP 602 Annual Release Cycle",
+    "library": "engineering",
+    "uri": "https://peps.python.org/pep-0602/",
+    "local": "0602.md",
+    "format": "markdown",
+    "sha256": "5a2ecd326528f5200970bb115c4388834fc55d958f2d88ca4f9ba38d1789dfd6",
+    "revision": "5a2ecd326528f5200970bb115c4388834fc55d958f2d88ca4f9ba38d1789dfd6",
+    "upstream_sha256": "2c4a77f686e3dcb304436b78bf303a9e7859ca118aab327feced8289ca81db1f"
+  },
+  {
+    "document_id": "nist/prefix",
+    "path": "SI Prefix Progress (2023)",
+    "library": "editorial",
+    "uri": "https://www.nist.gov/news-events/news/2023/01/si-prefix-progress",
+    "local": "prefix.md",
+    "format": "markdown",
+    "sha256": "8e64dd3a72c3218d5b73f37c84142d73dc766af4961f6e1a7fa5846f447fc956",
+    "revision": "8e64dd3a72c3218d5b73f37c84142d73dc766af4961f6e1a7fa5846f447fc956",
+    "upstream_sha256": "7215c5531c5fa59d31f09e80741777f8997a09ca8bb96b9bc539a4db3804220a"
+  },
+  {
+    "document_id": "nist/writing",
+    "path": "Writing with the SI, pages 1\u20132",
+    "library": "editorial",
+    "uri": "https://www.nist.gov/system/files/documents/2023/09/26/J-032%20Writing%20with%20the%20SI.pdf",
+    "local": "writing-pp1-2.pdf",
+    "format": "pdf",
+    "sha256": "82abe612957803c32c469ff709709ee74091f886753c45de958ad76dc295f60a",
+    "revision": "82abe612957803c32c469ff709709ee74091f886753c45de958ad76dc295f60a",
+    "upstream_sha256": "c982128ea9d3d750f9275a9ae0d56e0a97590f79898bd3547ab71dca912e875c"
+  }
+]

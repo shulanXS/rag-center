@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:latest",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "source_sha256": "43bdc31b6e1d096a64499d9b91057cb580b8e4e69992a87a01e3ac169ae9bf89",
+  "judge_sha256": "f4bb63d1cbf10d697da6fd5e38617e7056dc8a9a24fc9934f8e4d34ab55a5e17",
+  "rows": [
+    {
+      "item": 0,
+      "statement": 0,
+      "topic": "--retry-delay with zero value",
+      "claim": "When the configured retry delay is set to zero, curl uses the default backoff time.",
+      "quotes": [
+        "Make curl sleep this amount of time before each retry when a transfer has failed with a transient error (it changes the default backoff time algorithm between retries). This option is only interesting if --retry is also used. Setting this delay to zero makes curl use the default backoff time.",
+        "# curl retry delay"
+      ],
+      "source_ids": [
+        "0eff1a73d4c57188992e8acee3af1036d78298b8e6bb47f8b108ceb34da8d184:5:0",
+        "248da93e75d4504fcd7c3b77fd95f6d2b07194bd9c42c8884ae88636e470461b:1:0"
+      ],
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "label": "contradicted",
+      "evidence_ids": [
+        1
+      ],
+      "reason": "The statement claims that setting the retry delay to zero uses the default backoff time, but quote 1 states it makes curl use the default backoff time algorithm between retries."
+    },
+    {
+      "item": 1,
+      "statement": 0,
+      "topic": "Behavior of retries when --retry-delay is zero",
+      "claim": "With a retry delay of zero, the exponential backoff algorithm between retries is disabled.",
+      "quotes": [
+        "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes which then remains delay between the rest of the retries. By using --retry-delay you disable this exponential backoff algorithm. See also --retry-max-time to limit the total time allowed for retries."
+      ],
+      "source_ids": [
+        "652ee92e98a0053484f62ad993a886127e844f0df43dc86c92ab14834b62c976:7:0"
+      ],
+      "question": "With curl retrying a transfer, what happens when the configured retry delay is zero?",
+      "label": "contradicted",
+      "evidence_ids": [
+        1
+      ],
+      "reason": "The quote states that --retry-delay disables the exponential backoff algorithm, but the statement claims it doubles the waiting time until reaching 10 minutes."
+    }
+  ]
+}

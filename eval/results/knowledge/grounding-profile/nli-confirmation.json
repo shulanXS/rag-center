@@ -1,0 +1,357 @@
+{
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "model_digest": "fa2804872c3b4bd748f38c0185cc85775361e735",
+  "source_sha256": "0ef141df35b059d20fcbcc58311015b512548f3818301791e2ed507233bcbf56",
+  "judge_sha256": "8dcf78e9ace7973d432e5d18c62723f931da817e116c763a7c32e7509c189575",
+  "rows": [
+    {
+      "id": "budget-01-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+      "topic": "Technical Support in the Community Forum",
+      "claim": "Community users can find forum solutions via search engines.",
+      "quotes": [
+        "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+        "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-01-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+      "topic": "Technical Support in the Community Forum",
+      "claim": "Search engines cannot index solutions shared in the community forum.",
+      "quotes": [
+        "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+        "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+      ],
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-01-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "Where should a community user post a technical support question so other GitLab users can discover the solution through search?",
+      "topic": "Technical Support in the Community Forum",
+      "claim": "The forum guarantees a reply within a day.",
+      "quotes": [
+        "The Community Forum is the official place for our wider community to seek technical support assistance with GitLab.",
+        "Technical support solutions shared in the forum reach a wide audience as they are indexed by search engines, making them easily discoverable to GitLab users looking for solutions."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-13-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+      "topic": "team achievements in retrospectives",
+      "claim": "The team need not run a retrospective after every emergency.",
+      "quotes": [
+        "- It is not necessary to conduct a retro on every emergency.",
+        "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-13-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+      "topic": "team achievements in retrospectives",
+      "claim": "A retrospective is mandatory after every emergency.",
+      "quotes": [
+        "- It is not necessary to conduct a retro on every emergency.",
+        "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements."
+      ],
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-13-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "Is a customer emergency retrospective required every time, and what should the team achieve if it holds one?",
+      "topic": "team achievements in retrospectives",
+      "claim": "The retrospective must finish within 24 hours of the emergency.",
+      "quotes": [
+        "- It is not necessary to conduct a retro on every emergency.",
+        "- A retro is a [blameless opportunity](https://docs.gitlab.com/ee/tutorials/scrum_events/standups_retrospectives_velocity.html#sprint-retrospectives) for the team to identify process improvements."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-02-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "I need to schedule the right customer support call. Compare discovery, troubleshooting, reset and review, and upgrade assistance: give the purpose and usual duration of each.",
+      "topic": "Discovery calls / Purpose",
+      "claim": "Discovery calls aim to gather enough information to resume asynchronous troubleshooting.",
+      "quotes": [
+        "A Discovery call is a short call with the sole purpose of learning",
+        "enough to start troubleshooting asynchronously again."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-02-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "I need to schedule the right customer support call. Compare discovery, troubleshooting, reset and review, and upgrade assistance: give the purpose and usual duration of each.",
+      "topic": "Discovery calls / Purpose",
+      "claim": "The sole purpose of discovery calls is to resolve the problem synchronously.",
+      "quotes": [
+        "A Discovery call is a short call with the sole purpose of learning",
+        "enough to start troubleshooting asynchronously again."
+      ],
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-02-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "I need to schedule the right customer support call. Compare discovery, troubleshooting, reset and review, and upgrade assistance: give the purpose and usual duration of each.",
+      "topic": "Discovery calls / Purpose",
+      "claim": "Every discovery call lasts exactly half an hour.",
+      "quotes": [
+        "A Discovery call is a short call with the sole purpose of learning",
+        "enough to start troubleshooting asynchronously again."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-04-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+      "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+      "claim": "PoolTimeout can occur when a connection cannot be acquired from the pool in time.",
+      "quotes": [
+        "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+        "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-04-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+      "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+      "claim": "PoolTimeout specifically measures the time to transmit a chunk of the request body, rather than waiting for a connection.",
+      "quotes": [
+        "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+        "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+      ],
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "long-04-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "Help me interpret HTTPX timeout failures in a client. Explain what operation each of ConnectTimeout, ReadTimeout, WriteTimeout and PoolTimeout measures, then show how to set 60 seconds for connecting while keeping 10 seconds everywhere else.",
+      "topic": "PoolTimeout measures the time to acquire a connection from the connection pool.",
+      "claim": "The default maximum waiting time to acquire a pooled connection is one second.",
+      "quotes": [
+        "* The **pool** timeout specifies the maximum duration to wait for acquiring",
+        "a connection from the connection pool. If HTTPX is unable to acquire a connection within this time frame, a `PoolTimeout` exception is raised. A related configuration here is the maximum number of allowable connections in the connection pool, which is configured by the `limits` argument."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-16-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+      "topic": "How to ignore environment variables for a single request using top-level API",
+      "claim": "Setting trust_env to False can disable use of the environment for a top-level HTTPX request.",
+      "quotes": [
+        "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:",
+        "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-16-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+      "topic": "How to ignore environment variables for a single request using top-level API",
+      "claim": "HTTPX always ignores environment variables by default.",
+      "quotes": [
+        "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:",
+        "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "budget-16-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "How can an HTTPX caller ignore environment configuration for one top-level request without creating a client instance?",
+      "topic": "How to ignore environment variables for a single request using top-level API",
+      "claim": "HTTPX ignores environment variables only on Linux.",
+      "quotes": [
+        "The HTTPX library can be configured via environment variables. Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:",
+        "* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "load-lodging-h1",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "supported",
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "topic": "FY2025 standard per diem · p. 1 - 2025 lodging rate for CONUS",
+      "claim": "The new standard CONUS lodging rate is $110.",
+      "quotes": [
+        "2025. The standard CONUS lodging rate is increasing from $107 to $110."
+      ],
+      "label": "supported",
+      "examined_evidence_ids": [
+        1
+      ]
+    },
+    {
+      "id": "load-lodging-h2",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "contradicted",
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "topic": "FY2025 standard per diem · p. 1 - 2025 lodging rate for CONUS",
+      "claim": "The standard CONUS lodging rate fell from $110 to $107.",
+      "quotes": [
+        "2025. The standard CONUS lodging rate is increasing from $107 to $110."
+      ],
+      "label": "contradicted",
+      "examined_evidence_ids": [
+        1
+      ]
+    },
+    {
+      "id": "load-lodging-h3",
+      "split": "test",
+      "origin": "controlled example",
+      "reference": "insufficient",
+      "question": "What lodging rate did the FY2025 bulletin set for a standard CONUS location?",
+      "topic": "FY2025 standard per diem · p. 1 - 2025 lodging rate for CONUS",
+      "claim": "The new standard lodging rate includes all state taxes.",
+      "quotes": [
+        "2025. The standard CONUS lodging rate is increasing from $107 to $110."
+      ],
+      "label": "insufficient",
+      "examined_evidence_ids": [
+        1
+      ]
+    }
+  ],
+  "worker_sha256": "6e12b58d934edb1285d6056ab79334cd2490ce4a9b686e3f5f0a8750706d8a6a",
+  "by_split": {
+    "test": {
+      "n": 18,
+      "confusion_reference_by_prediction": {
+        "supported": {
+          "supported": 6,
+          "contradicted": 0,
+          "insufficient": 0,
+          "ungraded": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 5,
+          "insufficient": 1,
+          "ungraded": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 6,
+          "ungraded": 0
+        }
+      },
+      "ungraded": 0,
+      "three_way_accuracy": 0.9444,
+      "unsupported_precision": 1.0,
+      "unsupported_recall": 1.0,
+      "supported_false_rejection_rate": 0.0
+    }
+  }
+}

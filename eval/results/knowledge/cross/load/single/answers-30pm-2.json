@@ -1,0 +1,81 @@
+{
+  "supplement": false,
+  "mode": "dense",
+  "duration": "300s",
+  "per_minute": 30,
+  "supplement_ms": null,
+  "supplement_attempts": null,
+  "supplement_with_new_evidence": null,
+  "completed_tasks": {
+    "count": 66,
+    "rate": 0.18058743189863216
+  },
+  "failed_tasks": {
+    "count": 11,
+    "rate": 0.030097905316438692
+  },
+  "dropped_iterations": {
+    "count": 74,
+    "rate": 0.20247681758331484
+  },
+  "iterations": {
+    "count": 77,
+    "rate": 0.21068533721507085
+  },
+  "final_response_ms": {
+    "avg": 59478.833333333336,
+    "med": 69297.5,
+    "p(95)": 76607.25,
+    "max": 80055
+  },
+  "http_req_failed": {
+    "rate": 0.07142857142857142,
+    "passes": 11,
+    "fails": 143
+  },
+  "single_question_ms": {
+    "avg": 60694.416666666664,
+    "med": 69705,
+    "p(95)": 78302.59999999999,
+    "max": 80055
+  },
+  "multi_question_ms": {
+    "avg": 56237.27777777778,
+    "med": 66490.5,
+    "p(95)": 74907.8,
+    "max": 75122
+  },
+  "http_req_blocked": {
+    "med": 0.0048590000000000005,
+    "p(95)": 0.7528312,
+    "max": 1.158561,
+    "avg": 0.13390027272727267
+  },
+  "http_req_connecting": {
+    "avg": 0.1182892987012987,
+    "med": 0,
+    "p(95)": 0.6950692999999999,
+    "max": 1.092679
+  },
+  "prompt_tokens": {
+    "count": 145015,
+    "rate": 396.7861581330325
+  },
+  "output_tokens": {
+    "count": 10337,
+    "rate": 28.283822477820614
+  },
+  "status_answer": {
+    "count": 29,
+    "rate": 0.07934902310697474
+  },
+  "status_partial": {
+    "count": 12,
+    "rate": 0.032834078527024024
+  },
+  "status_clarify": null,
+  "status_insufficient": {
+    "rate": 0.06840433026463338,
+    "count": 25
+  }
+}
