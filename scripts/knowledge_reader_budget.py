@@ -95,7 +95,7 @@ def capture(args):
         write(args.out / "assignment.json", assignments)
 
 
-def summarize(out, fixture):
+def quality_result(out, fixture):
     deck, assignment, votes = (
         read(out / name) for name in ("cards.json", "assignment.json", "grades.json")
     )
@@ -134,6 +134,11 @@ def summarize(out, fixture):
         and after["unsupported"] <= before["unsupported"]
         and after["http_or_receipt_errors"] == 0,
     }
+    return result
+
+
+def summarize(out, fixture):
+    result = quality_result(out, fixture)
     write(out / "quality.json", result)
     print(json.dumps(result, indent=2))
 
@@ -210,8 +215,13 @@ def verify(out):
             }
         )
         traces.extend(rows)
-    q = read(out / "quality.json")
-    long = read(out / "long-form" / "quality.json")
+    q = quality_result(out, FIXTURE)
+    long = quality_result(
+        out / "long-form", Path("eval/fixtures/knowledge_reader_budget_long.json")
+    )
+    summaries_match = q == read(out / "quality.json") and long == read(
+        out / "long-form" / "quality.json"
+    )
     n_handoff = sum(map(check_handoff, handoff))
     recovered = [r for r in traces if len(r["model_usage"]) == 2]
     result = {
@@ -222,10 +232,12 @@ def verify(out):
         "median_window_p95_ms": median(w["p95_ms"] for w in windows),
         "total_completed": len(traces),
         "recovery_calls_in_load": len(recovered),
+        "quality_summaries_match": summaries_match,
         "quality_passed": q["quality_gate"],
         "long_form_quality_passed": long["quality_gate"],
         "passed": len(handoff) == n_handoff == 8
         and all(w["passed"] for w in windows)
+        and summaries_match
         and q["quality_gate"]
         and long["quality_gate"],
     }

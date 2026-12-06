@@ -26,5 +26,6 @@ eval/results/knowledge/*
 !eval/results/knowledge/reader-output-budget/
 !eval/results/knowledge/grounding-profile/
 !eval/results/knowledge/cutover.json
+!eval/results/knowledge/clean-checkout/
 /build/
 /dist/

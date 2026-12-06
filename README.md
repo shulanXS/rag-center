@@ -28,8 +28,8 @@ export KNOWLEDGE_MODEL_DIR="$KNOWLEDGE_DATA/model"
 export ENCODER_ENV="$KNOWLEDGE_DATA/encoder-env"
 mkdir -p "$KNOWLEDGE_DATA"
 uv venv "$ENCODER_ENV" --python 3.11
-uv pip install --python "$ENCODER_ENV/bin/python" --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
-uv pip install --python "$ENCODER_ENV/bin/python" 'torch==2.8.0+cpu' 'sentence-transformers==5.1.2' 'transformers==4.57.1'
+uv pip install --python "$ENCODER_ENV/bin/python" --no-deps --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
+uv pip install --python "$ENCODER_ENV/bin/python" --requirement ops/knowledge/encoder-requirements.txt
 .venv/bin/python -m scripts.knowledge_assets encoder "$KNOWLEDGE_DATA"
 .venv/bin/python -m scripts.knowledge_assets reader "$KNOWLEDGE_DATA"
 ollama pull qwen2.5:latest
@@ -69,6 +69,17 @@ Open [the employee portal](http://127.0.0.1:18965) or the configured `KNOWLEDGE_
 ```bash
 export KNOWLEDGE_DATA="${KNOWLEDGE_DATA:-$PWD/.rag-local}"
 .venv/bin/python -m scripts.knowledge_pilot smoke
+```
+
+### Optional five-minute load replay
+
+Install the [k6 CLI](https://grafana.com/docs/k6/latest/set-up/install-k6/) on your path, or set `K6` to its executable. The archived windows used k6 v2.4.0. From the smoke-test terminal, use an empty output directory for each run. The runner sends six questions per minute and reopens each successful receipt. Compare completed, failed, dropped and P95 against the stored windows; model timing and answers can vary by machine.
+
+```bash
+OUT=$(mktemp -d "$KNOWLEDGE_DATA/load-XXXXXX")
+.venv/bin/python -m scripts.knowledge_pilot exec -m scripts.knowledge_load \
+  --phase answers --server-defaults --rounds 1 --seconds 300 --per-minute 6 \
+  --workload eval/fixtures/knowledge_cross_load.json --out "$OUT"
 ```
 
 To stop the demo, interrupt the API and encoder in their terminals. From the setup terminal, stop the project's containers with `KNOWLEDGE_REALM="$KNOWLEDGE_DATA/realm.json" docker compose -f ops/knowledge/compose.yml stop`. The indexed fixture remains in its volumes.
