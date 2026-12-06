@@ -1,0 +1,74 @@
+{
+  "tested_commit": "04f54f87001408e672f7cf1596a7857ae30d95f4",
+  "run_utc": "2026-12-06T04:31:16.732991+00:00",
+  "checkout": "Independent git clone --no-local with no tracked changes before or after running the README. Empty data directory, new application and encoder environments, new isolated Compose project and volumes. Public documents, pinned encoder and reader tokenizer fetched again. Existing local Ollama server/model, machine package caches, Docker images and k6 binary reused.",
+  "tests_without_database": {
+    "passed": 61,
+    "skipped": 2
+  },
+  "tests_with_postgres": {
+    "passed": 63,
+    "skipped": 0
+  },
+  "offline_release_check": {
+    "quality_panels_recomputed": true,
+    "original_load_windows": 3,
+    "tampered_pass_count_rejected": true
+  },
+  "documents": 35,
+  "index_build": {
+    "generation": "465a09f5e1b2583ea8865bf6c420b1cf61b3821ff7e393cf6955dfe0ae65107b",
+    "chunks": 397,
+    "encoded": 397
+  },
+  "catalog_sha256": "861069307d20a44859d0cd20fa0f2ed7f1bab46319c21fbf34214632c3e57d29",
+  "reader_tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "reader_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "oidc_smoke": {
+    "status": 200,
+    "answer_status": "answer",
+    "receipt_matches": true,
+    "other_employee_receipt_status": 404,
+    "verified_citations": [
+      {
+        "document": "httpx/resource-limits",
+        "locator": {
+          "kind": "markdown",
+          "line": 8,
+          "start": 0,
+          "end": 13
+        },
+        "other_employee_source_status": 404
+      },
+      {
+        "document": "httpx/resource-limits",
+        "locator": {
+          "kind": "markdown",
+          "line": 6,
+          "start": 0,
+          "end": 20
+        },
+        "other_employee_source_status": 404
+      }
+    ],
+    "expected_fact_supported": true
+  },
+  "k6": {
+    "version": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)",
+    "per_minute": 6,
+    "duration": "300s",
+    "completed": 30,
+    "failed": 0,
+    "dropped": 0,
+    "p95_answer_and_reopen_ms": 16754.8,
+    "summary": "answers-6pm-1.json",
+    "receipts": "answers-6pm-1.jsonl"
+  },
+  "nli_confirmation": {
+    "claims": 18,
+    "correct": 17,
+    "matches_archived_full_report": true,
+    "model_revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "reference": "../grounding-profile/nli-confirmation.json"
+  }
+}

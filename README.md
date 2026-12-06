@@ -6,6 +6,8 @@ Employees ask questions across Support, Reliability and Finance, receive conclus
 
 Run these commands from the repository root in Bash on Linux or WSL2. The first check uses the committed questions, answers and load traces. The live demo additionally needs Docker with Compose, a running Ollama server, and network access for the pinned encoder, tokenizer and public documents. The measured machine used an 8 GB NVIDIA GPU for Ollama and four CPU threads for the encoder.
 
+The [clean-checkout run](eval/results/knowledge/clean-checkout/run.json) records the tested commit, fresh index fingerprint, real login and citation checks, full test count, k6 window and independent replay of the 18-statement grounding evaluation.
+
 ### 1. Check the release evidence
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use its locked Python 3.11 environment. Two database integration tests skip until a test database is supplied in step 2.

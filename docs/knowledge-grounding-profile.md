@@ -31,13 +31,15 @@
 
 ## 本机复现
 
-沿用[本地数据、OIDC 和推理环境](knowledge-reader-recovery.md)。将 CPU 编码器环境的解释器路径设置为 `KNOWLEDGE_ENCODER_PYTHON`。评分模型使用固定修订和校验过的 safetensors 权重。问答进程无需加载评分模型。
+先完成 [README 的本机环境准备](../README.md#2-build-the-live-demo)。下面从仓库根目录调用同一个 CPU 编码器环境。评分模型使用固定修订和校验过的 safetensors 权重。问答进程无需加载评分模型。
 
 ```bash
 PY="$PWD/.venv/bin/python"
 OUT=$(mktemp -d)
-export KNOWLEDGE_ENCODER_PYTHON=/tmp/rag-knowledge-encoder/bin/python
-"$PY" -m scripts.knowledge_assets nli /tmp/rag-knowledge
+export KNOWLEDGE_DATA="${KNOWLEDGE_DATA:-$PWD/.rag-local}"
+export KNOWLEDGE_ENCODER_PYTHON="$KNOWLEDGE_DATA/encoder-env/bin/python"
+export KNOWLEDGE_NLI_DIR="$KNOWLEDGE_DATA/nli"
+"$PY" -m scripts.knowledge_assets nli "$KNOWLEDGE_DATA"
 "$PY" -m scripts.knowledge_grounding benchmark --fixture eval/fixtures/knowledge_grounding_confirmation.json --out "$OUT/confirmation.json"
 "$PY" -m scripts.knowledge_grounding audit --question 'With curl retrying a transfer, what happens when the configured retry delay is zero?' --answer eval/results/knowledge/grounding-profile/sample-answer.json --out "$OUT/answer-audit.json"
 ```
