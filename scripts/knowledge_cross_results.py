@@ -45,8 +45,8 @@ def quality(root):
             agg["unsupported_items"] += len(grade.get("unsupported_item_indices", []))
             agg["incorrect_refusals"] += int("refusal" in grade.get("flags", []))
             for u in a["model_usage"]:
-                agg["prompt_tokens"] += u.get("prompt_eval_count", 0)
-                agg["output_tokens"] += u.get("eval_count", 0)
+                agg["prompt_tokens"] += u.get("prompt_tokens", u.get("prompt_eval_count", 0))
+                agg["output_tokens"] += u.get("completion_tokens", u.get("eval_count", 0))
             details.setdefault(r["id"], {})[arm] = grade
         if len(logs) != 32 or len({r["id"] for r in logs}) != 32:
             raise ValueError("Incomplete paired holdout")

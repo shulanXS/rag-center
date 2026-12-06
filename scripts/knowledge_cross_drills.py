@@ -25,6 +25,11 @@ CARD = "gsa/card"
 QUERY = "Georgia and Florida sales tax hotel exemption certificates travel card delinquency suspension payment bank"
 
 
+def fixture_completion(answer):
+    choice = {"delta": {"content": json.dumps(answer)}, "finish_reason": "stop"}
+    return ("data: " + json.dumps({"choices": [choice]}) + "\n\ndata: [DONE]\n\n").encode()
+
+
 async def revoke_during_followup(api, headers, model_url):
     """Revoke a second-pass-only document after the model accepts its prompt."""
     accepted, release = asyncio.Event(), asyncio.Event()
@@ -32,7 +37,7 @@ async def revoke_during_followup(api, headers, model_url):
 
     class Paused(httpx.AsyncByteStream):
         async def __aiter__(self):
-            yield b'{"done":false,"message":{"content":""}}\n'
+            yield b'data: {"choices":[{"delta":{"role":"assistant"}}]}\n\n'
             accepted.set()
             await release.wait()
             choice = {
@@ -45,9 +50,7 @@ async def revoke_during_followup(api, headers, model_url):
                     }
                 ]
             }
-            yield (
-                json.dumps({"done": True, "message": {"content": json.dumps(choice)}}) + "\n"
-            ).encode()
+            yield fixture_completion(choice)
 
     def scripted_model(request):
         evidence = json.loads(json.loads(request.content)["messages"][-1]["content"])["evidence"]
@@ -72,8 +75,7 @@ async def revoke_during_followup(api, headers, model_url):
             }
             return httpx.Response(
                 200,
-                content=json.dumps({"done": True, "message": {"content": json.dumps(first)}})
-                + "\n",
+                content=fixture_completion(first),
             )
         return httpx.Response(200, stream=Paused())
 
@@ -116,7 +118,7 @@ async def run(out):
     root = Path(os.environ["KNOWLEDGE_DATA"])
     catalog = json.loads((root / "catalog.json").read_text())
     log = {
-        "reader": "deterministic Ollama stream fixture; real API, PG, ES, encoder and PDF renderer"
+        "reader": "deterministic DeepSeek SSE fixture; real API, PG, ES, encoder and PDF renderer"
     }
     async with app.router.lifespan_context(app):
         await index.init()
@@ -163,17 +165,22 @@ async def run(out):
             }
             return httpx.Response(
                 200,
-                content=json.dumps({"done": True, "message": {"content": json.dumps(raw)}}) + "\n",
+                content=fixture_completion(raw),
             )
 
-        model_url = os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434")
+        model_url = "https://api.deepseek.com"
         async with (
             httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=auth.PUBLIC) as api,
             httpx.AsyncClient(
                 trust_env=False, mounts={model_url: httpx.MockTransport(model)}
             ) as model_client,
         ):
-            with patch.object(app.state, "client", model_client):
+            with (
+                patch.object(app.state, "client", model_client),
+                patch.dict(
+                    os.environ, {"LLM_API_KEY": "offline-fixture", "LLM_BASE_URL": model_url}
+                ),
+            ):
                 scopes = {}
                 for mode in ["dense", "bm25", "rrf"]:
                     for actor, name in [(EMP, "employee"), (HR, "reviewer"), (OTHER, "no_finance")]:

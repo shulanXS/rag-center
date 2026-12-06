@@ -1,5 +1,7 @@
 # Employee knowledge across departments and formats
 
+> 历史实验记录。当前 DeepSeek 配置、实测质量和延迟请看 [README](../README.md#reader-acceptance)。本页历史得分不能作为当前阅读器的成绩。
+
 The portal answers employee questions against a versioned set of accessible documents. A reviewer can open each conclusion alongside its source. One development question asks both the FY2025 standard CONUS meals rate and how a complimentary hotel meal affects per diem. The answer needs the rate from the GSA bulletin PDF and the rule from a different Markdown source. An invoice balance requires a personal record outside this corpus and should be left unanswered.
 
 ## Architecture and trade-offs
@@ -17,7 +19,7 @@ flowchart LR
     ES -. BM25 or RRF .-> Retrieve
     Retrieve --> Pack[Pack evidence under token budget]
     Pack --> Guard[Authorize all model inputs]
-    Guard --> Reader[Local structured reader]
+    Guard --> Reader[DeepSeek API]
     Reader -. One documentary gap in candidate profile .-> Retrieve
     Reader --> Receipt[Recheck inputs and save owner-only receipt]
     Receipt --> View[Re-authorize on reopen or source view]
@@ -32,13 +34,13 @@ flowchart LR
 
 Keep the existing PostgreSQL transaction, generation outbox, immutable search projection, per-content embedding cache, OIDC and local model. PostgreSQL authorizes the model input under a shared lock through the first streamed model frame. Revocation waits at that boundary. A final check covers all inputs when storing the answer and each time the owner reopens it. Publication commits a new active pointer after ES refresh, count, identifier, scope and body-hash checks. When a document moves between libraries in one publication, the destination inherits the intersection of its own and the departing document's restrictions.
 
-The pinned BGE-small English encoder and quantized Qwen2.5 7.6B reader fit the workstation and keep model changes out of the retrieval experiment. Model selection for another language or document distribution needs its own evaluation. Exact vector ranking at 348 chunks supplies a repeatable reference. BM25, RRF and the development-only cross-encoder use mature retrieval patterns. With four development questions, all three online retrievers passed the strict source/status checks in single-pass mode. The cross-encoder added zero labeled facts to BM25's development evidence budget. The corpus offers little evidence for the extra serving dependency. [pgvector](https://github.com/pgvector/pgvector) · [Haystack rank fusion](https://docs.haystack.deepset.ai/docs/documentjoiner) · [Development ablation](../eval/results/knowledge/cross/ablation.json)
+The pinned BGE-small English encoder and retired quantized reader fit the workstation and keep model changes out of the retrieval experiment. Model selection for another language or document distribution needs its own evaluation. Exact vector ranking at 348 chunks supplies a repeatable reference. BM25, RRF and the development-only cross-encoder use mature retrieval patterns. With four development questions, all three online retrievers passed the strict source/status checks in single-pass mode. The cross-encoder added zero labeled facts to BM25's development evidence budget. The corpus offers little evidence for the extra serving dependency. [pgvector](https://github.com/pgvector/pgvector) · [Haystack rank fusion](https://docs.haystack.deepset.ai/docs/documentjoiner) · [Development ablation](../eval/results/knowledge/cross/ablation.json)
 
 Onyx already provides connector synchronization, source metadata and enterprise permission sync. A connector-heavy deployment should evaluate that integration. This project demonstrates something directly inspectable in an interview: a per-question evidence trail, a denied history replay after withdrawal of an uncited input, and a reproducible local release decision. A head-to-head quality or capacity advantage would require a same-corpus comparison. [Onyx connectors](https://docs.onyx.app/overview/core_features/connectors)
 
 ## Local setup
 
-Use the [Linux/WSL dependency setup](knowledge-rag.md#run-from-a-checkout) for uv, Docker, the pinned encoder, reader tokenizer and Ollama. In a fresh local acceptance environment configure the optional second API callback **before** initializing the realm. For an existing Keycloak realm, register the same callback and web origin through the realm administrator. The main API origin defaults to port 18965.
+Follow the [current setup](../README.md). Register both callback URLs before initializing the evaluation realm if comparing two servers.
 
 ```bash
 export PATH="$PWD/.venv/bin:$PATH"
@@ -68,7 +70,7 @@ In the format ablation the complete bulletin was re-encoded as Markdown, indexed
 
 ## Replay and release
 
-Use independent output directories; the runner refuses to overwrite measurement windows. The release evaluation uses the same retriever and reader functions as the HTTP entry. Grants above are part of the fixture. The k6 workload uses a real local OIDC login, encoder and Ollama. Each answer timing includes submitting the question and reopening its receipt. Warm-up runs sit outside each window. The ACL interleaving and fault-injection drills use real PG/ES with a controlled reader response for deterministic scheduling.
+Use independent output directories; the runner refuses to overwrite measurement windows. The release evaluation uses the same retriever and reader functions as the HTTP entry. Grants above are part of the fixture. The k6 workload uses a real local OIDC login, encoder and the historical reader service. Each answer timing includes submitting the question and reopening its receipt. Warm-up runs sit outside each window. The ACL interleaving and fault-injection drills use real PG/ES with a controlled reader response for deterministic scheduling.
 
 ```bash
 export OUT=/tmp/knowledge-cross-replay
@@ -130,7 +132,7 @@ The frozen evaluation contains 32 new questions about two held-out source famili
 | Required facts at rank 20 / in first prompt / cited, out of 38 | 38 / 35 / 30 | 38 / 32 / 30 |
 | Conclusions grounded in their attached quotes | 30/32 | 31/33 |
 | Answers with an unsupported assertion / incorrect refusal | 2 / 6 | 2 / 5 |
-| Prompt / generated tokens reported by Ollama | 53,561 / 2,372 | 49,146 / 2,774 |
+| Prompt / generated tokens reported by the historical reader service | 53,561 / 2,372 | 49,146 / 2,774 |
 
 The targeted profile found new evidence in all 14 attempted follow-ups. Three questions improved and one regressed. On question 16, a quoted table row supported requesting payment after 46 days. The single-pass answer also asserted immediate suspension, which the row did not establish. On question 25, both versions recovered the hotel fee, but the candidate labeled the unknown personal balance only “missing”. The day-45 improvement on question 17 came from the shorter first pass and used no follow-up. Across the 32 questions the candidate consumed 4,013 fewer total tokens; it reserved part of its first prompt for a possible second pass. A marginal cost per additional lookup would require an additional matched first-prompt control. [Paired traces](../eval/results/knowledge/cross/holdout.jsonl)
 

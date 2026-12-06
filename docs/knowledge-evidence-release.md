@@ -1,5 +1,7 @@
 # 员工知识问答的证据选择与放行实验
 
+> 历史实验记录。当前 DeepSeek 配置、实测质量和延迟请看 [README](../README.md#reader-acceptance)。本页历史得分不能作为当前阅读器的成绩。
+
 员工可以把一个问题拆成几项结论，打开每项结论所引用的原文，并看到哪一项需要本人记录或更多信息。演示使用公开英文文档和模拟员工身份。35 份文档、397 个块构成留出实验语料。curl 和 HTTPX 的固定修订用于创造新的可核对问题，[原文清单](../eval/fixtures/evidence_release/sources.json)同时记录上游版本、原始字节和索引文本的 SHA-256。
 
 本文记录修复输出截断之前的对照实验。当前默认阅读器的截断恢复、质量和负载复验见[阅读器修复验收](knowledge-reader-recovery.md)。
@@ -60,7 +62,7 @@
 ```text
 员工登录 → 检索当前版本中有权访问的前 20 个块
         → 在 2,000 个证据 token 内选择带原文位置的片段
-        → 本地阅读器对每一项给出结论、原文编号、缺口或澄清请求
+        → 阅读器对每一项给出结论、原文编号、缺口或澄清请求
         → 服务端验证编号属于本次输入，再查权限并保存私有回执
         → 员工重开答复或原文时重新检查权限
 ```
@@ -92,9 +94,9 @@
 
 ## 在一台机器重跑
 
-使用 Linux 或 WSL2，按[依赖及模型安装](knowledge-rag.md#run-from-a-checkout)准备 Python 环境、BGE-small 编码器、Ollama、已固定摘要的 Qwen2.5 及其 tokenizer。独立 PostgreSQL、Elasticsearch 和 OIDC 的配置见[本地环境](knowledge-cross.md#local-setup)。本次机器为 Intel Core Ultra 9 275HX、RTX 5070 Laptop GPU（8,151 MiB 显存）、WSL 可见内存约 17.6 GiB。Qwen2.5 7.6B 的 Q4_K_M 量化可在这张显卡上运行；固定其权重才能把差异归因到问答链路。换阅读器或语言需要重跑同一评测。运行负载时各配置顺序使用同一模型服务。与本轮实验完全对应的代码可在仓库的独立副本中还原，代码归档及每个文件的 SHA-256 均已保留。[运行环境与摘要](../eval/results/knowledge/evidence-release/environment.json) · [冻结代码](../eval/results/knowledge/evidence-release/evaluated-code.zip)
+当前环境配置和 DeepSeek 问答的复现步骤见 [README](../README.md)。本页的策略比较保留原实验条件。
 
-下面的 Bash 命令在仓库根目录执行。为开发和留出各提供一个空的本地数据库，`PGROOT` 是包含账户、端口但不含库名的本地 DSN。示例沿用仓库的合成账号。原始文档可以复用按内容校验的缓存。要逐字重放已发表的源码哈希，可在独立仓库副本根目录先执行 `unzip -o eval/results/knowledge/evidence-release/evaluated-code.zip -x scripts/knowledge_release_results.py`。当前工作树可直接生成新一轮成对记录。将 `ENC_TOKENIZER` 和 `READER_TOKENIZER` 指向安装步骤中的两个对应文件。为保护现有实验，`OUT` 使用一个新目录。
+下面的 Bash 命令在仓库根目录执行。为开发和留出各提供一个空的本地数据库，`PGROOT` 是包含账户、端口但不含库名的本地 DSN。示例沿用仓库的合成账号。原始文档可以复用按内容校验的缓存。当前工作树可直接生成新一轮成对记录。将 `ENC_TOKENIZER` 和 `READER_TOKENIZER` 指向安装步骤中的两个对应文件。为保护现有实验，`OUT` 使用一个新目录。
 
 ```bash
 set -euo pipefail
@@ -102,9 +104,9 @@ export PATH="$PWD/.venv/bin:$PATH"
 export PGROOT=postgresql://postgres:synthetic-local-only@127.0.0.1:18967
 export ELASTICSEARCH_URL=http://127.0.0.1:18969
 export KNOWLEDGE_ENCODER=http://127.0.0.1:18870/embeddings
-export KNOWLEDGE_OLLAMA_URL=http://127.0.0.1:11434
+
 export ENC_TOKENIZER=/tmp/rag-knowledge/model/tokenizer.json
-export READER_TOKENIZER=/tmp/rag-knowledge/reader-tokenizer.json
+export READER_TOKENIZER=/tmp/rag-knowledge/deepseek-tokenizer.json
 export OUT="$PWD/eval/reports/replay-$(date +%s)"
 EXP_ROOT=$(mktemp -d)
 EMP=34000000-0000-4000-8000-000000000001
@@ -117,7 +119,7 @@ for split in dev holdout; do
   extra=eval/fixtures/reader_confirmation/sources.json
   if [ "$split" = holdout ]; then extra=eval/fixtures/evidence_release/sources.json; fi
   mkdir -p "$KNOWLEDGE_DATA"
-  cp "$READER_TOKENIZER" "$KNOWLEDGE_DATA/reader-tokenizer.json"
+  cp "$READER_TOKENIZER" "$KNOWLEDGE_DATA/deepseek-tokenizer.json"
   python -m scripts.knowledge_sources "$KNOWLEDGE_DATA" --tokenizer "$ENC_TOKENIZER" \
     --additional-sources ops/knowledge/finance/sources.json --additional-sources "$extra"
   python -m app.knowledge.index init

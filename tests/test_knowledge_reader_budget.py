@@ -35,7 +35,7 @@ def model(monkeypatch):
     return ranks
 
 
-CLIPPED = ('{"items":[{"topic":"step', {"done_reason": "length", "eval_count": 360})
+CLIPPED = ('{"items":[{"topic":"step', {"finish_reason": "length", "completion_tokens": 896})
 
 
 def exercise(responses, monkeypatch, *, reserve=False):
@@ -60,14 +60,14 @@ def test_truncated_reader_selects_exact_evidence_once(monkeypatch, model):
     selection = json.dumps(
         {"items": [{"topic": "procedure", "status": "supported", "ids": [1, 2, 1]}]}
     )
-    second = {"done_reason": "stop", "eval_count": 42}
+    second = {"finish_reason": "stop", "completion_tokens": 42}
     run, calls = exercise([CLIPPED, (selection, second)], monkeypatch)
     ans, deps = asyncio.run(run())
     assert model.await_count == 1 and len(calls) == 2 and deps == {"doc"}
     (inputs, a), (retry_inputs, b) = calls
     assert inputs == retry_inputs == deps and a["messages"][1] == b["messages"][1]
-    assert a["options"]["num_ctx"] == b["options"]["num_ctx"] == 4096
-    assert a["options"]["num_predict"] == 360 < b["options"]["num_predict"] <= 1536
+    assert a["response_format"] == b["response_format"] == {"type": "json_object"}
+    assert a["max_tokens"] == 896 < b["max_tokens"] <= 1536
     assert ans["model_usage"] == [CLIPPED[1], second] and not ans["supplement_attempted"]
     (item,) = ans["items"]
     assert [c["quote"] for c in item["citations"]] == ["Choose the primary.", "Record the change."]
@@ -77,14 +77,14 @@ def test_truncated_reader_selects_exact_evidence_once(monkeypatch, model):
 @pytest.mark.parametrize(
     "bad",
     [
-        ('{"items":[', {"done_reason": "stop"}),
-        ("{}", {"done_reason": "length"}),
-        ("NOT JSON", {"done_reason": "length"}),
+        ('{"items":[', {"finish_reason": "stop"}),
+        ("{}", {"finish_reason": "length"}),
+        ("NOT JSON", {"finish_reason": "length"}),
         (
             json.dumps(
                 {"items": [{"topic": "t", "status": "supported", "ids": [99], "conclusion": "x"}]}
             ),
-            {"done_reason": "length"},
+            {"finish_reason": "length"},
         ),
     ],
 )
@@ -101,7 +101,7 @@ def test_nontruncation_errors_stay_visible(monkeypatch, model, bad):
         CLIPPED,
         (
             json.dumps({"items": [{"topic": "step", "status": "supported", "ids": [1, 78]}]}),
-            {"done_reason": "stop"},
+            {"finish_reason": "stop"},
         ),
         HTTPException(409),
     ],
@@ -115,7 +115,7 @@ def test_recovery_still_validates_and_propagates_revocation(monkeypatch, model, 
     assert len(calls) == 2 and model.await_count == 1
 
 
-@pytest.mark.parametrize("tokens,render_steps", [(359, False), (360, True)])
+@pytest.mark.parametrize("tokens,render_steps", [(895, False), (896, True)])
 def test_complete_response_at_budget_preserves_cited_procedure(
     tokens, render_steps, model, monkeypatch
 ):
@@ -132,7 +132,9 @@ def test_complete_response_at_budget_preserves_cited_procedure(
             ]
         }
     )
-    run, calls = exercise([(raw, {"eval_count": tokens, "done_reason": "stop"})], monkeypatch)
+    run, calls = exercise(
+        [(raw, {"completion_tokens": tokens, "finish_reason": "stop"})], monkeypatch
+    )
     result, _ = asyncio.run(run())
     assert len(calls) == 1
     (item,) = result["items"]

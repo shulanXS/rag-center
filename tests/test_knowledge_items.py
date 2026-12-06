@@ -54,7 +54,7 @@ def test_invented_and_mixed_ids_report_invalid_output(cheap_tokens, monkeypatch)
     raw = json.dumps(
         {"items": [{"topic": "Who?", "conclusion": "A", "status": "supported", "ids": [1, 75]}]}
     )
-    monkeypatch.setattr(service, "infer", AsyncMock(return_value=(raw, {"eval_count": 10})))
+    monkeypatch.setattr(service, "infer", AsyncMock(return_value=(raw, {"completion_tokens": 10})))
     inputs = set()
     with pytest.raises(reader.InvalidReaderOutput, match="valid evidence"):
         asyncio.run(
@@ -82,7 +82,7 @@ def test_single_supplement_boundary(cheap_tokens, monkeypatch, outcome):
     responses = []
 
     async def inference(subject, client, dependencies, payload):
-        responses.append(dict(payload["options"]))
+        responses.append(payload)
         if len(responses) == 1:
             items = [
                 {"topic": "first", "status": "supported", "ids": [1], "conclusion": "First."},
@@ -107,7 +107,7 @@ def test_single_supplement_boundary(cheap_tokens, monkeypatch, outcome):
                     "conclusion": "Second.",
                 }
             ]
-        return json.dumps({"items": items}), {"eval_count": 2}
+        return json.dumps({"items": items}), {"completion_tokens": 2}
 
     monkeypatch.setattr(service, "infer", inference)
 
@@ -131,7 +131,7 @@ def test_single_supplement_boundary(cheap_tokens, monkeypatch, outcome):
     assert len(responses) == (2 if outcome in ("success", "timeout") else 1)
     assert ranks.await_count == (1 if outcome in ("deadline", "disabled", "live") else 2)
     assert deps == ({"one", "two"} if outcome in ("timeout", "success") else {"one"})
-    assert sum(r["num_ctx"] for r in responses) <= 4096
+    assert sum(r["max_tokens"] for r in responses) <= (896 if outcome == "disabled" else 580)
     assert answer["supplement_new_evidence"] == (outcome == "success")
 
 
@@ -198,7 +198,7 @@ def test_followup_excludes_same_markdown_line_in_overlapping_chunk(cheap_tokens,
             ]
         }
     )
-    infer = AsyncMock(return_value=(raw, {"eval_count": 1}))
+    infer = AsyncMock(return_value=(raw, {"completion_tokens": 1}))
     monkeypatch.setattr(service, "infer", infer)
     _, _, seen = asyncio.run(
         reader.read_items("actor", "q", [make("a")], None, 4096, 2000, 360, set())
@@ -254,7 +254,7 @@ def test_paired_reread_preserves_shared_first_pass(cheap_tokens, monkeypatch):
     first = reader.FirstPass(
         [chunk("second", "A second reference")],
         [reader.missing("second")],
-        {"eval_count": 4},
+        {"completion_tokens": 4},
         set(),
         {"first"},
         {0: "second reference"},
@@ -280,7 +280,7 @@ def test_paired_reread_preserves_shared_first_pass(cheap_tokens, monkeypatch):
             ]
         }
     )
-    monkeypatch.setattr(service, "infer", AsyncMock(return_value=(raw, {"eval_count": 2})))
+    monkeypatch.setattr(service, "infer", AsyncMock(return_value=(raw, {"completion_tokens": 2})))
 
     async def experiment():
         finish = lambda branch: reader.finish(
@@ -307,7 +307,9 @@ def test_single_decision_bounds_the_model_schema(cheap_tokens, monkeypatch):
     captured = []
 
     async def respond(subject, client, dependencies, payload):
-        captured.append(payload["format"]["properties"]["items"])
+        captured.append(
+            json.loads(payload["messages"][0]["content"].split("\n")[-1])["properties"]["items"]
+        )
         return json.dumps(
             {"items": [{"topic": "fee", "status": "supported", "conclusion": "Yes.", "ids": [1]}]}
         ), {}

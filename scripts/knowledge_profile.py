@@ -127,7 +127,9 @@ def review(path, rounds, make_cards=False):
             "http_or_receipt_errors": sum(r["http"] != 200 or not r["receipt"] for r, k in records),
             "unsupported": sum(votes[k]["unsupported"] for r, k in records),
             "output_tokens": sum(
-                u.get("eval_count", 0) for r, k in records for u in r["model_usage"]
+                u.get("completion_tokens", u.get("eval_count", 0))
+                for r, k in records
+                for u in r["model_usage"]
             ),
             "wall_median_ms": round(median(r["wall_ms"] for r, k in records), 2),
             "stage_medians_ms": stages,

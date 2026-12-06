@@ -3,8 +3,7 @@
     "dev": "88681a7e1ce490f06cfe0c92a143538e673ddf8e7024f854538ede9821907930",
     "holdout": "465a09f5e1b2583ea8865bf6c420b1cf61b3821ff7e393cf6955dfe0ae65107b"
   },
-  "reader_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
-  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "tokenizer_sha256": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
   "selection": [
     "strict",
     "cross_all_in_first",
@@ -41,5 +40,6 @@
       2
     ],
     "detail": "sample discordant, dual pass, dual fail across the baseline/single and single/search pairs; deduplicate identical outputs per question; hide grading and policy names. If a stratum is short, report actual sample."
-  }
+  },
+  "reader_model": "deepseek-flash"
 }

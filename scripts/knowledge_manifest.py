@@ -9,9 +9,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import httpx
-
-from app.knowledge import MODEL, MODEL_REV
+from app.knowledge import MODEL, MODEL_REV, deepseek
 from scripts.knowledge_assets import READER_SHA, RERANK_MODEL, RERANK_SHA
 
 
@@ -53,16 +51,6 @@ def main():
         files.extend(
             map(Path, ["scripts/knowledge_pdf.py", "uv.lock", "app/knowledge/portal.html"])
         )
-    with httpx.Client(trust_env=False) as client:
-        tag = os.environ.get("KNOWLEDGE_READER", "qwen2.5:latest")
-        reader = next(
-            m
-            for m in client.get(
-                os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-                + "/api/tags"
-            ).json()["models"]
-            if m["name"] == tag
-        )
     result = {
         "os": platform.platform(),
         "python": platform.python_version(),
@@ -80,12 +68,11 @@ def main():
         else None,
         "encoder": {"id": MODEL, "revision": MODEL_REV, "device": "CPU", "threads": 4},
         "reader": {
-            "tag": tag,
-            "digest": reader["digest"],
-            "quantization": reader["details"]["quantization_level"],
+            "provider": "DeepSeek API",
+            "model": deepseek.settings().llm_model,
             "tokenizer": READER_SHA,
             "tokenizer_sha256": hashlib.sha256(
-                (root / "reader-tokenizer.json").read_bytes()
+                (root / "deepseek-tokenizer.json").read_bytes()
             ).hexdigest(),
         },
         "optional_reranker": {"id": RERANK_MODEL, "revision": RERANK_SHA},

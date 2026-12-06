@@ -145,8 +145,10 @@ def quality(out):
             "follow_attempts": sum(r["answer"].get("supplement_attempted", False) for r in group),
             "reader_calls": sum(bool(r["pack"]) + bool(r["follow_pack"]) for r in group),
             "calls_with_usage": len(usage),
-            "prompt_tokens": sum(v.get("prompt_eval_count", 0) for v in usage),
-            "output_tokens": sum(v.get("eval_count", 0) for v in usage),
+            "prompt_tokens": sum(
+                v.get("prompt_tokens", v.get("prompt_eval_count", 0)) for v in usage
+            ),
+            "output_tokens": sum(v.get("completion_tokens", v.get("eval_count", 0)) for v in usage),
             "errors": dict(errors),
             "slices": slices,
             "cited_outside_first_top20": [
@@ -176,7 +178,8 @@ def quality(out):
             ),
         }
     return {
-        "judge": "same local Qwen weights, independent rubric, anonymous deduplicated cards",
+        "judge": reg.get("judge_model", "retired pre-migration reader"),
+        "grading": "independent rubric, anonymous deduplicated cards",
         "unique_cards": len(grades),
         "arms": arms,
         "pairs": paired,

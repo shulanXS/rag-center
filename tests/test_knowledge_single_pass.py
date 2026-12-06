@@ -3,32 +3,70 @@
 import pytest
 
 from scripts.knowledge_single_pass import (
-    ARCHIVE,
-    FIXTURE,
     audit,
     check_record,
-    inspect_run,
-    json_lines,
-    read,
 )
-
-BASELINE = ARCHIVE / "single-pass-baseline"
-
-
-def test_frozen_confirmation_replays_offline():
-    summary = inspect_run(BASELINE)
-    assert summary["questions"] == summary["model_calls"] == 32
-    case = inspect_run(BASELINE, "confirm-11")
-    assert case["matched_anchors"]["candidates"] == ["ip", "probes"]
-    assert case["matched_anchors"]["model_input"] == ["ip"]
-    assert case["model_input"][0]["prompt_id"] == 1
 
 
 @pytest.fixture
 def captured():
-    case = read(FIXTURE)["cases"][0]
-    record = json_lines(BASELINE / "questions.jsonl")[0]
-    return record, case, read(BASELINE / "chunks.json"), read(BASELINE / "manifest.json")
+    case = {"id": "example", "actor": "employee", "question": "What is required?", "facts": []}
+    cites = [
+        {
+            "chunk": "doc",
+            "document": "guide",
+            "revision": "1",
+            "evidence_id": f"line-{i}",
+            "quote": txt,
+            "locator": {"kind": "markdown", "line": i},
+        }
+        for i, txt in enumerate(("Submit the form.", "Wait for approval."), 1)
+    ]
+    chunks = {
+        "doc": {
+            "document": "guide",
+            "library": "team",
+            "revision": "1",
+            "heading": "Process",
+            "spans": cites,
+        }
+    }
+    manifest = {
+        "candidate_limit": 20,
+        "visible_documents": {"employee": [["team", "guide", "1"]]},
+        "options": {},
+        "reader": {"model": "deepseek-flash"},
+    }
+    record = {
+        **case,
+        "ranks": ["doc"],
+        "inputs": ["doc"],
+        "pack": [c["evidence_id"] for c in cites],
+        "wire": [
+            {
+                "question": case["question"],
+                "model": "deepseek-flash",
+                "options": {},
+                "evidence": [
+                    {"id": i, "heading": "Process", "text": c["quote"]}
+                    for i, c in enumerate(cites, 1)
+                ],
+            }
+        ],
+        "answer": {
+            "supplement_attempted": False,
+            "model_usage": [{}],
+            "items": [{"citations": [dict(cites[0])]}],
+            "citations": [dict(cites[0])],
+        },
+    }
+    return record, case, chunks, manifest
+
+
+def test_complete_capture(captured):
+    record, case, chunks, manifest = captured
+    counts = audit([record], chunks, manifest, {"cases": [case], "facts": {}})
+    assert counts["questions"] == counts["model_calls"] == 1
 
 
 def test_wire_text_must_equal_the_source_even_for_uncited_evidence(captured):

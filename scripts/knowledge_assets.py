@@ -1,4 +1,4 @@
-"""Fetch pinned model files used for the local reader and optional reranking experiment."""
+"""Fetch pinned model files used for the DeepSeek token budget and optional reranking experiment."""
 
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ NLI_SHA = "fa2804872c3b4bd748f38c0185cc85775361e735"
 NLI_WEIGHTS_SHA256 = "ebc79588dd73ccfb6a3f6078519cfbf512c5305384c5ea1845bc71cd32216e86"
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 RERANK_SHA = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
-READER_SHA = "a09a35458c702b33eeacc393d103063234e8bc28"
+READER_SHA = "60d8d70770c6776ff598c94bb586a859a38244f1"
 
 
 def weights(root):
@@ -83,8 +83,9 @@ def main():
         return
     if a.asset == "reader":
         fetch(
-            f"https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/{READER_SHA}/tokenizer.json",
-            a.root / "reader-tokenizer.json",
+            f"https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/{READER_SHA}/tokenizer.json",
+            a.root / "deepseek-tokenizer.json",
+            expected_sha256="8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
         )
         return
 

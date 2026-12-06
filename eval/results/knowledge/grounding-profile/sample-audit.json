@@ -1,5 +1,5 @@
 {
-  "model": "qwen2.5:latest",
+  "model": "retired-reader",
   "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
   "source_sha256": "43bdc31b6e1d096a64499d9b91057cb580b8e4e69992a87a01e3ac169ae9bf89",
   "judge_sha256": "f4bb63d1cbf10d697da6fd5e38617e7056dc8a9a24fc9934f8e4d34ab55a5e17",

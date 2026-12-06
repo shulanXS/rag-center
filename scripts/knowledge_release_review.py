@@ -12,6 +12,7 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel, Field
 
+from app.knowledge import deepseek
 from scripts.knowledge_release_eval import (
     PROTOCOL,
     ROOT,
@@ -86,6 +87,7 @@ async def grade(out):
         "cards": deck,
         "assignment": key,
         "judge_sha256": digest(Path(__file__)),
+        "judge_model": deepseek.settings().llm_model,
         "protocol_sha256": digest(PROTOCOL),
         "outputs_sha256": digest(out / "holdout.jsonl"),
     }
@@ -96,14 +98,8 @@ async def grade(out):
         write(work / "registration.json", state)
     journal = work / "grades.jsonl"
     completed = {v["id"]: v for v in lines(journal)} if journal.exists() else {}
-    host = os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-    model = os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
+    deepseek.require_model(read(PROTOCOL)["reader_model"])
     async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
-        tags = (await client.get(host + "/api/tags")).raise_for_status().json()["models"]
-        if not any(
-            m["name"] == model and m["digest"] == read(PROTOCOL)["reader_digest"] for m in tags
-        ):
-            raise ValueError("Judge digest mismatch")
         with journal.open("a") as sink:
             for n, (uid, card) in enumerate(deck.items(), 1):
                 if uid in completed:
@@ -112,33 +108,31 @@ async def grade(out):
                 schema["properties"]["facts_supported"].update(
                     minItems=len(card["required"]), maxItems=len(card["required"])
                 )
-                payload = {
-                    "model": model,
-                    "stream": False,
-                    "format": schema,
-                    "messages": [
-                        {"role": "system", "content": GUIDE},
-                        {"role": "user", "content": json.dumps(card)},
-                    ],
-                    "options": {"temperature": 0, "seed": 73, "num_ctx": 6144, "num_predict": 350},
-                }
+                messages = [
+                    {"role": "system", "content": deepseek.instructions(GUIDE, schema)},
+                    {"role": "user", "content": json.dumps(card)},
+                ]
+                payload = deepseek.payload(messages, 350, stream=False)
                 result = None
                 for attempt in range(2):
                     response = (
-                        (await client.post(host + "/api/chat", json=payload))
+                        (
+                            await client.post(
+                                deepseek.endpoint(), headers=deepseek.headers(), json=payload
+                            )
+                        )
                         .raise_for_status()
                         .json()
                     )
                     try:
-                        result = Grade.model_validate_json(response["message"]["content"])
+                        result = Grade.model_validate_json(deepseek.completion(response))
                         if len(result.facts_supported) == len(card["required"]):
                             break
-                    except ValueError:
+                    except (ValueError, deepseek.ProviderError):
                         pass
                     result = None
-                    payload["messages"][0]["content"] = (
-                        GUIDE
-                        + f" facts_supported must have exactly {len(card['required'])} booleans."
+                    payload["messages"][0]["content"] += (
+                        f" facts_supported must have exactly {len(card['required'])} booleans."
                     )
                 if result is None:
                     raise RuntimeError("Unresolved grader output for card " + uid)

@@ -2,7 +2,6 @@
 
 import argparse
 import asyncio
-import os
 from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
@@ -10,7 +9,7 @@ from unittest.mock import patch
 import httpx
 from pydantic import BaseModel, Field
 
-from app.knowledge import reader, service
+from app.knowledge import deepseek, reader, service
 from app.knowledge.storage import one, transaction
 from scripts.knowledge_cross_eval import SUBJECTS
 from scripts.knowledge_release_eval import DEV, PROTOCOL, ROOT, read, write
@@ -44,21 +43,7 @@ async def probe(required=False):
         )["generation"]["dev"]:
             raise ValueError("Probes require the development catalog")
     async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
-        tags = (
-            (
-                await client.get(
-                    os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434") + "/api/tags"
-                )
-            )
-            .raise_for_status()
-            .json()["models"]
-        )
-        if not any(
-            m["digest"] == read(PROTOCOL)["reader_digest"]
-            and m["name"] == os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
-            for m in tags
-        ):
-            raise ValueError("Reader changed")
+        deepseek.require_model(read(PROTOCOL)["reader_model"])
         for q in fixture["cases"]:
             if q["id"] not in PROBES and not (required and q["id"] in ("confirm-29", "confirm-30")):
                 continue

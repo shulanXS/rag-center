@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from app.knowledge import MODEL_REV, packing, reader, service
+from app.knowledge import MODEL_REV, deepseek, packing, reader, service
 from app.knowledge.storage import close_service_pool, one, open_service_pool, transaction
 from scripts.knowledge_cross_eval import SUBJECTS
 from scripts.knowledge_reader_eval import covered, digest, read, write
@@ -167,21 +167,14 @@ async def run(split, out):
     protocol = read(PROTOCOL)
     await open_service_pool("evidence-eval")
     try:
-        host = os.environ.get("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
         async with httpx.AsyncClient(timeout=120, trust_env=False) as client, transaction() as db:
             state = await one(db, "SELECT active FROM knowledge.state WHERE singleton")
             generation = protocol["generation"][split]
             if state["active"] != generation:
                 raise ValueError("Wrong corpus generation")
-            tags = (await client.get(host + "/api/tags")).raise_for_status().json()["models"]
-            if not any(
-                m["name"] == os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
-                and m["digest"] == protocol["reader_digest"]
-                for m in tags
-            ):
-                raise ValueError("Wrong model digest")
+            deepseek.require_model(protocol["reader_model"])
             if (
-                digest(Path(os.environ["KNOWLEDGE_DATA"]) / "reader-tokenizer.json")
+                digest(Path(os.environ["KNOWLEDGE_DATA"]) / "deepseek-tokenizer.json")
                 != protocol["tokenizer_sha256"]
             ):
                 raise ValueError("Wrong tokenizer")
@@ -208,6 +201,7 @@ async def run(split, out):
                 fixture_path,
                 PROTOCOL,
                 Path(reader.__file__),
+                Path(deepseek.__file__),
                 Path(packing.__file__),
                 Path(service.__file__),
                 Path(__file__),

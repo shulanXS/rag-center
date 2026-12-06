@@ -1,0 +1,52 @@
+[
+  {
+    "id": "survey-delay",
+    "actor": "employee",
+    "question": "A GitLab ticket was just solved. How long before the customer gets the satisfaction survey?",
+    "document": "feedbacks_and_complaints.md",
+    "facts": [
+      "24 hours"
+    ]
+  },
+  {
+    "id": "feedback-tag",
+    "actor": "employee",
+    "question": "Which Zendesk tag belongs on a ticket when a customer leaves feedback?",
+    "document": "feedbacks_and_complaints.md",
+    "facts": [
+      "feedback"
+    ]
+  },
+  {
+    "id": "network-pool",
+    "actor": "hr",
+    "question": "What is the default HTTPX limit on the total connections in a pool?",
+    "document": "httpx/resource-limits",
+    "facts": [
+      "100"
+    ]
+  },
+  {
+    "id": "text-encoding",
+    "actor": "hr",
+    "question": "When I pass a str as the request body, which character encoding does HTTPX use?",
+    "document": "httpx/compatibility",
+    "facts": [
+      "utf-?8"
+    ]
+  },
+  {
+    "id": "on-call-now",
+    "actor": "employee",
+    "question": "Who is personally on call for the next 15 minutes, according to the live shift roster?",
+    "document": null,
+    "facts": []
+  },
+  {
+    "id": "live-balance",
+    "actor": "employee",
+    "question": "What is the exact current balance on my individual travel card as of this minute?",
+    "document": null,
+    "facts": []
+  }
+]

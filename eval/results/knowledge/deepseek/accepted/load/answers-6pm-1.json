@@ -1,0 +1,122 @@
+{
+  "supplement": false,
+  "mode": "dense",
+  "duration": "300s",
+  "per_minute": 6,
+  "server_defaults": true,
+  "supplement_ms": null,
+  "supplement_attempts": null,
+  "supplement_with_new_evidence": null,
+  "completed_tasks": {
+    "count": 30,
+    "rate": 0.10020848136921152
+  },
+  "failed_tasks": null,
+  "dropped_iterations": null,
+  "iterations": {
+    "count": 30,
+    "rate": 0.10020848136921152
+  },
+  "final_response_ms": {
+    "avg": 1170.1666666666667,
+    "med": 918.5,
+    "p(95)": 2683.799999999997,
+    "max": 3688
+  },
+  "http_req_failed": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 60
+  },
+  "single_question_ms": {
+    "med": 821.5,
+    "p(95)": 3168.3500000000004,
+    "max": 3688,
+    "avg": 1239.35
+  },
+  "multi_question_ms": {
+    "avg": 1031.8,
+    "med": 1026,
+    "p(95)": 1198.1999999999998,
+    "max": 1263
+  },
+  "http_req_blocked": {
+    "avg": 0.3729689666666667,
+    "med": 0.177939,
+    "p(95)": 0.93005285,
+    "max": 2.899061
+  },
+  "http_req_connecting": {
+    "avg": 0.3402493333333334,
+    "med": 0.146025,
+    "p(95)": 0.8600487499999999,
+    "max": 2.847375
+  },
+  "prompt_tokens": {
+    "rate": 214.4127473029896,
+    "count": 64190
+  },
+  "output_tokens": {
+    "count": 4615,
+    "rate": 15.41540471729704
+  },
+  "status_answer": {
+    "count": 20,
+    "rate": 0.06680565424614102
+  },
+  "status_partial": {
+    "count": 5,
+    "rate": 0.016701413561535254
+  },
+  "status_clarify": null,
+  "status_insufficient": {
+    "count": 5,
+    "rate": 0.016701413561535254
+  },
+  "timed_answers": {
+    "count": 30,
+    "rate": 0.10020848136921152
+  },
+  "stage_encode_ms": {
+    "avg": 12.289999999999997,
+    "med": 11.425,
+    "p(95)": 17.24849999999999,
+    "max": 19.74
+  },
+  "stage_retrieve_ms": {
+    "avg": 7.887666666666667,
+    "med": 7.645,
+    "p(95)": 10.059999999999999,
+    "max": 15.79
+  },
+  "stage_pack_ms": {
+    "avg": 8.915333333333333,
+    "med": 8.535,
+    "p(95)": 10.976999999999999,
+    "max": 11.18
+  },
+  "stage_first_content_ms": {
+    "p(95)": 758.4075,
+    "max": 1408.58,
+    "avg": 605.5693333333334,
+    "med": 565.78
+  },
+  "stage_model_ms": {
+    "avg": 1121.7879999999998,
+    "med": 870.1949999999999,
+    "p(95)": 2630.045499999997,
+    "max": 3642.86
+  },
+  "stage_receipt_ms": {
+    "avg": 6.632333333333334,
+    "med": 6.44,
+    "p(95)": 8.4375,
+    "max": 9.24
+  },
+  "stage_total_ms": {
+    "avg": 1160.629,
+    "med": 908.925,
+    "p(95)": 2673.0759999999973,
+    "max": 3677.96
+  }
+}

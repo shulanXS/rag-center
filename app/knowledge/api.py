@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.knowledge import auth
+from app.knowledge import auth, deepseek
 from app.knowledge.storage import close_service_pool, one, open_service_pool, transaction
 
 from . import reader, service, timing
@@ -103,6 +103,12 @@ async def ask(request: Request, body: Question):
                     request.app.state.client,
                     deadline=deadline,
                 )
+    except deepseek.ProviderError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    except httpx.NetworkError as exc:
+        raise HTTPException(502, "Upstream connection failed") from exc
+    except httpx.RemoteProtocolError as exc:
+        raise HTTPException(502, "Upstream connection interrupted") from exc
     except reader.InvalidReaderOutput as exc:
         raise HTTPException(502, "invalid_output") from exc
     except (TimeoutError, httpx.TimeoutException) as exc:

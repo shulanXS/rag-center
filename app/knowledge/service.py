@@ -1,4 +1,4 @@
-"""Retrieve authorized source passages and select quotations with a bounded local reader."""
+"""Retrieve authorized source passages and select quotations with a bounded DeepSeek reader."""
 
 import json
 import os
@@ -14,7 +14,7 @@ from tokenizers import Tokenizer
 
 from app.knowledge.storage import one, rows, transaction
 
-from . import timing
+from . import deepseek, timing
 from .index import encode, projection_url
 
 Mode = Literal["bm25", "dense", "rrf"]
@@ -129,7 +129,7 @@ async def ranked(subject, query, mode, client, *, connection=None):
 
 @lru_cache
 def tokenizer():
-    t = Tokenizer.from_file(str(Path(os.environ["KNOWLEDGE_DATA"]) / "reader-tokenizer.json"))
+    t = Tokenizer.from_file(str(Path(os.environ["KNOWLEDGE_DATA"]) / "deepseek-tokenizer.json"))
     t.no_padding()
     t.no_truncation()
     return t
@@ -274,37 +274,37 @@ async def infer(subject, client, dependencies, body):
                 await guard(db, subject, dependencies)
                 stream = await stack.enter_async_context(
                     client.stream(
-                        "POST",
-                        os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-                        + "/api/chat",
-                        json=body,
+                        "POST", deepseek.endpoint(), headers=deepseek.headers(), json=body
                     )
                 )
-                stream.raise_for_status()
-                lines = stream.aiter_lines()
-                first = await anext(
-                    lines
-                )  # Model has accepted input before a waiting withdrawal commits.
-            packet = json.loads(first)
-            parts = [packet.get("message", {}).get("content", "")]
-            first_seen = bool(parts[0])
-            if first_seen:
-                timing.first_content()
-            async for line in lines:
-                packet = json.loads(line)
-                if packet.get("error"):
-                    raise RuntimeError("Reader failed")
-                content = packet.get("message", {}).get("content", "")
-                if content and not first_seen:
-                    timing.first_content()
-                    first_seen = True
-                parts.append(content)
-            if not packet.get("done"):
-                raise RuntimeError("Reader stream ended early")
-    timing.model_stats(packet)
-    counts = {
-        k: packet[k] for k in ("prompt_eval_count", "eval_count", "done_reason") if k in packet
-    }
+                if stream.status_code != 200:
+                    raise deepseek.ProviderError(f"DeepSeek returned HTTP {stream.status_code}")
+                events = deepseek.events(stream)
+                packet = await anext(events, None)
+                if packet is None:
+                    raise deepseek.ProviderError("DeepSeek returned an empty stream")
+            parts = []
+            counts = {}
+            while packet is not None:
+                if usage := packet.get("usage"):
+                    for key in ("prompt_tokens", "completion_tokens"):
+                        if type(usage.get(key)) is int:
+                            counts[key] = usage[key]
+                if packet.get("model"):
+                    counts["model"] = packet["model"]
+                for choice in packet["choices"]:
+                    if choice.get("index", 0) != 0:
+                        continue
+                    content = choice.get("delta", {}).get("content")
+                    if content:
+                        if not parts:
+                            timing.first_content()
+                        parts.append(content)
+                    if choice.get("finish_reason"):
+                        counts["finish_reason"] = choice["finish_reason"]
+                packet = await anext(events, None)
+            if counts.get("finish_reason") not in ("stop", "length") or not parts:
+                raise deepseek.ProviderError("Incomplete DeepSeek response")
     return "".join(parts), counts
 
 
@@ -318,26 +318,16 @@ async def read(subject, query, entries, client, dependencies):
         if len(parts) == 2
         else ""
     )
-    body = {
-        "model": os.getenv("KNOWLEDGE_READER", "qwen2.5:latest"),
-        "stream": True,
-        "messages": [
-            {"role": "system", "content": guide},
-            {
-                "role": "user",
-                "content": json.dumps(
-                    {"questions": parts, "evidence": [r for r, _ in entries]}, ensure_ascii=False
-                ),
-            },
-        ],
-        "format": schema.model_json_schema(),
-        "options": {
-            "temperature": 0,
-            "seed": 31,
-            "num_ctx": 4096,
-            "num_predict": 260 if len(parts) == 2 else 180,
+    messages = [
+        {"role": "system", "content": deepseek.instructions(guide, schema.model_json_schema())},
+        {
+            "role": "user",
+            "content": json.dumps(
+                {"questions": parts, "evidence": [r for r, _ in entries]}, ensure_ascii=False
+            ),
         },
-    }
+    ]
+    body = deepseek.payload(messages, 260 if len(parts) == 2 else 180)
     output, counts = await infer(subject, client, dependencies, body)
     try:
         choice = schema.model_validate_json(output)

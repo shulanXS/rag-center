@@ -35,11 +35,3 @@ def first_content():
     current = _active.get()
     if current and "first_content" not in current[1]:
         current[1]["first_content"] = (perf_counter() - current[0]) * 1000
-
-
-def model_stats(packet):
-    current = _active.get()
-    if current is not None:
-        for name, key in (("prefill", "prompt_eval_duration"), ("decode", "eval_duration")):
-            if key in packet:
-                current[1][name] = current[1].get(name, 0.0) + packet[key] / 1_000_000

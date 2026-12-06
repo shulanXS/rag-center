@@ -1,10 +1,12 @@
 # 有输出上限的 RAG 阅读器
 
+> 历史实验记录。当前 DeepSeek 配置、实测质量和延迟请看 [README](../README.md#reader-acceptance)。本页历史得分不能作为当前阅读器的成绩。
+
 员工从默认入口提问时，服务在 4,096 token 的上下文内读取有权限的证据，按问题各部分给出结论、引文或资料缺口。原实现的首轮生成上限为 360 token，遇到较长的结构化答案时，模型有时会在 JSON 数组中途停下。这个问题可以在本机真实登录后复现。[原始 EOF 与 token 记录](../eval/results/knowledge/evidence-release/invalid-outputs-results.json) · [修复前的八次员工请求](../eval/results/knowledge/reader-output-budget/before-handoff.json)
 
 ## 默认请求的处理
 
-1. 服务记录模型的停止原因和实际输入、输出 token。通常由原来的提示词、证据包和结构化生成完成问答。若 JSON 在最后一个可用 token 合法结束，并且结论引用了编号操作步骤，服务将同一来源中已入包的连续步骤显示在对应结论中。[阅读器](../app/knowledge/reader.py) · [Ollama Chat API](https://docs.ollama.com/api/chat)
+1. 服务记录模型的停止原因和实际输入、输出 token。通常由原来的提示词、证据包和结构化生成完成问答。若 JSON 在最后一个可用 token 合法结束，并且结论引用了编号操作步骤，服务将同一来源中已入包的连续步骤显示在对应结论中。[阅读器](../app/knowledge/reader.py) · [DeepSeek Chat API](https://api-docs.deepseek.com/api/create-chat-completion/)
 2. 若模型报告长度耗尽，同时校验器检测到不完整 JSON，服务在本次请求的截止时间内最多再调用一次阅读器。它把同一批授权证据交给模型，只要求按问题返回状态、主题和证据编号。服务用原文构成回答。恢复输出最多使用剩余上下文中的 1,536 token，并预留 64 token 给消息模板。每次调用单独记账。[证据选择和预算](../app/knowledge/reader.py)
 3. 恢复调用再次检查输入权限。无效编号、其他格式错误和超时仍走各自的错误路径。服务只在最终权限检查成功后写回执。缺口、撤权及预留补检索预算均有回归测试。[授权和模型流](../app/knowledge/service.py) · [回执事务](../app/knowledge/api.py) · [回归测试](../tests/test_knowledge_reader_budget.py)
 
@@ -44,43 +46,6 @@
 
 - Built bounded recovery for truncated structured outputs in a permission-aware RAG service, reducing failed answer-and-receipt requests from 15/90 to 0/91 at six requests per minute on one GPU, with no previously passing answers lost across 30 paired evaluation questions.
 
-## 复现
+## 复现当前阅读器
 
-沿用留出实验的 PostgreSQL 数据库、索引、数据目录、编码服务、模型和本地 OIDC realm。两个回调端口需预先登记。模型摘要、分词器摘要、语料摘要和本次代码指纹可与归档记录核对。[留出环境准备](knowledge-evidence-release.md) · [本次运行环境](../eval/results/knowledge/reader-output-budget/environment.json) · [本次代码与题集摘要](../eval/results/knowledge/reader-output-budget/registration.json)
-
-在仓库根目录运行下列命令，分别在两个终端启动服务。控制组在临时目录中导入归档代码，两组复用同一索引和模型。
-
-```bash
-ROOT="$PWD"
-PY="$ROOT/.venv/bin/python"
-CONTROL=$(mktemp -d)
-unzip -q eval/results/knowledge/evidence-release/evaluated-code.zip -d "$CONTROL"
-export KNOWLEDGE_RETRIEVAL_MODE=dense KNOWLEDGE_EVIDENCE_POLICY=ranked
-export KNOWLEDGE_SUPPLEMENT_POLICY=off KNOWLEDGE_ANSWER_STYLE=itemized
-# 终端一（沿用上述环境）
-(cd "$CONTROL" && KNOWLEDGE_PUBLIC_URL=http://127.0.0.1:19178 "$PY" -m uvicorn app.knowledge.api:app --host 127.0.0.1 --port 19178)
-# 终端二（仓库根目录，同一组环境变量）
-KNOWLEDGE_PUBLIC_URL=http://127.0.0.1:19175 .venv/bin/python -m uvicorn app.knowledge.api:app --host 127.0.0.1 --port 19175
-```
-
-从第三个终端运行验收。每次使用空目录保存原始回答和 k6 窗口。盲评时只打开各组的 `cards.json`，核对每项结论与其附带引文。为每个卡片键记录 `facts_and_gap_complete`、`unsupported` 两个布尔值和 `reason`，保存为同目录的 `grades.json`。已归档评分可以在输出完全相同的卡片上复用。[普通新题和事前标准](../eval/fixtures/knowledge_reader_budget.json) · [长答案题](../eval/fixtures/knowledge_reader_budget_long.json)
-
-```bash
-export KNOWLEDGE_PUBLIC_URL=http://127.0.0.1:19175
-export KNOWLEDGE_ISSUER=http://127.0.0.1:19176/realms/policy-pilot
-export K6=/tmp/rag-knowledge/k6
-OUT=$(mktemp -d)
-PY="$PWD/.venv/bin/python"
-"$PY" -m scripts.knowledge_reader_budget handoff --arm before --out "$OUT"
-"$PY" -m scripts.knowledge_reader_budget handoff --arm after --out "$OUT"
-"$PY" -m scripts.knowledge_reader_budget paired --fixture eval/fixtures/knowledge_reader_budget_long.json --out "$OUT/long-form"
-"$PY" -m scripts.knowledge_reader_budget paired --out "$OUT"
-"$PY" -m scripts.knowledge_load --phase answers --server-defaults --rounds 3 --seconds 300 --per-minute 6 --workload eval/fixtures/knowledge_cross_load.json --out "$OUT/load"
-"$PY" -m scripts.knowledge_load --phase answers --server-defaults --rounds 1 --seconds 300 --per-minute 6 --workload eval/results/knowledge/reader-output-budget/recovery-workload.json --out "$OUT/recovery-load"
-# 两组匿名评分就绪后
-"$PY" -m scripts.knowledge_reader_budget summary --out "$OUT"
-"$PY" -m scripts.knowledge_reader_budget summary --fixture eval/fixtures/knowledge_reader_budget_long.json --out "$OUT/long-form"
-"$PY" -m scripts.knowledge_reader_budget verify --out "$OUT"
-```
-
-计时区间包含问答和回执重开。三个独立窗口均先登录、预热，再按固定速率发送只含问题的员工请求。窗口结束后再次读取同一批回执，逐题核对测到的内容。核对工具会在失败、丢到达、缺回执或关键回归失效时以非零状态退出。[k6 负载](../scripts/bench/knowledge_arrivals.js) · [验收工具](../scripts/knowledge_reader_budget.py) · [k6 开环模型](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/)
+按 [README](../README.md#reader-acceptance) 运行真实登录、工单交接题、独立新题和五分钟开放到达压测。默认首轮上限为 896 个输出 token，应用上下文预算为 4,096。模型返回的使用量包含在回执中。

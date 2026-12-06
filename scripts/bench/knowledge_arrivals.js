@@ -10,7 +10,7 @@ const failed = new Counter('failed_tasks');
 const stageTrends = {};
 const timedAnswers = new Counter('timed_answers');
 if (__ENV.KNOWLEDGE_SERVER_DEFAULTS === '1') {
-  for (const name of ['encode','retrieve','pack','first_content','model','prefill','decode','receipt','total']) {
+  for (const name of ['encode','retrieve','pack','first_content','model','receipt','total']) {
     stageTrends[name] = new Trend('stage_' + name + '_ms', true);
   }
 }
@@ -63,8 +63,8 @@ export default function () {
     if(ok && statuses[payload.status]) statuses[payload.status].add(1);
     if(ok && __ENV.KNOWLEDGE_SERVER_DEFAULTS === '1') console.log(`qa-receipt ${pos} ${payload.id}`);
     for(const usage of payload.model_usage) {
-      prompt.add(usage.prompt_eval_count || 0);
-      output.add(usage.eval_count || 0);
+      prompt.add(usage.prompt_tokens || 0);
+      output.add(usage.completion_tokens || 0);
     }
   }
   if(ok){complete.add(1);const ms=Date.now()-since;latency.add(ms);const compound=queries[pos].kind ? queries[pos].kind==='compound' : pos===0||pos===4;

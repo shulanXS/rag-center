@@ -9,17 +9,14 @@ from scripts.knowledge_grounding import audit_items, summarize, validate
 
 def test_request_timing_isolation_and_error_reset():
     async def run(name):
-        with timing.capture() as metrics:
-            with pytest.raises(ValueError), timing.stage(name):
-                await asyncio.sleep(0)
-                timing.first_content()
-                first = metrics["first_content"]
-                timing.first_content()
-                raise ValueError()
-            timing.model_stats({"eval_duration": 17_000_000})
-        timing.model_stats({"eval_duration": 50_000_000})
-        assert metrics["first_content"] == first and metrics["decode"] == 17
-        assert set(metrics) == {name, "first_content", "decode"}
+        with timing.capture() as metrics, pytest.raises(ValueError), timing.stage(name):
+            await asyncio.sleep(0)
+            timing.first_content()
+            first = metrics["first_content"]
+            timing.first_content()
+            raise ValueError()
+        assert metrics["first_content"] == first
+        assert set(metrics) == {name, "first_content"}
 
     async def together():
         await asyncio.gather(run("one"), run("two"))

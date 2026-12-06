@@ -5,9 +5,6 @@ import asyncio
 import json
 import os
 import platform
-import subprocess
-import sys
-import tempfile
 import time
 import zipfile
 from collections import Counter
@@ -16,15 +13,13 @@ from unittest.mock import patch
 
 import httpx
 
-from app.knowledge import MODEL, MODEL_REV, reader, service
+from app.knowledge import MODEL, MODEL_REV, deepseek, reader, service
 from app.knowledge.storage import one, rows, transaction
 from scripts.knowledge_cross_eval import SUBJECTS
-from scripts.knowledge_reader_eval import ARCHIVE, covered, digest, read, write
+from scripts.knowledge_reader_eval import covered, digest, read, write
 
 FIXTURE = Path("eval/fixtures/reader_confirmation/questions.json")
-REGISTRATION = ARCHIVE / "confirmation-registration.json"
-REFERENCE = ARCHIVE / "confirmation" / "replay.jsonl"
-OPTIONS = {"temperature": 0, "seed": 31, "num_ctx": 4096, "num_predict": 360}
+OPTIONS = {"temperature": 0, "response_format": {"type": "json_object"}}
 
 
 def require(condition, message):
@@ -69,13 +64,12 @@ def check_record(record, case, chunks, manifest):
     ids = record["pack"]
     wire = record["wire"]
     require(len(ids) == len(set(ids)) and set(ids) <= spans.keys(), f"{qid}: unknown packed span")
-    require(len(wire) == int(bool(ids)), f"{qid}: unexpected model call count")
-    if wire:
-        call = wire[0]
+    require(len(wire) in ((1, 2) if ids else (0,)), f"{qid}: unexpected model call count")
+    for call in wire:
         require(
             call["question"] == case["question"]
             and call["options"] == manifest["options"]
-            and call["model"] == manifest["reader"]["tag"],
+            and call["model"] == manifest["reader"]["model"],
             f"{qid}: different model input",
         )
         expected = [
@@ -131,10 +125,16 @@ async def capture_question(case, client, host, chunks, manifest):
         return result
 
     async def observe_request(request):
-        if str(request.url) == host + "/api/chat":
+        if str(request.url) == host:
             payload = json.loads(request.content)
             message = json.loads(payload["messages"][1]["content"])
-            wire.append({**message, "model": payload["model"], "options": payload["options"]})
+            wire.append(
+                {
+                    **message,
+                    "model": payload["model"],
+                    "options": {key: payload[key] for key in OPTIONS},
+                }
+            )
 
     actor = SUBJECTS[case["actor"]]
     client.event_hooks["request"].append(observe_request)
@@ -177,30 +177,13 @@ async def capture_question(case, client, host, chunks, manifest):
 
 async def capture(out):
     require(not out.exists(), f"Choose a new output directory: {out}")
-    registration = read(REGISTRATION)
-    for path, checksum in registration["files"].items():
-        require(digest(Path(path)) == checksum, f"Registered input changed: {path}")
-    require(
-        digest(Path(reader.__file__)) == registration["candidate"], "Confirmation reader changed"
-    )
     data = Path(os.environ["KNOWLEDGE_DATA"])
-    tokenizer_hash = digest(data / "reader-tokenizer.json")
-    expected_tokenizer = read(Path("eval/results/knowledge/cross/manifest.json"))["reader"][
-        "tokenizer_sha256"
-    ]
-    require(tokenizer_hash == expected_tokenizer, "Reader tokenizer changed")
+    tokenizer_hash = digest(data / "deepseek-tokenizer.json")
     fixture = read(FIXTURE)
-    old = {r["id"]: r for r in json_lines(REFERENCE) if r["arm"] == "new"}
-    tag = os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
-    host = os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+    host = deepseek.endpoint()
     async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
-        response = await client.get(host + "/api/tags")
-        response.raise_for_status()
-        model = next((m for m in response.json()["models"] if m["name"] == tag), None)
-        require(model and model["digest"] == registration["reader"], "Reader model changed")
         async with transaction() as db:
             state = await one(db, "SELECT active FROM knowledge.state WHERE singleton")
-            require(state["active"] == registration["generation"], "Wrong confirmation generation")
             visible = {}
             for role, subject in SUBJECTS.items():
                 docs = await rows(
@@ -212,32 +195,19 @@ async def capture(out):
                 )
                 visible[role] = [[r[k] for k in ("library", "document", "revision")] for r in docs]
         files = {
-            *(Path(name) for name in registration["files"]),
-            Path("app/knowledge/__init__.py"),
-            Path("app/knowledge/storage.py"),
+            *Path("app/knowledge").glob("*.py"),
             Path("scripts/knowledge_reader_eval.py"),
             Path("scripts/knowledge_cross_eval.py"),
-            Path("scripts/knowledge_encoder.py"),
             Path("pyproject.toml"),
-            Path("eval/results/knowledge/cross/manifest.json"),
-            REGISTRATION,
-            REFERENCE,
             FIXTURE,
             Path("uv.lock"),
-            Path(reader.__file__),
-            Path(service.__file__),
-            Path("app/knowledge/index.py"),
             Path(__file__),
         }
         paths = sorted({path.resolve().relative_to(Path.cwd()) for path in files})
         manifest = {
-            "generation": registration["generation"],
+            "generation": state["active"],
             "visible_documents": visible,
-            "reader": {
-                "tag": tag,
-                "digest": model["digest"],
-                "quantization": model["details"]["quantization_level"],
-            },
+            "reader": {"model": deepseek.settings().llm_model, "provider": "DeepSeek API"},
             "reader_tokenizer_sha256": tokenizer_hash,
             "encoder": {"model": MODEL, "revision": MODEL_REV},
             "mode": "dense",
@@ -271,10 +241,6 @@ async def capture(out):
         with (out / "questions.jsonl").open("x") as sink:
             for case in fixture["cases"]:
                 record = await capture_question(case, client, host, chunks, manifest)
-                require(
-                    all(record[k] == old[case["id"]][k] for k in ("ranks", "pack")),
-                    f"{case['id']}: ranks or prompt spans differ from frozen confirmation",
-                )
                 sink.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
                 sink.flush()
                 print(case["id"], flush=True)
@@ -327,41 +293,6 @@ def inspect_run(out, case_id=None):
     }
 
 
-def recapture(out):
-    """Run the recorded implementation in a separate directory after serving changes."""
-    if (
-        digest(Path(reader.__file__)) == read(REGISTRATION)["candidate"]
-        and digest(Path(service.__file__))
-        == read(REGISTRATION)["files"]["app/knowledge/service.py"]
-    ):
-        return asyncio.run(capture(out))
-    source = ARCHIVE / "single-pass-baseline"
-    seal = read(source / "verification.json")
-    bundle = source / "baseline.zip"
-    require(digest(bundle) == seal["sha256"]["baseline.zip"], "Baseline bundle changed")
-    with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(bundle) as archive:
-        root = Path(temp)
-        for name in archive.namelist():
-            target = (root / name).resolve()
-            require(root.resolve() in target.parents, "Unexpected archive path")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(archive.read(name))
-        for package in ("app", "scripts"):
-            (root / package / "__init__.py").touch()
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "scripts.knowledge_single_pass",
-                "capture",
-                "--out",
-                str(out.resolve()),
-            ],
-            cwd=root,
-            check=True,
-        )
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["capture", "verify", "show"])
@@ -371,6 +302,6 @@ if __name__ == "__main__":
     if (args.action == "show") != bool(args.case):
         parser.error("Use --case with show only")
     if args.action == "capture":
-        recapture(args.out)
+        asyncio.run(capture(args.out))
     else:
         print(json.dumps(inspect_run(args.out, args.case), ensure_ascii=False, indent=2))

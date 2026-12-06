@@ -1,4 +1,4 @@
-"""Rotate release profiles over fixed, separately authenticated k6 windows on one local GPU."""
+"""Rotate release profiles over fixed, separately authenticated k6 windows against the configured reader."""
 
 import argparse
 import os
@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from app.knowledge import index, service
+from app.knowledge import deepseek, index, service
 from app.knowledge.storage import database_dsn
 from scripts.knowledge_cross_load import inspect_window
 from scripts.knowledge_login import login
@@ -158,17 +158,13 @@ def run(out):
         Path("scripts/bench/knowledge_arrivals.js"),
         Path("app/knowledge/api.py"),
         Path("app/knowledge/reader.py"),
+        Path("app/knowledge/deepseek.py"),
         Path("app/knowledge/packing.py"),
         Path("app/knowledge/service.py"),
     ]
-    host = os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-    tag = os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
-    with httpx.Client(trust_env=False) as client:
-        tags = client.get(host + "/api/tags").raise_for_status().json()["models"]
-    if not any(m["name"] == tag and m["digest"] == protocol["reader_digest"] for m in tags):
-        raise ValueError("Load reader digest changed")
+    deepseek.require_model(protocol["reader_model"])
     if (
-        digest(Path(os.environ["KNOWLEDGE_DATA"]) / "reader-tokenizer.json")
+        digest(Path(os.environ["KNOWLEDGE_DATA"]) / "deepseek-tokenizer.json")
         != protocol["tokenizer_sha256"]
     ):
         raise ValueError("Load tokenizer digest changed")
@@ -182,7 +178,7 @@ def run(out):
         "k6": subprocess.check_output([os.getenv("K6") or "k6", "version"], text=True).strip(),
         "python": sys.version,
         "kernel": platform.release(),
-        "reader_digest": protocol["reader_digest"],
+        "reader_model": protocol["reader_model"],
     }
     marker = work / "manifest.json"
     if marker.exists():

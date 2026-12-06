@@ -1,5 +1,5 @@
 {
-  "reader": "deterministic Ollama stream fixture; real API, PG, ES, encoder and PDF renderer",
+  "reader": "deterministic retired reader service stream fixture; real API, PG, ES, encoder and PDF renderer",
   "publication": {
     "identical_import_bm25_scores_stable": true,
     "identical_import_new_vectors": 0,

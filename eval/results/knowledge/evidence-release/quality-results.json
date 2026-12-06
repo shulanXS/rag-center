@@ -1,5 +1,5 @@
 {
-  "judge": "same local Qwen weights, independent rubric, anonymous deduplicated cards",
+  "judge": "same local retired-reader weights, independent rubric, anonymous deduplicated cards",
   "unique_cards": 130,
   "arms": {
     "baseline": {

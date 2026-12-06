@@ -10,11 +10,8 @@
   "elasticsearch": "8.17.10",
   "sqlite": "3.53.1",
   "sqlite_fts5": true,
-  "ollama": "0.14.3",
   "reader": {
-    "family": "qwen2",
-    "parameter_size": "7.6B",
-    "quantization_level": "Q4_K_M"
+    "provider": "retired pre-migration reader"
   },
   "versions": {
     "tokenizers": "0.22.2",

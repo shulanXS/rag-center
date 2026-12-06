@@ -1,12 +1,14 @@
 # Employee knowledge across teams
 
+> 历史实验记录。当前 DeepSeek 配置、实测质量和延迟请看 [README](../README.md#reader-acceptance)。本页历史得分不能作为当前阅读器的成绩。
+
 For the current cross-department portal, mixed-format import and itemized reader, use the [mixed-format implementation and acceptance guide](knowledge-cross.md). This page preserves the GitLab-only benchmark and setup for its dependencies.
 
 The original employee portal searches pinned GitLab Support and Reliability documentation. Employees can ask the same question from different access groups, see the facts their sources support and open each cited line. The English corpus comes from two projects at one organization. The access groups and employee accounts are local fixtures.
 
 ## Run from a checkout
 
-Use Linux or WSL2 with Docker Compose, uv, Ollama and a local k6 binary. Run commands from the repository root. The app listens on 127.0.0.1. The default local ports are 18965 (API), 18966 (OIDC), 18967 (PostgreSQL), 18969 (Elasticsearch), 18870 (encoder) and 11434 (Ollama).
+See the [current Linux/WSL2 setup](../README.md#reproduce-from-a-clean-checkout) for Docker, uv, k6 and DeepSeek credentials.
 
 ```bash
 uv sync --locked --extra dev
@@ -19,12 +21,12 @@ uv pip install --python "$ENCODER_ENV/bin/python" 'sentence-transformers==5.1.2'
 .venv/bin/python -m scripts.knowledge_assets encoder "$KNOWLEDGE_DATA"
 .venv/bin/python -m scripts.knowledge_assets reader "$KNOWLEDGE_DATA"
 .venv/bin/python -m scripts.knowledge_sources "$KNOWLEDGE_DATA" --tokenizer "$KNOWLEDGE_MODEL_DIR/tokenizer.json"
-ollama pull qwen2.5:latest
+
 .venv/bin/python -m scripts.knowledge_pilot infra
 .venv/bin/python -m scripts.knowledge_pilot init
 ```
 
-Start the encoder in a terminal with the same environment. In another terminal import the catalog and start the API. Keep Ollama running on port 11434. Compare the reader digest and tokenizer checksum with the recorded manifest when replaying model measurements. The first-party model tag can change. The recorded run used Qwen2.5 7.6B Q4_K_M and BGE-small-en-v1.5 on four CPU threads. [Machine and model manifest](../eval/results/knowledge/release/manifest.json)
+Start the CPU encoder, then import the catalog and run the API as in the README.
 
 ```bash
 "$ENCODER_ENV/bin/python" -m scripts.knowledge_encoder
@@ -43,20 +45,20 @@ After initializing and importing the local fixture, use Linux host networking to
 
 ```bash
 docker build -t employee-knowledge:local .
-docker run --rm --network host --user "$(id -u):$(id -g)" -v "$KNOWLEDGE_DATA:/data:ro" employee-knowledge:local
+docker run --rm --network host --user "$(id -u):$(id -g)" -v "$KNOWLEDGE_DATA:/data:ro" -v "$PWD/.env:/run/secrets/reader.env:ro" -e DEEPSEEK_ENV_FILE=/run/secrets/reader.env employee-knowledge:local
 ```
 
-On Docker Desktop with host networking enabled and inference running in WSL, add `-e KNOWLEDGE_ENCODER=http://host.docker.internal:18870/embeddings -e KNOWLEDGE_OLLAMA_URL=http://host.docker.internal:11434` before the image name. To run the worker, append `python -m app.knowledge.index worker` to the Docker command.
+Pass the reader credentials to the container as environment variables. For a local credentials file, bind-mount it read-only at /run/secrets/reader.env and set `DEEPSEEK_ENV_FILE=/run/secrets/reader.env`. To run the worker, append `python -m app.knowledge.index worker` to the Docker command.
 
-Set `DATABASE_URL`, `ELASTICSEARCH_URL`, `KNOWLEDGE_ENCODER`, `KNOWLEDGE_OLLAMA_URL`, `KNOWLEDGE_PUBLIC_URL` and `KNOWLEDGE_ISSUER` when using different hosts. The local realm uses synthetic employee accounts. The API accepts unexpired pre-cutover sessions. New logins use a service-specific cookie, allowing both local portals to retain their own browser session.
+Set the documented database, search, encoder and OIDC URLs for the host environment.
 
 ## Retrieval and publication
 
 - **Import.** The Git repository, full commit and file checksum identify every original. The Markdown parser retains short sections, the heading hierarchy and raw line/column offsets. The encoder sees a title and structural prefix in addition to the text. A split table or list can carry the original header or parent line into the reader. The generation digest covers the catalog and embedding revision. To add a source, add its repository, pinned commit and path to the manifest and its verified SHA-256 to the companion file. [Source list](../ops/knowledge/sources.json) · [Original-file checksums](../ops/knowledge/sources.sha256.json)
 - **Publish.** A content and model hash reuses embeddings. A PostgreSQL transaction records immutable chunk rows and a pending projection. The publisher writes a separate Elasticsearch index for each generation using no-op-detecting upserts in batches, refreshes it and checks total cardinality, chunk identity, body hash and scope against the authoritative rows before changing the active generation. A failed projection preserves the previous generation. Repeated imports still verify and project the snapshot. The measured savings concern embedding computation. [Index and outbox](../app/knowledge/index.py)
 - **Retrieve.** OIDC resolves an employee subject. Exact pgvector search and Elasticsearch BM25 receive the same document access and revision scope. The ranked IDs are resolved to canonical text in PostgreSQL. Candidate depth is 20, RRF sums the reciprocal ranks from both lists with k=60 and the reader considers the first eight chunks. Exact vector search at 306 chunks keeps ranking experiments reproducible. ANN tuning calls for a larger measured collection. [Query path](../app/knowledge/service.py) · [pgvector](https://github.com/pgvector/pgvector)
-- **Answer.** The Qwen tokenizer budgets up to 2,000 evidence tokens. The reader selects numbered source spans through a JSON schema. The API returns verbatim lines, a disposition, model token use and an owner-scoped receipt. The bounded candidate can perform two separate searches and reader calls on an explicitly compound question, each with 995 evidence tokens. On a single question it can make one follow-up search only after a partial answer identifies missing evidence. A follow-up can consume a second context window. [Reader implementation](../app/knowledge/service.py)
-- **Reauthorize.** The service records every chunk sent to the reader. It locks the authority record while handing input to Ollama and releases it after the first streamed model frame. A change that commits during subsequent generation is checked again before the receipt is written. Reopening an answer or source checks current eligibility. This protocol can delay revocation during model admission. It cannot retract text already delivered to a client. [Authorization rehearsal](../eval/results/knowledge/release/drills.json)
+- **Answer.** The historical reader tokenizer budgets up to 2,000 evidence tokens. The reader selects numbered source spans through a JSON schema. The API returns verbatim lines, a disposition, model token use and an owner-scoped receipt. The bounded candidate can perform two separate searches and reader calls on an explicitly compound question, each with 995 evidence tokens. On a single question it can make one follow-up search only after a partial answer identifies missing evidence. A follow-up can consume a second context window. [Reader implementation](../app/knowledge/service.py)
+- **Reauthorize.** The service records every chunk sent to the reader. It locks the authority record while handing input to the historical reader service and releases it after the first streamed model frame. A change that commits during subsequent generation is checked again before the receipt is written. Reopening an answer or source checks current eligibility. This protocol can delay revocation during model admission. It cannot retract text already delivered to a client. [Authorization rehearsal](../eval/results/knowledge/release/drills.json)
 
 Use the outbox worker when running unattended or explicitly drain the pending publication after recovery. Run administrative drills on the isolated fixture database with the worker stopped so the recovery test controls the delivery sequence.
 
@@ -148,7 +150,7 @@ Cross-document correctness is the hardest slice. Under the strict anchors the ba
 
 For ordinary questions the bounded-to-single-pass ratios of median per-round p95 were **1.08×, 1.10× and 2.41×** at 0.1, 0.25 and 0.5 requests/s. For compound questions they were **1.15×, 1.11× and 4.13×**. The budgets were 1.2× and 2× respectively. Each round used the same six-question workload with a fresh login and warm-up. The local acceptance script counts successful and unsuccessful answer dispositions separately from failed requests. [18 baseline trials](../eval/results/knowledge/release/load-dense) · [9 bounded trials](../eval/results/knowledge/release/load-bounded) · [Release gate and paired quality results](../eval/results/knowledge/release/summary.json)
 
-The 27 retained windows comprise 135 measured minutes. A lexical-isolation check ran between completed search windows. The interrupted preliminary windows are excluded. The bounded arm was timed after verifying that a follow-up search can reuse the authorization transaction's database connection with a pool size of one. That regression uses real PostgreSQL and retrieval with a deterministic reader stub to trigger a follow-up. The quality and load experiments use the real Ollama reader. [Publication, access and single-connection drills](../eval/results/knowledge/release/drills.json)
+The 27 retained windows comprise 135 measured minutes. A lexical-isolation check ran between completed search windows. The interrupted preliminary windows are excluded. The bounded arm was timed after verifying that a follow-up search can reuse the authorization transaction's database connection with a pool size of one. That regression uses real PostgreSQL and retrieval with a deterministic reader stub to trigger a follow-up. The quality and load experiments use the real the historical reader service reader. [Publication, access and single-connection drills](../eval/results/knowledge/release/drills.json)
 
 Run the current PostgreSQL-backed suite with `TEST_DATABASE_URL="$DATABASE_URL" .venv/bin/python -m pytest -q` after setting the connection to a disposable database. To replay the browser, run `uv run --with playwright python -m playwright install chromium`, then `uv run --with playwright python -m scripts.knowledge_browser --out "$OUT/browser.json"` with the fixture API running.
 

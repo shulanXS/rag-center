@@ -13,7 +13,7 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel, Field
 
-from app.knowledge import service
+from app.knowledge import deepseek, service
 from scripts.knowledge_assets import NLI_MODEL, NLI_SHA, NLI_WEIGHTS_SHA256
 
 FIXTURE = Path("eval/fixtures/knowledge_grounding.json")
@@ -44,7 +44,7 @@ def validate(raw, quote_count):
     return v.model_dump()
 
 
-def judge(client, model, question, topic, claim, quotes):
+def judge(client, question, topic, claim, quotes):
     supplied = json.dumps(
         {
             "question": question,
@@ -55,31 +55,22 @@ def judge(client, model, question, topic, claim, quotes):
         ensure_ascii=False,
         separators=(",", ":"),
     )
+    messages = [
+        {"role": "system", "content": deepseek.instructions(GUIDE, Verdict.model_json_schema())},
+        {"role": "user", "content": supplied},
+    ]
     tokens = sum(
-        len(service.tokenizer().encode(s, add_special_tokens=False).ids) for s in (GUIDE, supplied)
+        len(service.tokenizer().encode(m["content"], add_special_tokens=False).ids)
+        for m in messages
     )
     if tokens + 64 + 192 > 6144:
         raise ValueError("Evidence exceeds evaluator context")
-    packet = (
-        client.post(
-            "/api/chat",
-            json={
-                "model": model,
-                "stream": False,
-                "messages": [
-                    {"role": "system", "content": GUIDE},
-                    {"role": "user", "content": supplied},
-                ],
-                "format": Verdict.model_json_schema(),
-                "options": {"temperature": 0, "seed": 73, "num_ctx": 6144, "num_predict": 192},
-            },
-        )
-        .raise_for_status()
-        .json()
+    response = client.post(
+        deepseek.endpoint(),
+        headers=deepseek.headers(),
+        json=deepseek.payload(messages, 192, stream=False),
     )
-    if not packet.get("done") or packet.get("done_reason") == "length":
-        raise ValueError("Incomplete evaluator output")
-    return validate(packet["message"]["content"], len(quotes))
+    return validate(deepseek.completion(response.raise_for_status().json()), len(quotes))
 
 
 def summarize(rows):
@@ -150,7 +141,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode", choices=("benchmark", "audit"))
     p.add_argument("--fixture", type=Path, default=FIXTURE)
-    p.add_argument("--judge", choices=("nli", "ollama"), default="nli")
+    p.add_argument("--judge", choices=("nli", "deepseek"), default="nli")
     p.add_argument(
         "--nli-dir",
         type=Path,
@@ -167,8 +158,6 @@ def main():
         p.error("audit requires --answer and --question")
     if a.out.exists():
         raise FileExistsError(a.out)
-    model = os.getenv("KNOWLEDGE_READER", "qwen2.5:latest")
-    url = os.getenv("KNOWLEDGE_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
     if a.mode == "benchmark":
         fixture = json.loads(a.fixture.read_text())
         rows = [
@@ -193,15 +182,13 @@ def main():
         run_nli(rows, a)
         model, digest = NLI_MODEL, NLI_SHA
     else:
-        with httpx.Client(base_url=url, timeout=120, trust_env=False) as client:
-            models = client.get("/api/tags").raise_for_status().json()["models"]
-            digest = next(m["digest"] for m in models if m["name"] == model)
+        model, digest = deepseek.settings().llm_model, None
+        with httpx.Client(timeout=120, trust_env=False) as client:
             for row in rows:
                 try:
                     row.update(
                         judge(
                             client,
-                            model,
                             row["question"],
                             row["topic"],
                             row["claim"],
